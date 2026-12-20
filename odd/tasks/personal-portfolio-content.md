@@ -34,3 +34,4 @@ Source material: interview rounds 1-3 (Log), `CV-Nicle-Santiago.md`, `resumen-pa
 - L3 Assumption to confirm at close: TP DAN period shown as 2025 – Aug 2026 (README: "2025 (finalizado agosto 2026)").
 - L4 Visual material (screenshots) deferred by the user.
 - L5 Verify findings: A1 target role missing (fixed), A2 404 language switch to missing page (fixed), A3 demos weekly (CV) vs bi-weekly (internship summary) — ask owner, A4 = L3.
+- L6 (user): "las demos eran semanales" — Sicura demos changed to weekly.

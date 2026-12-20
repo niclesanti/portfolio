@@ -46,7 +46,7 @@ The platform handles sensitive data (locations, photos, incidents and third-part
 
 ## Process
 
-- **Scrumban** on a Jira board, with every card written as a user story, plus **bi-weekly demos** to the company's partners to validate progress and reprioritize.
+- **Scrumban** on a Jira board, with every card written as a user story, plus **weekly demos** to the company's partners to validate progress and reprioritize.
 - My own **Spec-Driven Development harness** around Claude Code: custom skills, persistent context across sessions, and Jira integration through MCP to read user stories and update their status.
 
 ## Outcome

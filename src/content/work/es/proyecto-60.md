@@ -46,7 +46,7 @@ La plataforma maneja datos sensibles (ubicaciones, fotos, incidentes y documenta
 
 ## Proceso
 
-- **Scrumban** sobre un tablero de Jira, con cada tarjeta escrita como historia de usuario, y **demos quincenales** a los socios de la empresa para validar los avances y repriorizar.
+- **Scrumban** sobre un tablero de Jira, con cada tarjeta escrita como historia de usuario, y **demos semanales** a los socios de la empresa para validar los avances y repriorizar.
 - Mi propio **harness de Spec-Driven Development** sobre Claude Code: skills propias, contexto persistente entre sesiones e integración con Jira por MCP para leer las historias de usuario y actualizar su estado.
 
 ## Resultado
