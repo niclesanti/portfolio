@@ -9,19 +9,21 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** False for pages that exist in one locale only (e.g. 404). */
+  localized?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, localized = true } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead title={title} description={description} image={image} localized={localized} />
   </head>
   <body id="top" class="bg-paper text-ink">
-    <Header />
+    <Header localized={localized} />
     <main>
       <slot />
     </main>

@@ -16,9 +16,10 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  localized?: boolean;
 }
 
-const { title: pageTitle, description: pageDescription, image } = Astro.props;
+const { title: pageTitle, description: pageDescription, image, localized = true } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 
 const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle} · ${SITE.name}`;
@@ -28,7 +29,7 @@ const socialImage = new URL(image || withBase('/og-image.png'), Astro.site);
 
 // hreflang alternates: the same page in every locale.
 const pagePath = unlocalizedPath(Astro.url.pathname);
-const alternates = (Object.keys(languages) as Lang[]).map((locale) => ({
+const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((locale) => ({
   locale,
   href: new URL(localizePath(locale, pagePath), Astro.site).href,
 }));
@@ -51,11 +52,15 @@ const alternates = (Object.keys(languages) as Lang[]).map((locale) => ({
 
 {/* Language alternates */}
 {alternates.map(({ locale, href }) => <link rel="alternate" hreflang={locale} href={href} />)}
-<link
-  rel="alternate"
-  hreflang="x-default"
-  href={alternates.find((alt) => alt.locale === defaultLang)?.href}
-/>
+{
+  localized && (
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={alternates.find((alt) => alt.locale === defaultLang)?.href}
+    />
+  )
+}
 
 {/* Open Graph / Facebook */}
 <meta property="og:type" content="website" />

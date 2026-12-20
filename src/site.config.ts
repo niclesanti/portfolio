@@ -29,7 +29,7 @@ export const SITE_COPY: Record<
       'I design robust, maintainable systems, built to scale, that solve real operational problems.',
     description:
       'Portfolio of Santiago Nicle, backend developer (Java & Spring Boot): software architecture, data modeling, security and infrastructure.',
-    status: 'Open to full-time roles · Remote, hybrid or on-site in Santa Fe / Rosario, Argentina',
+    status: 'Open to full-time backend or full stack roles · Remote, hybrid or on-site in Santa Fe / Rosario, Argentina',
   },
   es: {
     role: 'Backend Developer · Java & Spring Boot',
@@ -37,7 +37,7 @@ export const SITE_COPY: Record<
       'Diseño sistemas robustos, mantenibles y escalables a futuro que resuelven problemas operativos reales.',
     description:
       'Portfolio de Santiago Nicle, desarrollador backend (Java y Spring Boot): arquitectura de software, modelado de datos, seguridad e infraestructura.',
-    status: 'Disponible full-time · Remoto, híbrido o presencial en Santa Fe / Rosario, Argentina',
+    status: 'Disponible para roles backend o full stack, full-time · Remoto, híbrido o presencial en Santa Fe / Rosario, Argentina',
   },
 };
 
