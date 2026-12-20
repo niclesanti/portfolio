@@ -2,12 +2,18 @@
 // Pairs with the no-FOUC inline script in BaseLayout's <head>, which sets
 // the initial .dark class before first paint. This component only handles
 // the click-to-toggle interaction after that.
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
 ---
 
 <button
   type="button"
   data-theme-toggle
-  aria-label="Switch between light and dark theme"
+  aria-label={label}
+  title={label}
   class="text-ink-soft hover:border-signal hover:text-signal border-line flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors"
 >
   <svg

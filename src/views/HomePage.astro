@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WorkRow from '@/components/WorkRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ExperienceItem from '@/components/ExperienceItem.astro';
+import SkillGroups from '@/components/SkillGroups.astro';
+import ContactLinks from '@/components/ContactLinks.astro';
+import { SITE, SITE_COPY } from '@/site.config';
+import { PROFILE } from '@/data/profile';
+import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
+import { getWork } from '@/utils/work';
+import profilePhoto from '@/assets/profile.jpg';
+
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const copy = SITE_COPY[lang];
+const profile = PROFILE[lang];
+
+const allWork = await getWork(lang);
+const selected = allWork.filter((entry) => entry.data.featured);
+const workHref = localizePath(lang, 'work');
+---
+
+<BaseLayout title={`${SITE.name} · ${copy.role}`}>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-20 sm:pt-24">
+    <p class="text-ink-soft mb-6 inline-flex items-start gap-2 font-mono text-xs">
+      <span class="bg-signal mt-1 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
+      {copy.status}
+    </p>
+
+    <p class="text-ink font-medium">{SITE.name}</p>
+    <p class="text-signal mt-1 font-mono text-sm">{copy.role}</p>
+
+    <h1 class="font-display text-ink mt-6 max-w-2xl text-3xl leading-[1.15] font-medium sm:text-5xl">
+      {copy.tagline}
+    </h1>
+
+    <p class="text-ink-soft mt-6 max-w-xl">{profile.intro}</p>
+
+    <div class="mt-8">
+      <ContactLinks showWork workHref={workHref} />
+    </div>
+  </section>
+
+  <section id="work" class="mx-auto max-w-3xl px-6 pb-20">
+    <SectionHeading eyebrow={t('section.work')} count={allWork.length} />
+    <div>
+      {selected.map((entry) => <WorkRow entry={entry} />)}
+    </div>
+    {
+      allWork.length > selected.length && (
+        <div class="mt-6">
+          <a href={workHref} class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
+            {t('work.all')} ({allWork.length}) →
+          </a>
+        </div>
+      )
+    }
+  </section>
+
+  <section id="experience" class="mx-auto max-w-3xl px-6 pb-20">
+    <SectionHeading eyebrow={t('section.experience')} />
+    {profile.experience.map((item) => <ExperienceItem item={item} />)}
+  </section>
+
+  <section id="skills" class="mx-auto max-w-3xl px-6 pb-20">
+    <SectionHeading eyebrow={t('section.skills')} />
+    <SkillGroups groups={profile.skills} />
+  </section>
+
+  <section id="about" class="mx-auto max-w-3xl px-6 pb-20">
+    <SectionHeading eyebrow={t('section.about')} />
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <Image
+        src={profilePhoto}
+        alt={t('about.photoAlt')}
+        width={160}
+        height={160}
+        class="border-line h-28 w-28 shrink-0 rounded-full border object-cover sm:h-32 sm:w-32"
+      />
+      <div>
+        <p class="text-ink-soft max-w-xl">{profile.about[0]}</p>
+        <a
+          href={localizePath(lang, 'about')}
+          class="text-signal mt-4 inline-block font-mono text-xs hover:underline"
+        >
+          {t('about.more')} →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
+    <SectionHeading eyebrow={t('section.contact')} />
+    <p class="font-display text-ink max-w-lg text-2xl sm:text-3xl">{t('contact.heading')}</p>
+    <p class="text-ink-soft mt-3 max-w-lg">{t('contact.body')}</p>
+    <div class="mt-6">
+      <ContactLinks />
+    </div>
+  </section>
+</BaseLayout>

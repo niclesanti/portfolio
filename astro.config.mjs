@@ -3,14 +3,29 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Replace with your production URL after deploying to Vercel / Netlify.
-// It powers the sitemap and the canonical / Open Graph URLs in BaseLayout.
-const SITE_URL = 'https://astro-starter-portfolio.vercel.app';
+// Production origin (GitHub Pages) and the repository sub-path the site is
+// served from. Together they power the sitemap and the canonical / Open Graph
+// URLs in BaseHead. Internal links must go through the helpers in
+// src/i18n/ui.ts (localizePath / withBase) so they include BASE_PATH.
+const SITE_URL = 'https://niclesanti.github.io';
+const BASE_PATH = '/portfolio';
 
 export default defineConfig({
   site: SITE_URL,
+  base: BASE_PATH,
 
-  integrations: [sitemap()],
+  // English at the root, Spanish under /es/.
+  i18n: {
+    locales: ['en', 'es'],
+    defaultLocale: 'en',
+    routing: { prefixDefaultLocale: false },
+  },
+
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+    }),
+  ],
 
   // Prefetches internal links on hover/viewport entry for near-instant navigation.
   prefetch: true,
