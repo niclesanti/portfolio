@@ -8,9 +8,9 @@ Personal portfolio of **Santiago Nicle**, a **backend developer**. The site show
 backend work: APIs, services, data modeling, infrastructure, and the engineering
 decisions behind them.
 
-It started from an Astro portfolio starter, so some copy and content are still
-placeholders (`John Doe`, frontend/design-oriented projects). Replacing them with
-real backend-focused content is expected work.
+It started from an Astro portfolio starter; the placeholder copy has been replaced
+with the owner's real profile and projects. The site is bilingual: English at the
+root and Spanish under `/es/`. Every content change must be made in both languages.
 
 ### Positioning rules
 
@@ -35,26 +35,36 @@ real backend-focused content is expected work.
 
 ```
 src/
-  site.config.ts      # SITE (name, role, tagline, social, locale) and NAV_LINKS — single source of site copy
+  site.config.ts      # SITE (name, email, social, CV paths), SITE_COPY per locale and NAV_LINKS
+  i18n/ui.ts          # locales, UI strings and URL helpers (localizePath, withBase)
+  data/profile.ts     # about, experience, education, skills per locale
   content.config.ts   # "work" collection schema
-  content/work/*.md   # one project per file; filename = URL slug (/work/<id>)
+  content/work/<lang>/*.md  # one project per file and locale; filename = URL slug (/work/<slug>)
+  views/              # page bodies shared by the en and es routes
+  assets/profile.jpg  # profile photo (optimized by astro:assets)
   components/         # Astro components (Header, Footer, WorkRow, ThemeToggle, ...)
   layouts/BaseLayout.astro  # SEO, canonical and Open Graph metadata
-  pages/              # index, about, work/index, work/[id], 404
+  pages/              # thin routes: index, about, work/*, 404, and the same under es/
   styles/global.css   # design tokens (light/dark) and Tailwind @theme
   utils/              # small helpers
-public/               # favicons, og-image, robots.txt, manifest
+public/               # favicons, og-image, robots.txt, manifest, cv/ (downloadable PDFs)
 astro.config.mjs      # site URL, integrations, fonts
 ```
 
 ## Conventions
 
-- **Site copy** lives in `src/site.config.ts`; components read from it. Do not
-  hardcode name, role, email, or social links in components.
+- **Site copy** lives in `src/site.config.ts` and `src/data/profile.ts`; UI strings
+  live in `src/i18n/ui.ts`. Components read from them. Do not hardcode name, role,
+  email, social links or UI text in components.
+- **Internal links** must use `localizePath(lang, path)`, and public assets
+  `withBase(path)`: the site is served from the `/portfolio` sub-path.
+- **CV download**: drop `santiago-nicle-cv-en.pdf` / `santiago-nicle-cv-es.pdf` into
+  `public/cv/`; the download button appears automatically for that locale.
 - **Projects** are Markdown files in `src/content/work/` that must satisfy the
   schema in `src/content.config.ts`:
-  `title`, `summary` (max 160 chars), `role`, `date`, `tags[]`, optional `cover`,
-  `url`, `repo`, plus `featured` and `draft` flags. Use `draft: true` for
+  `title`, `summary` (max 160 chars), `role`, `date` (start), optional `endDate`
+  (omit for ongoing work), `context`, `order`, `tags[]`, optional `cover`, `url`,
+  `repo`, plus `featured` (shown on the home page) and `draft` flags. Use `draft: true` for
   unfinished entries.
 - **Styling** uses the design tokens in `src/styles/global.css`
   (`--paper`, `--ink`, `--ink-soft`, `--signal`, `--line`, `--surface`).
@@ -62,8 +72,9 @@ astro.config.mjs      # site URL, integrations, fonts
 - Use the `@/*` path alias for imports from `src/`.
 - Code, comments, identifiers, and commit messages in English.
   Commits follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:` ...).
-- `SITE_URL` in `astro.config.mjs` must point to the production domain; it drives
-  the sitemap and canonical/OG URLs.
+- `SITE_URL` and `BASE_PATH` in `astro.config.mjs` must match the production URL
+  (`https://niclesanti.github.io/portfolio/`); they drive the sitemap and
+  canonical/OG URLs. Keep `public/robots.txt` in sync.
 
 ## Development
 
@@ -88,7 +99,9 @@ There is no test suite — verify visual changes in the browser (light and dark 
 mobile and desktop widths).
 
 The package manager is **npm** (`package-lock.json`). CI (`.github/workflows/ci.yml`)
-runs `npm ci` and `npm run build`. Do not add other lockfiles (pnpm, yarn, bun).
+runs `npm ci` and `npm run build`; `.github/workflows/deploy.yml` builds and
+publishes to GitHub Pages on every push to `main`. Do not add other lockfiles
+(pnpm, yarn, bun).
 
 ## Documentation
 
