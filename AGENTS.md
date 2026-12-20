@@ -87,9 +87,8 @@ Before finishing a change, run `npm run build`; it must pass with no type errors
 There is no test suite — verify visual changes in the browser (light and dark mode,
 mobile and desktop widths).
 
-> Note: CI (`.github/workflows/ci.yml`) installs with `pnpm --frozen-lockfile`, but the
-> repository currently has `package-lock.json` (npm). Keep one package manager;
-> do not mix lockfiles.
+The package manager is **npm** (`package-lock.json`). CI (`.github/workflows/ci.yml`)
+runs `npm ci` and `npm run build`. Do not add other lockfiles (pnpm, yarn, bun).
 
 ## Documentation
 

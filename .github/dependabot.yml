@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Maintain npm / pnpm dependencies
+  # Maintain npm dependencies
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
