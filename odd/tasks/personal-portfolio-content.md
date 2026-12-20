@@ -21,11 +21,11 @@ Source material: interview rounds 1-3 (Log), `CV-Nicle-Santiago.md`, `resumen-pa
 
 ## Tasks
 
-- T1 S1,S11 — i18n + base-path foundation (config, helpers, head, header, footer, manifest) — inline — commit: pending
-- T2 S2-S6,S9,S10 — profile data, home and about pages (EN/ES), photo, CV button — inline — commit: pending
-- T3 S7,S8,S12 — work collection per locale, four project write-ups, work pages — inline — commit: pending
-- T4 S11 — GitHub Pages deploy workflow, robots/sitemap URL, docs (Risk: item 5) — inline — commit: pending
-- T5 all — build, preview route check, report — inline
+- T1 S1,S11 — i18n + base-path foundation — inline — commit: e18406d
+- T2 S2-S6,S9,S10 — profile data, home and about pages, photo, CV button — inline — commit: e18406d
+- T3 S7,S8,S12 — work collection per locale, four project write-ups — inline — commit: e18406d + 183cb73
+- T4 S11 — GitHub Pages deploy workflow, robots/sitemap URL, docs (Risk: item 5) — inline — commit: 3d3ad48
+- T5 all — independent verify (Risk: item 5) — gentle-ai-verify
 
 ## Log
 
