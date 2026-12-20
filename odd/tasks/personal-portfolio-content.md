@@ -25,7 +25,7 @@ Source material: interview rounds 1-3 (Log), `CV-Nicle-Santiago.md`, `resumen-pa
 - T2 S2-S6,S9,S10 — profile data, home and about pages, photo, CV button — inline — commit: e18406d
 - T3 S7,S8,S12 — work collection per locale, four project write-ups — inline — commit: e18406d + 183cb73
 - T4 S11 — GitHub Pages deploy workflow, robots/sitemap URL, docs (Risk: item 5) — inline — commit: 3d3ad48
-- T5 all — independent verify (Risk: item 5) — gentle-ai-verify
+- T5 all — independent verify (Risk: item 5) — gentle-ai-verify: S1,S3-S12 PASS, S2 partial fixed — commit: 1ad8e77
 
 ## Log
 
@@ -33,3 +33,4 @@ Source material: interview rounds 1-3 (Log), `CV-Nicle-Santiago.md`, `resumen-pa
 - L2 Interview rounds 1-3 answered in chat; decisions quoted in Specs. Draft content approved; user chose "Sí, implementá todo" and URL "niclesanti.github.io/portfolio".
 - L3 Assumption to confirm at close: TP DAN period shown as 2025 – Aug 2026 (README: "2025 (finalizado agosto 2026)").
 - L4 Visual material (screenshots) deferred by the user.
+- L5 Verify findings: A1 target role missing (fixed), A2 404 language switch to missing page (fixed), A3 demos weekly (CV) vs bi-weekly (internship summary) — ask owner, A4 = L3.
