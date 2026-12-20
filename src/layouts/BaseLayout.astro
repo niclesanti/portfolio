@@ -1,7 +1,7 @@
 ---
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { SITE } from '@/site.config';
+import { resolveLang } from '@/i18n/ui';
 import '@/styles/global.css';
 import BaseHead from '@/components/BaseHead.astro';
 
@@ -11,11 +11,12 @@ interface Props {
   image?: string;
 }
 
-const { title, description = SITE.description, image = '/og-image.png' } = Astro.props;
+const { title, description, image } = Astro.props;
+const lang = resolveLang(Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang={SITE.locale}>
+<html lang={lang}>
   <head>
     <BaseHead title={title} description={description} image={image} />
   </head>

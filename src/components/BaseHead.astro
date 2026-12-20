@@ -1,7 +1,16 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
-import { SITE } from '@/site.config';
+import { SITE, SITE_COPY } from '@/site.config';
+import {
+  defaultLang,
+  languages,
+  localizePath,
+  resolveLang,
+  unlocalizedPath,
+  withBase,
+  type Lang,
+} from '@/i18n/ui';
 
 interface Props {
   title: string;
@@ -10,11 +19,19 @@ interface Props {
 }
 
 const { title: pageTitle, description: pageDescription, image } = Astro.props;
+const lang = resolveLang(Astro.currentLocale);
 
 const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle} · ${SITE.name}`;
-const description = pageDescription || SITE.description;
+const description = pageDescription || SITE_COPY[lang].description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL(image || '/og-image.png', Astro.site);
+const socialImage = new URL(image || withBase('/og-image.png'), Astro.site);
+
+// hreflang alternates: the same page in every locale.
+const pagePath = unlocalizedPath(Astro.url.pathname);
+const alternates = (Object.keys(languages) as Lang[]).map((locale) => ({
+  locale,
+  href: new URL(localizePath(locale, pagePath), Astro.site).href,
+}));
 ---
 
 {/* Global Metadata */}
@@ -30,10 +47,20 @@ const socialImage = new URL(image || '/og-image.png', Astro.site);
 <title>{fullTitle}</title>
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+{/* Language alternates */}
+{alternates.map(({ locale, href }) => <link rel="alternate" hreflang={locale} href={href} />)}
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href={alternates.find((alt) => alt.locale === defaultLang)?.href}
+/>
 
 {/* Open Graph / Facebook */}
 <meta property="og:type" content="website" />
+<meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+<meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:description" content={description} />
@@ -47,11 +74,11 @@ const socialImage = new URL(image || '/og-image.png', Astro.site);
 <meta name="twitter:image" content={socialImage} />
 
 {/* Favicons */}
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="icon" type="image/png" href={withBase('/favicon-96x96.png')} sizes="96x96" />
+<link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+<link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+<link rel="manifest" href={withBase('/site.webmanifest')} />
 
 {/* Optional */}
 <meta name="robots" content="index, follow" />

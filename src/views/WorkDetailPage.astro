@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+import { formatPeriod } from '@/utils/formatDate';
+import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
+import type { WorkEntry } from '@/utils/work';
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { title, summary, role, date, endDate, context, tags, url, repo } = entry.data;
+const { Content } = await render(entry);
+
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const period = formatPeriod(date, endDate, lang, t('work.present'));
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
+    <a
+      href={localizePath(lang, 'work')}
+      class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
+    >
+      ← {t('work.back')}
+    </a>
+
+    <h1 class="font-display text-ink mt-6 max-w-2xl text-3xl font-medium sm:text-4xl">
+      {title}
+    </h1>
+    <p class="text-ink-soft mt-4 max-w-2xl">{summary}</p>
+
+    <dl
+      class="border-line text-ink-soft mt-6 grid gap-x-8 gap-y-2 border-y py-4 font-mono text-xs sm:grid-cols-2"
+    >
+      <div><dt class="inline">{t('work.role')} — </dt><dd class="inline">{role}</dd></div>
+      <div><dt class="inline">{t('work.period')} — </dt><dd class="inline">{period}</dd></div>
+      {
+        context && (
+          <div class="sm:col-span-2">
+            <dt class="inline">{t('work.context')} — </dt>
+            <dd class="inline">{context}</dd>
+          </div>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <div class="sm:col-span-2">
+            <dt class="inline">{t('work.stack')} — </dt>
+            <dd class="inline">{tags.join(', ')}</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl">
+      <Content />
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      {
+        url && (
+          <Button href={url} variant="solid">
+            {t('work.live')} →
+          </Button>
+        )
+      }
+      {
+        repo ? (
+          <Button href={repo} variant="ghost">
+            {t('work.source')} ↗
+          </Button>
+        ) : (
+          <p class="text-ink-soft font-mono text-xs">{t('work.private')}</p>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>
