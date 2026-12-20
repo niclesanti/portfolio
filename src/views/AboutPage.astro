@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ExperienceItem from '@/components/ExperienceItem.astro';
+import SkillGroups from '@/components/SkillGroups.astro';
+import ContactLinks from '@/components/ContactLinks.astro';
+import { SITE, SITE_COPY } from '@/site.config';
+import { PROFILE } from '@/data/profile';
+import { resolveLang, useTranslations } from '@/i18n/ui';
+import profilePhoto from '@/assets/profile.jpg';
+
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const copy = SITE_COPY[lang];
+const profile = PROFILE[lang];
+---
+
+<BaseLayout title={t('about.title')} description={profile.intro}>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-16 sm:pt-24">
+    <p class="text-ink-soft mb-6 font-mono text-xs tracking-[0.2em] uppercase">
+      {t('about.title')}
+    </p>
+
+    <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <h1 class="font-display text-ink text-3xl font-medium sm:text-4xl">{SITE.name}</h1>
+        <p class="text-signal mt-2 font-mono text-sm">{copy.role}</p>
+        <div class="prose prose-sm sm:prose-base mt-8 max-w-xl">
+          {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <Image
+        src={profilePhoto}
+        alt={t('about.photoAlt')}
+        width={480}
+        height={640}
+        loading="eager"
+        class="border-line w-40 shrink-0 rounded-2xl border object-cover sm:w-48"
+      />
+    </div>
+
+    <dl class="border-line mt-10 grid gap-4 border-y py-6 sm:grid-cols-2">
+      {
+        profile.facts.map((fact) => (
+          <div>
+            <dt class="text-ink-soft font-mono text-[11px] tracking-[0.15em] uppercase">
+              {fact.label}
+            </dt>
+            <dd class="text-ink mt-1 text-sm">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    <SectionHeading eyebrow={t('section.howIWork')} />
+    <div class="grid gap-6 sm:grid-cols-3">
+      {
+        profile.howIWork.map((item) => (
+          <div>
+            <h3 class="text-ink font-medium">{item.title}</h3>
+            <p class="text-ink-soft mt-2 text-sm">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    <SectionHeading eyebrow={t('section.experience')} />
+    {profile.experience.map((item) => <ExperienceItem item={item} />)}
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    <SectionHeading eyebrow={t('section.education')} />
+    <ul class="space-y-6">
+      {
+        profile.education.map((item) => (
+          <li>
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <h3 class="text-ink font-medium">{item.degree}</h3>
+              <p class="text-ink-soft shrink-0 font-mono text-xs">{item.period}</p>
+            </div>
+            <p class="text-ink-soft text-sm">{item.institution}</p>
+            {item.detail && <p class="text-ink-soft mt-2 text-sm">{item.detail}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    <SectionHeading eyebrow={t('section.skills')} />
+    <SkillGroups groups={profile.skills} />
+  </section>
+
+  <section class="mx-auto grid max-w-3xl gap-10 px-6 pb-16 sm:grid-cols-2">
+    <div>
+      <SectionHeading eyebrow={t('section.learning')} />
+      <ul class="text-ink-soft list-disc space-y-2 pl-5 text-sm marker:text-signal">
+        {profile.learning.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div>
+      <SectionHeading eyebrow={t('section.languages')} />
+      <ul class="text-ink-soft list-disc space-y-2 pl-5 text-sm marker:text-signal">
+        {profile.languages.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
+    <SectionHeading eyebrow={t('section.contact')} />
+    <p class="font-display text-ink max-w-lg text-2xl sm:text-3xl">{t('contact.heading')}</p>
+    <div class="mt-6">
+      <ContactLinks />
+    </div>
+  </section>
+</BaseLayout>

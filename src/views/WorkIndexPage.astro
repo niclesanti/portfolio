@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WorkRow from '@/components/WorkRow.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { resolveLang, useTranslations } from '@/i18n/ui';
+import { getWork } from '@/utils/work';
+
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const allWork = await getWork(lang);
+---
+
+<BaseLayout title={t('work.title')} description={t('work.description')}>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
+    <h1 class="font-display text-ink text-3xl font-medium sm:text-4xl">{t('work.title')}</h1>
+    <p class="text-ink-soft mt-4 mb-12 max-w-xl">{t('work.description')}</p>
+    <SectionHeading eyebrow={t('work.title')} count={allWork.length} />
+    <div>
+      {allWork.map((entry) => <WorkRow entry={entry} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+// Primary calls to action: optional CV download plus email and social links.
+// The CV button only renders when the PDF for the current locale exists in
+// public/ (see SITE.cv), so a missing file never produces a broken link.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Button from '@/components/Button.astro';
+import { SITE } from '@/site.config';
+import { resolveLang, useTranslations, withBase } from '@/i18n/ui';
+
+interface Props {
+  showWork?: boolean;
+  workHref?: string;
+}
+
+const { showWork = false, workHref } = Astro.props;
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const cvFile = SITE.cv[lang];
+const hasCv = existsSync(join(process.cwd(), 'public', cvFile));
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  {
+    showWork && workHref && (
+      <Button href={workHref} variant="solid">
+        {t('hero.cta.work')} →
+      </Button>
+    )
+  }
+  {
+    hasCv && (
+      <Button href={withBase(cvFile)} variant={showWork ? 'ghost' : 'solid'} download>
+        {t('hero.cta.cv')} ↓
+      </Button>
+    )
+  }
+  <Button href={`mailto:${SITE.email}`} variant="ghost">{t('hero.cta.contact')}</Button>
+</div>
+
+<ul class="text-ink-soft mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+  {
+    SITE.social.map((link) => (
+      <li>
+        <a href={link.href} class="hover:text-signal transition-colors" rel="me">
+          {link.label} ↗
+        </a>
+      </li>
+    ))
+  }
+  <li>
+    <a href={`mailto:${SITE.email}`} class="hover:text-signal transition-colors">{SITE.email}</a>
+  </li>
+</ul>

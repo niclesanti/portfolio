@@ -1,0 +1,14 @@
+---
+import View from '@/views/WorkDetailPage.astro';
+import { getWorkPaths, type WorkEntry } from '@/utils/work';
+
+export function getStaticPaths() {
+  return getWorkPaths('es');
+}
+
+interface Props {
+  entry: WorkEntry;
+}
+---
+
+<View entry={Astro.props.entry} />
