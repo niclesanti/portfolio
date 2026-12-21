@@ -31,7 +31,8 @@
   --signal: #4ade80;
   --line: #24262b;
   --surface: #16171b;
-  --canvas: #ffffff; /* diagrams are dimmed with a filter instead, see below */
+  --canvas: #ffffff; /* stays white: dark mode inverts the diagram, see below */
+  --canvas-dark: #131313; /* what --canvas turns into under the dark-mode diagram filter */
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -295,9 +296,13 @@
   box-shadow: 0 0 0 1px var(--color-line);
 }
 
-/* Diagrams have a white background baked in; dim the whole card in dark mode
-   so the canvas and the SVG stay one tone without glaring. */
-.dark .diagram-frame,
+/* Diagrams are light by design (white background baked into the SVG). In dark
+   mode they are inverted, with the hue rotated back so colors keep their
+   meaning; 0.925 maps white to --canvas-dark and black to near --ink. */
+.dark .diagram-frame {
+  background-color: var(--canvas-dark);
+}
+.dark .diagram-frame img,
 .dark .lb-img.is-diagram {
-  filter: brightness(0.86);
+  filter: invert(0.925) hue-rotate(180deg);
 }

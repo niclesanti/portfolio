@@ -48,6 +48,14 @@ const media: Record<string, ProjectMedia> = {
   'tire-asset-management': {
     diagrams: [
       {
+        image: asset('tire-asset-management/diagrams/01-context.svg'),
+        label: { es: 'Contexto', en: 'Context' },
+        caption: {
+          es: 'Contexto del sistema: usuarios por rol, Cloudflare como borde y Grafana Cloud para la observabilidad.',
+          en: 'System context: users by role, Cloudflare at the edge and Grafana Cloud for observability.',
+        },
+      },
+      {
         image: asset('tire-asset-management/diagrams/02-components-connectors.svg'),
         label: { es: 'Componentes', en: 'Components' },
         caption: {
@@ -61,23 +69,6 @@ const media: Record<string, ProjectMedia> = {
         caption: {
           es: 'Módulos de Spring Modulith: llamadas a través de APIs públicas y eventos de dominio hacia la trazabilidad. El trazo punteado indica lo planificado.',
           en: 'Spring Modulith modules: calls through public APIs and domain events into traceability. Dashed lines mark planned work.',
-        },
-      },
-      {
-        image: asset('tire-asset-management/diagrams/04-deployment.svg'),
-        label: { es: 'Despliegue', en: 'Deployment' },
-        planned: true,
-        caption: {
-          es: 'Despliegue planificado: Docker Compose en Amazon Lightsail sin puertos publicados, Cloudflare Tunnel, backups en R2 y métricas en Grafana Cloud.',
-          en: 'Planned deployment: Docker Compose on Amazon Lightsail with no published ports, Cloudflare Tunnel, backups to R2 and metrics in Grafana Cloud.',
-        },
-      },
-      {
-        image: asset('tire-asset-management/diagrams/01-context.svg'),
-        label: { es: 'Contexto', en: 'Context' },
-        caption: {
-          es: 'Contexto del sistema: usuarios por rol, Cloudflare como borde y Grafana Cloud para la observabilidad.',
-          en: 'System context: users by role, Cloudflare at the edge and Grafana Cloud for observability.',
         },
       },
     ],
