@@ -32,7 +32,8 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
       class="group text-ink flex min-w-0 items-center font-mono text-[12.5px] font-medium whitespace-nowrap sm:text-sm"
       aria-label={`${handle} (${SITE.name})`}
     >
-      <!-- Persisted across <ClientRouter /> navigations so the typing runs once per page load. -->
+      {/* Persisted across <ClientRouter /> navigations; the swap restarts its CSS
+          animations, so the handle is typed again on every page change. */}
       <span class="flex min-w-0 items-center" aria-hidden="true" transition:persist="site-handle">
         <span class="text-signal">~/</span>
         <span class="type-handle" data-motion="always" style={`--chars: ${handle.length}`}>{handle}</span>
@@ -86,9 +87,9 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
 
 <style>
   /* The handle is "typed" like a shell command: the box grows one monospace
-     character per step, with the block cursor blinking behind it. It runs once
-     per page load, so it opts out of the global reduced-motion rule
-     (data-motion="always"). */
+     character per step, with the block cursor blinking behind it. It replays on
+     every page change and is short, so it opts out of the global
+     reduced-motion rule (data-motion="always"). */
   .type-handle {
     display: inline-block;
     overflow: hidden;
