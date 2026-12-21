@@ -266,9 +266,26 @@ const t = useTranslations(resolveLang(Astro.currentLocale));
     zoomable: boolean;
   }
 
-  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  interface Viewer {
+    open: (trigger: HTMLElement) => void;
+  }
 
-  if (dialog) {
+  // <ClientRouter /> swaps the page body on navigation, so every page brings
+  // its own dialog. Each one is wired once, the first time it is seen.
+  const viewers = new WeakMap<HTMLDialogElement, Viewer>();
+
+  const currentViewer = (): Viewer | null => {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+    if (!dialog) return null;
+    let viewer = viewers.get(dialog);
+    if (!viewer) {
+      viewer = setup(dialog);
+      viewers.set(dialog, viewer);
+    }
+    return viewer;
+  };
+
+  function setup(dialog: HTMLDialogElement): Viewer {
     const $ = <T extends Element>(selector: string) => dialog.querySelector<T>(selector)!;
     const img = $<HTMLImageElement>('[data-lb-img]');
     const viewport = $<HTMLDivElement>('[data-lb-viewport]');
@@ -357,13 +374,6 @@ const t = useTranslations(resolveLang(Astro.currentLocale));
       dialog.showModal();
     };
 
-    document.addEventListener('click', (event) => {
-      const trigger = (event.target as Element).closest<HTMLElement>('[data-lightbox]');
-      if (!trigger) return;
-      event.preventDefault();
-      open(trigger);
-    });
-
     prev.addEventListener('click', () => show(index - 1));
     next.addEventListener('click', () => show(index + 1));
     zoom.addEventListener('click', () => setZoom(!zoomed));
@@ -438,5 +448,36 @@ const t = useTranslations(resolveLang(Astro.currentLocale));
       pointer = null;
       viewport.classList.remove('is-dragging');
     });
+
+    return { open };
   }
+
+  // Document-level listeners survive navigations, so they are registered once
+  // per window and always resolve the dialog of the page currently shown.
+  const state = window as Window & { __lightboxReady?: boolean };
+  if (!state.__lightboxReady) {
+    state.__lightboxReady = true;
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element).closest<HTMLElement>('[data-lightbox]');
+      if (!trigger) return;
+      const viewer = currentViewer();
+      if (!viewer) return;
+      event.preventDefault();
+      viewer.open(trigger);
+    });
+
+    // astro:page-load fires on the first load and after every client-side
+    // navigation: wire the new page's dialog.
+    document.addEventListener('astro:page-load', () => currentViewer());
+
+    // Leaving the page (a link, or browser back with the viewer open) closes
+    // the viewer before the swap so nothing stays modal or scroll-locked.
+    document.addEventListener('astro:before-swap', () => {
+      for (const open of document.querySelectorAll<HTMLDialogElement>('dialog.lightbox[open]')) {
+        open.close();
+      }
+    });
+  }
+  currentViewer();
 </script>

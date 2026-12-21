@@ -97,30 +97,39 @@ const tabbed = items.length > 1;
 </section>
 
 <script>
-  for (const section of document.querySelectorAll<HTMLElement>('[data-diagram-tabs]')) {
-    const tabs = [...section.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  // <ClientRouter /> swaps the page body on navigation, so tabs are wired on
+  // every astro:page-load; data-bound keeps each section from being wired twice.
+  function initDiagramTabs() {
+    for (const section of document.querySelectorAll<HTMLElement>('[data-diagram-tabs]')) {
+      if (section.dataset.bound) continue;
+      section.dataset.bound = 'true';
+      const tabs = [...section.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 
-    const select = (tab: HTMLButtonElement, focus = false) => {
-      for (const other of tabs) {
-        const selected = other === tab;
-        other.setAttribute('aria-selected', String(selected));
-        other.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(other.getAttribute('aria-controls') ?? '');
-        if (panel) panel.hidden = !selected;
-      }
-      if (focus) tab.focus();
-    };
+      const select = (tab: HTMLButtonElement, focus = false) => {
+        for (const other of tabs) {
+          const selected = other === tab;
+          other.setAttribute('aria-selected', String(selected));
+          other.tabIndex = selected ? 0 : -1;
+          const panel = document.getElementById(other.getAttribute('aria-controls') ?? '');
+          if (panel) panel.hidden = !selected;
+        }
+        if (focus) tab.focus();
+      };
 
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab));
-      tab.addEventListener('keydown', (event) => {
-        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-        if (event.key === 'Home') select(tabs[0]!, true);
-        else if (event.key === 'End') select(tabs[tabs.length - 1]!, true);
-        else if (step) select(tabs[(i + step + tabs.length) % tabs.length]!, true);
-        else return;
-        event.preventDefault();
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (event) => {
+          const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+          if (event.key === 'Home') select(tabs[0]!, true);
+          else if (event.key === 'End') select(tabs[tabs.length - 1]!, true);
+          else if (step) select(tabs[(i + step + tabs.length) % tabs.length]!, true);
+          else return;
+          event.preventDefault();
+        });
       });
-    });
+    }
   }
+
+  initDiagramTabs();
+  document.addEventListener('astro:page-load', initDiagramTabs);
 </script>
