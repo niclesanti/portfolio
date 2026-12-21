@@ -104,8 +104,10 @@
     }
   }
 
+  /* Opt out with data-motion="always" only for short, one-off animations
+     (e.g. the header handle being typed). */
   @media (prefers-reduced-motion: reduce) {
-    *,
+    *:not([data-motion='always']),
     *::before,
     *::after {
       animation: none !important;
