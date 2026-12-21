@@ -8,7 +8,7 @@ import ContactLinks from '@/components/ContactLinks.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { resolveLang, useTranslations } from '@/i18n/ui';
-import profilePhoto from '@/assets/profile.jpg';
+import profilePhoto from '@/assets/foto-perfil.jpg';
 
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -32,10 +32,10 @@ const profile = PROFILE[lang];
       <Image
         src={profilePhoto}
         alt={t('about.photoAlt')}
-        width={480}
-        height={640}
+        width={320}
+        height={320}
         loading="eager"
-        class="border-line w-28 shrink-0 rounded-lg border object-cover sm:w-48"
+        class="border-line bg-surface aspect-square w-28 shrink-0 rounded-lg border object-cover sm:mt-2 sm:w-40"
       />
     </div>
 

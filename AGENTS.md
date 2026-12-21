@@ -41,7 +41,7 @@ src/
   content.config.ts   # "work" collection schema
   content/work/<lang>/*.md  # one project per file and locale; filename = URL slug (/work/<slug>)
   views/              # page bodies shared by the en and es routes
-  assets/profile.jpg  # profile photo (optimized by astro:assets)
+  assets/foto-perfil.jpg  # square profile photo (optimized by astro:assets)
   components/         # Astro components (Header, Footer, WorkRow, ThemeToggle, ...)
   layouts/BaseLayout.astro  # SEO, canonical and Open Graph metadata
   pages/              # thin routes: index, about, work/*, 404, and the same under es/
