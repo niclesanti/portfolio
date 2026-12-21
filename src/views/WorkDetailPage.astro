@@ -3,9 +3,14 @@ import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import Tag from '@/components/Tag.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import ProjectCover from '@/components/media/ProjectCover.astro';
+import ScreenshotGallery from '@/components/media/ScreenshotGallery.astro';
+import ArchitectureDiagrams from '@/components/media/ArchitectureDiagrams.astro';
+import { getProjectMedia } from '@/data/projectMedia';
 import { formatPeriod } from '@/utils/formatDate';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
-import type { WorkEntry } from '@/utils/work';
+import { workSlug, type WorkEntry } from '@/utils/work';
 
 interface Props {
   entry: WorkEntry;
@@ -18,6 +23,11 @@ const { Content } = await render(entry);
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const period = formatPeriod(date, endDate, lang, t('work.present'));
+
+const { screenshots = [], mobile = [], diagrams = [] } = getProjectMedia(workSlug(entry));
+const [cover, ...restShots] = screenshots;
+const shotCount = screenshots.length + mobile.length;
+const hasMedia = shotCount > 0 || diagrams.length > 0;
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -65,9 +75,19 @@ const period = formatPeriod(date, endDate, lang, t('work.present'));
       }
     </dl>
 
+    {cover && <ProjectCover shot={cover} total={shotCount} />}
+
     <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl">
       <Content />
     </div>
+
+    {diagrams.length > 0 && <ArchitectureDiagrams diagrams={diagrams} />}
+
+    {
+      (restShots.length > 0 || mobile.length > 0) && (
+        <ScreenshotGallery shots={restShots} mobile={mobile} startAt={cover ? 2 : 1} />
+      )
+    }
 
     <div class="mt-10 flex flex-wrap items-center gap-3">
       {
@@ -88,4 +108,5 @@ const period = formatPeriod(date, endDate, lang, t('work.present'));
       }
     </div>
   </article>
+  {hasMedia && <Lightbox />}
 </BaseLayout>

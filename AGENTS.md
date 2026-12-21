@@ -38,10 +38,12 @@ src/
   site.config.ts      # SITE (name, email, social, CV paths), SITE_COPY per locale and NAV_LINKS
   i18n/ui.ts          # locales, UI strings and URL helpers (localizePath, withBase)
   data/profile.ts     # about, experience, education, skills per locale
+  data/projectMedia.ts  # per-project screenshots and diagrams, with captions per locale
   content.config.ts   # "work" collection schema
   content/work/<lang>/*.md  # one project per file and locale; filename = URL slug (/work/<slug>)
   views/              # page bodies shared by the en and es routes
   assets/foto-perfil.jpg  # square profile photo (optimized by astro:assets)
+  assets/projects/<slug>/ # screenshots (NN-*.png, mobile-NN-*.png) and diagrams/*.svg; see its README
   components/         # Astro components (Header, Footer, WorkRow, ThemeToggle, ...)
   layouts/BaseLayout.astro  # SEO, canonical and Open Graph metadata
   pages/              # thin routes: index, about, work/*, 404, and the same under es/
@@ -58,6 +60,12 @@ astro.config.mjs      # site URL, integrations, fonts
   email, social links or UI text in components.
 - **Internal links** must use `localizePath(lang, path)`, and public assets
   `withBase(path)`: the site is served from the `/portfolio` sub-path.
+- **Project media**: screenshots and architecture diagrams live in
+  `src/assets/projects/<slug>/` and are listed, ordered and captioned (both locales)
+  in `src/data/projectMedia.ts`. The detail page renders a cover, an architecture
+  section (tabs when there are several diagrams) and a gallery; everything opens
+  in the shared `<Lightbox />`. Redact personal or client data before adding a
+  screenshot. Diagrams are SVG rendered from the projects' `.puml` sources.
 - **CV download**: drop `santiago-nicle-cv-en.pdf` / `santiago-nicle-cv-es.pdf` into
   `public/cv/`; the download button appears automatically for that locale.
 - **Projects** are Markdown files in `src/content/work/` that must satisfy the

@@ -53,4 +53,4 @@ The platform handles sensitive data (locations, photos, incidents and third-part
 
 The MVP is **in production with 4 pilot users**, who are finding bugs and improvements before a wider rollout. It replaced paper-based tasks and gave the company capabilities it did not have before, such as real-time incident alerts, patrol routes and location-stamped attendance.
 
-*The repository is private. Screenshots will be added soon.*
+*The repository is private. Personal and client data are blurred in the screenshots.*
