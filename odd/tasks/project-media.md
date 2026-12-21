@@ -14,9 +14,9 @@ with a fluid gallery/lightbox interaction, in both locales.
 
 ## Tasks
 
-- T1 S1,S3-S6 — move/rename/curate screenshots, redact Proyecto 60, render diagrams to SVG — inline — commit: pending
-- T2 S2-S4 — gallery, lightbox and diagram components wired into the work detail page, both locales, docs — inline — commit: pending
-- T3 all — build + visual check — inline — commit: n/a
+- T1 S1,S3-S6 — move/rename/curate screenshots, redact Proyecto 60, render diagrams to SVG — inline — commit: 70720e9
+- T2 S2-S4 — gallery, lightbox and diagram components wired into the work detail page, both locales, docs — inline — commit: f2d991c
+- T3 all — build (0 errors) + headless Chrome screenshots light/dark, desktop/mobile; fixed dark diagram tone, duplicate heading, stale P60 note — inline — commit: f2d991c
 
 ## Log
 
@@ -24,3 +24,4 @@ with a fluid gallery/lightbox interaction, in both locales.
 - L2 Answers recorded in S3-S6. The finance answer selected "Ocultar montos" but the text says "no ocultes nada"; text wins.
 - L3 Curation (agent's call per S1): dropped empty states, near-duplicates and login pages. Unused/unredacted originals stay out of the repo (root folders are untracked).
 - L4 Diagrams are rendered with the PlantUML jar from the VS Code extension (Graphviz OK) and committed as SVG; sources stay in their repos.
+- L5 Visual check found: white SVG box on dark canvas, duplicate 'Architecture' heading on the hotel page, P60 note 'Pronto se sumarán capturas' — fixed before commit.
