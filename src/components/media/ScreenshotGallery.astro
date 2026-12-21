@@ -1,0 +1,92 @@
+---
+// Desktop screenshots as a two-column grid plus mobile screenshots as phone
+// frames. Every item opens the shared <Lightbox /> in the "shots" group.
+import { Image } from 'astro:assets';
+import type { Shot } from '@/data/projectMedia';
+import { resolveLang, useTranslations } from '@/i18n/ui';
+import { lightboxAttrs } from '@/utils/lightbox';
+
+interface Props {
+  shots: Shot[];
+  mobile: Shot[];
+  /** Number shown on the first desktop shot; the cover above is 01. */
+  startAt?: number;
+}
+
+const { shots, mobile, startAt = 1 } = Astro.props;
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const toItem = async (shot: Shot) => ({
+  shot,
+  caption: shot.caption[lang],
+  attrs: await lightboxAttrs(shot.image, shot.caption[lang], 'shots'),
+});
+const desktopItems = await Promise.all(shots.map(toItem));
+const mobileItems = await Promise.all(mobile.map(toItem));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="mt-16" aria-labelledby="screenshots-heading">
+  <h2 id="screenshots-heading" class="case-heading">{t('work.screenshots')}</h2>
+
+  {
+    desktopItems.length > 0 && (
+      <ul class="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2">
+        {desktopItems.map(({ shot, caption, attrs }, i) => (
+          <li>
+            <figure>
+              <button
+                type="button"
+                class="group shot-frame block w-full cursor-zoom-in"
+                aria-label={`${t('gallery.open')}: ${caption}`}
+                {...attrs}
+              >
+                <Image
+                  src={shot.image}
+                  alt={caption}
+                  widths={[480, 720]}
+                  sizes="(min-width: 768px) 360px, (min-width: 640px) 50vw, 100vw"
+                  class="shot-img"
+                />
+              </button>
+              <figcaption class="mt-2.5 flex gap-2.5 text-sm leading-snug">
+                <span class="text-signal font-mono text-xs leading-5">{pad(startAt + i)}</span>
+                <span class="text-ink-soft">{caption}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    mobileItems.length > 0 && (
+      <>
+        <h3 class="text-ink-soft mt-12 font-mono text-xs tracking-[0.08em] uppercase">
+          {t('work.mobile')}
+        </h3>
+        <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4">
+          {mobileItems.map(({ shot, caption, attrs }) => (
+            <li>
+              <figure>
+                <button
+                  type="button"
+                  class="group phone-frame block w-full cursor-zoom-in"
+                  aria-label={`${t('gallery.open')}: ${caption}`}
+                  {...attrs}
+                >
+                  <Image src={shot.image} alt={caption} class="shot-img rounded-[1.1rem]" />
+                </button>
+                <figcaption class="text-ink-soft mt-2.5 text-center text-xs leading-snug">
+                  {caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</section>

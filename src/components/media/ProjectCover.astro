@@ -1,0 +1,45 @@
+---
+// Large first screenshot under the project header; opens the gallery viewer.
+import { Image } from 'astro:assets';
+import type { Shot } from '@/data/projectMedia';
+import { resolveLang, useTranslations } from '@/i18n/ui';
+import { lightboxAttrs } from '@/utils/lightbox';
+
+interface Props {
+  shot: Shot;
+  /** Number of screenshots in the gallery, shown on the open button. */
+  total: number;
+}
+
+const { shot, total } = Astro.props;
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const caption = shot.caption[lang];
+const attrs = await lightboxAttrs(shot.image, caption, 'shots');
+---
+
+<figure class="mt-10">
+  <button
+    type="button"
+    class="group shot-frame relative block w-full cursor-zoom-in"
+    aria-label={`${t('gallery.open')}: ${caption}`}
+    {...attrs}
+  >
+    <Image
+      src={shot.image}
+      alt={caption}
+      widths={[640, 960, shot.image.width]}
+      sizes="(min-width: 768px) 720px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="shot-img"
+    />
+    <span
+      class="bg-paper/90 text-ink border-line group-hover:text-signal absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] backdrop-blur transition-colors"
+    >
+      {t('gallery.openAll')}
+      <span class="text-ink-soft">[{String(total).padStart(2, '0')}]</span>
+    </span>
+  </button>
+  <figcaption class="text-ink-soft mt-3 text-sm">{caption}</figcaption>
+</figure>

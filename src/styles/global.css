@@ -19,6 +19,7 @@
   --signal: #157a3e; /* the one accent color: a "200 OK" green */
   --line: #e3e3de; /* borders, rules */
   --surface: #efefeb; /* cards, raised panels */
+  --canvas: #ffffff; /* backdrop for white-background diagrams */
 }
 
 .dark {
@@ -30,6 +31,7 @@
   --signal: #4ade80;
   --line: #24262b;
   --surface: #16171b;
+  --canvas: #ffffff; /* diagrams are dimmed with a filter instead, see below */
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -42,6 +44,7 @@
   --color-signal: var(--signal);
   --color-line: var(--line);
   --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
 
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
      astro.config.mjs). These map them to font-display / font-body /
@@ -170,7 +173,9 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-/* Project write-ups: h2 reads as a mono section label, like the site headings. */
+/* Project write-ups: h2 reads as a mono section label, like the site headings.
+   .case-heading applies the same look to the media sections outside .prose. */
+.case-heading,
 .prose :where(h2) {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -181,6 +186,7 @@
   border-bottom: 1px solid var(--color-line);
   padding-bottom: 0.5rem;
 }
+.case-heading::before,
 .prose :where(h2)::before {
   content: '## ';
   color: var(--color-signal);
@@ -188,4 +194,110 @@
 .prose :where(a) {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   Project media: screenshot frames, phone frames and diagram cards.
+   --------------------------------------------------------------------- */
+.shot-frame,
+.phone-frame,
+.diagram-frame {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+.shot-frame {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  padding: 0.3rem;
+}
+.phone-frame {
+  border-radius: 1.5rem;
+  padding: 0.4rem;
+}
+.shot-frame .shot-img {
+  border-radius: 0.5rem;
+}
+.shot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.diagram-frame {
+  position: relative;
+  display: block;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background-color: var(--color-canvas);
+}
+@media (min-width: 640px) {
+  .diagram-frame {
+    padding: 1.5rem;
+  }
+}
+.shot-frame:hover,
+.phone-frame:hover,
+.diagram-frame:hover {
+  border-color: var(--color-ink-soft);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shot-frame:hover,
+  .phone-frame:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Expand hint in the corner of a diagram card. */
+.diagram-hint {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-paper);
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+  opacity: 0.85;
+  transition:
+    color 150ms ease,
+    opacity 150ms ease;
+}
+.diagram-frame:hover .diagram-hint {
+  color: var(--color-signal);
+  opacity: 1;
+}
+
+.diagram-tab {
+  flex: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+.diagram-tab:hover {
+  color: var(--color-ink);
+}
+.diagram-tab[aria-selected='true'] {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+/* Diagrams have a white background baked in; dim the whole card in dark mode
+   so the canvas and the SVG stay one tone without glaring. */
+.dark .diagram-frame,
+.dark .lb-img.is-diagram {
+  filter: brightness(0.86);
 }

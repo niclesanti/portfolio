@@ -53,4 +53,4 @@ La plataforma maneja datos sensibles (ubicaciones, fotos, incidentes y documenta
 
 El MVP está **en producción con 4 usuarios piloto**, que encuentran errores y oportunidades de mejora antes de ampliar su uso. Reemplazó tareas en papel y le dio a la empresa capacidades que antes no tenía, como alertas de incidentes en tiempo real, recorridos de rondas y presentismo con ubicación.
 
-*El repositorio es privado. Pronto se sumarán capturas.*
+*El repositorio es privado. En las capturas, los datos personales y de clientes están difuminados.*
