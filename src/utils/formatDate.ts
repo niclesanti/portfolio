@@ -16,7 +16,7 @@ const locales: Record<Lang, string> = { en: 'en-US', es: 'es-AR' };
 export function formatDate(
   date: Date,
   style: DateStyle = 'long',
-  lang: Lang = 'en',
+  lang: Lang = 'es',
   options?: Intl.DateTimeFormatOptions,
 ) {
   return new Intl.DateTimeFormat(locales[lang], {

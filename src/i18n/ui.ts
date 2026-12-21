@@ -1,11 +1,11 @@
-// UI strings and locale helpers. English is the default locale (served at
-// the site root); Spanish lives under /es/. Content that is specific to the
+// UI strings and locale helpers. Spanish is the default locale (served at
+// the site root); English lives under /en/. Content that is specific to the
 // owner's profile lives in src/site.config.ts and src/data/profile.ts.
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
 export const languages = { en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
-export const defaultLang: Lang = 'en';
+export const defaultLang: Lang = 'es';
 
 export function isLang(value: unknown): value is Lang {
   return typeof value === 'string' && value in languages;
@@ -23,7 +23,7 @@ export function withBase(path: string): string {
   return `${BASE}/${path.replace(/^\//, '')}`;
 }
 
-/** Builds a localized internal URL, e.g. localizePath('es', 'work') -> /portfolio/es/work/ */
+/** Builds a localized internal URL, e.g. localizePath('en', 'work') -> /portfolio/en/work/ */
 export function localizePath(lang: Lang, path = ''): string {
   return getRelativeLocaleUrl(lang, path.replace(/^\//, ''));
 }

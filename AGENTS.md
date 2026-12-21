@@ -9,8 +9,8 @@ backend work: APIs, services, data modeling, infrastructure, and the engineering
 decisions behind them.
 
 It started from an Astro portfolio starter; the placeholder copy has been replaced
-with the owner's real profile and projects. The site is bilingual: English at the
-root and Spanish under `/es/`. Every content change must be made in both languages.
+with the owner's real profile and projects. The site is bilingual: Spanish at the
+root (default, LATAM audience) and English under `/en/`. Every content change must be made in both languages.
 
 ### Positioning rules
 

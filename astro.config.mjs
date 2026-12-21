@@ -14,16 +14,16 @@ export default defineConfig({
   site: SITE_URL,
   base: BASE_PATH,
 
-  // English at the root, Spanish under /es/.
+  // Spanish at the root (LATAM audience), English under /en/.
   i18n: {
-    locales: ['en', 'es'],
-    defaultLocale: 'en',
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
     routing: { prefixDefaultLocale: false },
   },
 
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+      i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
     }),
   ],
 
