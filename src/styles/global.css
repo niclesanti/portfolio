@@ -121,15 +121,22 @@
   }
 }
 
-/* Faint engineering-paper dot grid, faded out towards the edges. Used once,
-   behind the hero, to give the page a technical texture without noise. */
-.bg-dot-grid {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--color-ink) 14%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 80%);
+/* Faint blueprint-style crosshair marks ("+") on a 32px grid, faded out
+   towards the edges. Used once, behind the hero, to give the page a technical
+   texture without noise. The colour is the background (so it follows the
+   light/dark tokens); the cross tile and the radial fade are intersected masks. */
+.bg-cross-grid {
+  background-color: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='15' y='11' width='1' height='9'/%3E%3Crect x='11' y='15' width='9' height='1'/%3E%3C/svg%3E");
+  --fade: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: var(--cross), var(--fade);
+  mask-image: var(--cross), var(--fade);
+  -webkit-mask-size: 32px 32px, 100% 100%;
+  mask-size: 32px 32px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 /* "Live" status dot: a soft pulse, disabled under reduced motion above. */
