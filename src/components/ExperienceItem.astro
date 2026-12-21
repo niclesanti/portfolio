@@ -1,4 +1,5 @@
 ---
+import Tag from '@/components/Tag.astro';
 import type { Experience } from '@/data/profile';
 
 interface Props {
@@ -12,26 +13,31 @@ const highlights = compact ? item.highlights.slice(0, 3) : item.highlights;
 
 <article class="border-line border-b pb-8">
   <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-    <h3 class="font-display text-ink text-xl">
-      {item.role} <span class="text-ink-soft">· {item.company}</span>
+    <h3 class="text-ink text-lg font-semibold tracking-[-0.01em]">
+      {item.role}
     </h3>
     <p class="text-ink-soft shrink-0 font-mono text-xs">{item.period}</p>
   </div>
-  <p class="text-ink-soft mt-1 font-mono text-xs">{item.location}</p>
+  <p class="text-ink-soft mt-1 font-mono text-xs">
+    <span class="text-signal">@</span>{item.company} · {item.location}
+  </p>
 
-  <p class="text-ink mt-4">{item.summary}</p>
+  <p class="text-ink mt-4 leading-relaxed">{item.summary}</p>
 
-  <ul class="text-ink-soft mt-4 list-disc space-y-2 pl-5 text-sm marker:text-signal">
-    {highlights.map((highlight) => <li>{highlight}</li>)}
-  </ul>
-
-  <ul class="mt-5 flex flex-wrap gap-2" aria-label="Stack">
+  <ul class="text-ink-soft mt-4 space-y-2 text-sm leading-relaxed">
     {
-      item.stack.map((tech) => (
-        <li class="border-line text-ink-soft rounded-full border px-3 py-1 font-mono text-[11px]">
-          {tech}
+      highlights.map((highlight) => (
+        <li class="relative pl-5">
+          <span class="text-signal absolute left-0 font-mono" aria-hidden="true">
+            ›
+          </span>
+          {highlight}
         </li>
       ))
     }
+  </ul>
+
+  <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
+    {item.stack.map((tech) => <Tag>{tech}</Tag>)}
   </ul>
 </article>

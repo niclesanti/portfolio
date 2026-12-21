@@ -7,6 +7,11 @@ export const SITE = {
   name: 'Santiago Nicle',
   email: 'niclesantiago@gmail.com',
   location: 'Santa Fe, Argentina',
+  // Short job title and core stack, shown in the hero's API-response card.
+  title: 'Backend Developer',
+  coreStack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
+  // Source of this site, linked from the footer.
+  repo: 'https://github.com/niclesanti/portfolio',
   social: [
     { label: 'GitHub', href: 'https://github.com/niclesanti' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/santiago-nicle' },
@@ -21,7 +26,7 @@ export const SITE = {
 
 export const SITE_COPY: Record<
   Lang,
-  { role: string; tagline: string; description: string; status: string }
+  { role: string; tagline: string; description: string; seeking: string; availability: string }
 > = {
   en: {
     role: 'Backend Developer · Java & Spring Boot',
@@ -29,7 +34,8 @@ export const SITE_COPY: Record<
       'I design robust, maintainable systems, built to scale, that solve real operational problems.',
     description:
       'Portfolio of Santiago Nicle, backend developer (Java & Spring Boot): software architecture, data modeling, security and infrastructure.',
-    status: 'Open to full-time backend or full stack roles · Remote, hybrid or on-site in Santa Fe / Rosario, Argentina',
+    seeking: 'Backend or full stack roles',
+    availability: 'Full-time · remote, hybrid or on-site (Santa Fe / Rosario)',
   },
   es: {
     role: 'Backend Developer · Java & Spring Boot',
@@ -37,7 +43,8 @@ export const SITE_COPY: Record<
       'Diseño sistemas robustos, mantenibles y escalables a futuro que resuelven problemas operativos reales.',
     description:
       'Portfolio de Santiago Nicle, desarrollador backend (Java y Spring Boot): arquitectura de software, modelado de datos, seguridad e infraestructura.',
-    status: 'Disponible para roles backend o full stack, full-time · Remoto, híbrido o presencial en Santa Fe / Rosario, Argentina',
+    seeking: 'Roles backend o full stack',
+    availability: 'Full-time · remoto, híbrido o presencial (Santa Fe / Rosario)',
   },
 };
 

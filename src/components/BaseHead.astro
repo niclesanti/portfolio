@@ -89,9 +89,8 @@ const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((lo
 <meta name="robots" content="index, follow" />
 
 {/* Fonts API (Astro 5.x+)*/}
-<Font cssVariable="--ff-display" preload />
 <Font cssVariable="--ff-body" preload />
-<Font cssVariable="--ff-mono" />
+<Font cssVariable="--ff-mono" preload />
 
 {/* Theme Toggle Script */}
 <script is:inline>

@@ -28,7 +28,7 @@ root and Spanish under `/es/`. Every content change must be made in both languag
 - [Astro](https://docs.astro.build) 7 (static output), TypeScript strict
 - Tailwind CSS v4 via `@tailwindcss/vite` + `@tailwindcss/typography`
 - Content Collections (Zod schemas) for projects
-- `@astrojs/sitemap`, Astro Fonts API (Fraunces, Inter, Space Mono)
+- `@astrojs/sitemap`, Astro Fonts API (Geist, Geist Mono)
 - Node.js >= 22
 
 ## Structure
@@ -68,6 +68,7 @@ astro.config.mjs      # site URL, integrations, fonts
   unfinished entries.
 - **Styling** uses the design tokens in `src/styles/global.css`
   (`--paper`, `--ink`, `--ink-soft`, `--signal`, `--line`, `--surface`).
+  Stack items use `<Tag>`; section headings use `<SectionHeading index={n}>`.
   Never hardcode hex colors in components; keep dark mode working via the `.dark` class.
 - Use the `@/*` path alias for imports from `src/`.
 - Code, comments, identifiers, and commit messages in English.

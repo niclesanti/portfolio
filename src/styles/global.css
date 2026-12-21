@@ -13,23 +13,23 @@
 :root {
   color-scheme: light;
 
-  --paper: #f7f6f3; /* page background */
-  --ink: #15161b; /* primary text */
-  --ink-soft: #5b5d66; /* secondary text */
-  --signal: #3d3dff; /* the one accent color */
-  --line: #e4e2dc; /* borders, rules */
-  --surface: #efeeea; /* cards, raised panels */
+  --paper: #f8f8f6; /* page background */
+  --ink: #131417; /* primary text */
+  --ink-soft: #5c5f68; /* secondary text */
+  --signal: #157a3e; /* the one accent color: a "200 OK" green */
+  --line: #e3e3de; /* borders, rules */
+  --surface: #efefeb; /* cards, raised panels */
 }
 
 .dark {
   color-scheme: dark;
 
-  --paper: #101114;
-  --ink: #f2f1ed;
-  --ink-soft: #9a9ca6;
-  --signal: #7b7bff;
-  --line: #26272c;
-  --surface: #1a1b20;
+  --paper: #0d0e10;
+  --ink: #ededea;
+  --ink-soft: #9b9ea8;
+  --signal: #4ade80;
+  --line: #24262b;
+  --surface: #16171b;
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -46,7 +46,7 @@
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
      astro.config.mjs). These map them to font-display / font-body /
      font-mono utility classes. */
-  --font-display: var(--ff-display);
+  --font-display: var(--ff-body);
   --font-body: var(--ff-body);
   --font-mono: var(--ff-mono);
 }
@@ -61,6 +61,25 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Dates, counts and periods line up in columns. */
+  time,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
@@ -82,12 +101,42 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+    }
+
     ::view-transition-group(*),
     ::view-transition-old(*),
     ::view-transition-new(*) {
       animation: none !important;
     }
   }
+}
+
+/* Faint engineering-paper dot grid, faded out towards the edges. Used once,
+   behind the hero, to give the page a technical texture without noise. */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-ink) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 80%);
+}
+
+/* "Live" status dot: a soft pulse, disabled under reduced motion above. */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+.status-dot {
+  animation: pulse-ring 1.8s ease-out infinite;
 }
 
 /* Tune @tailwindcss/typography to use the site's tokens instead of its
@@ -103,8 +152,38 @@
   --tw-prose-quote-borders: var(--color-signal);
   --tw-prose-code: var(--color-ink);
 }
+.prose :where(code):not(:where(pre code)) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: 400;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+  content: none;
+}
 .prose :where(h2, h3, h4) {
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* Project write-ups: h2 reads as a mono section label, like the site headings. */
+.prose :where(h2) {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.5rem;
+}
+.prose :where(h2)::before {
+  content: '## ';
+  color: var(--color-signal);
 }
 .prose :where(a) {
   text-decoration-thickness: 1px;
