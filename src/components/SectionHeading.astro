@@ -1,17 +1,28 @@
 ---
 interface Props {
   eyebrow: string;
+  /** Position of the section on the page, rendered as "01", "02"... */
+  index?: number;
   count?: number;
 }
 
-const { eyebrow, count } = Astro.props;
+const { eyebrow, index, count } = Astro.props;
 ---
 
-<div class="border-line mb-8 flex items-baseline justify-between border-b pb-3">
-  <h2 class="text-ink-soft font-mono text-xs tracking-[0.2em] uppercase">{eyebrow}</h2>
+<div class="border-line mb-8 flex items-baseline justify-between gap-4 border-b pb-3">
+  <h2 class="text-ink flex items-baseline gap-3 font-mono text-xs font-medium tracking-[0.12em] uppercase">
+    {
+      typeof index === 'number' && (
+        <span class="text-signal" aria-hidden="true">
+          {String(index).padStart(2, '0')}
+        </span>
+      )
+    }
+    {eyebrow}
+  </h2>
   {
     typeof count === 'number' && (
-      <span class="text-ink-soft font-mono text-xs">({String(count).padStart(2, '0')})</span>
+      <span class="text-ink-soft font-mono text-xs">[{String(count).padStart(2, '0')}]</span>
     )
   }
 </div>

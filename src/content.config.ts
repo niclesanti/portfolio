@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 // "work" entries live in src/content/work/<lang>/*.md (lang: en | es).
 // The id keeps the locale folder, e.g. en/tire-asset-management; the part
-// after the folder is the URL slug at /work/<slug> (and /es/work/<slug>).
+// after the folder is the URL slug at /work/<slug> (and /en/work/<slug>).
 // Use the same filename in both locale folders.
 const work = defineCollection({
   loader: glob({ base: './src/content/work', pattern: '**/*.md' }),

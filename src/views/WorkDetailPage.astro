@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
+import Tag from '@/components/Tag.astro';
 import { formatPeriod } from '@/utils/formatDate';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
 import type { WorkEntry } from '@/utils/work';
@@ -20,7 +21,7 @@ const period = formatPeriod(date, endDate, lang, t('work.present'));
 ---
 
 <BaseLayout title={title} description={summary}>
-  <article class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
+  <article class="mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-24 sm:pt-24">
     <a
       href={localizePath(lang, 'work')}
       class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
@@ -28,30 +29,38 @@ const period = formatPeriod(date, endDate, lang, t('work.present'));
       ← {t('work.back')}
     </a>
 
-    <h1 class="font-display text-ink mt-6 max-w-2xl text-3xl font-medium sm:text-4xl">
+    <h1 class="text-ink font-semibold tracking-[-0.02em] mt-6 max-w-2xl text-3xl sm:text-4xl">
       {title}
     </h1>
     <p class="text-ink-soft mt-4 max-w-2xl">{summary}</p>
 
     <dl
-      class="border-line text-ink-soft mt-6 grid gap-x-8 gap-y-2 border-y py-4 font-mono text-xs sm:grid-cols-2"
+      class="border-line mt-8 grid grid-cols-[5.5rem_1fr] gap-x-6 gap-y-3 border-y py-5 text-sm sm:grid-cols-[7rem_1fr]"
     >
-      <div><dt class="inline">{t('work.role')} — </dt><dd class="inline">{role}</dd></div>
-      <div><dt class="inline">{t('work.period')} — </dt><dd class="inline">{period}</dd></div>
+      <dt class="text-ink-soft font-mono text-xs leading-5">{t('work.role')}</dt>
+      <dd class="text-ink">{role}</dd>
+      <dt class="text-ink-soft font-mono text-xs leading-5">{t('work.period')}</dt>
+      <dd class="text-ink font-mono text-xs leading-5">{period}</dd>
       {
         context && (
-          <div class="sm:col-span-2">
-            <dt class="inline">{t('work.context')} — </dt>
-            <dd class="inline">{context}</dd>
-          </div>
+          <>
+            <dt class="text-ink-soft font-mono text-xs leading-5">{t('work.context')}</dt>
+            <dd class="text-ink">{context}</dd>
+          </>
         )
       }
       {
         tags.length > 0 && (
-          <div class="sm:col-span-2">
-            <dt class="inline">{t('work.stack')} — </dt>
-            <dd class="inline">{tags.join(', ')}</dd>
-          </div>
+          <>
+            <dt class="text-ink-soft font-mono text-xs leading-5">{t('work.stack')}</dt>
+            <dd>
+              <ul class="flex flex-wrap gap-1.5">
+                {tags.map((tag) => (
+                  <Tag>{tag}</Tag>
+                ))}
+              </ul>
+            </dd>
+          </>
         )
       }
     </dl>
