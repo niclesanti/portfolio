@@ -14,16 +14,16 @@ export default defineConfig({
   site: SITE_URL,
   base: BASE_PATH,
 
-  // English at the root, Spanish under /es/.
+  // Spanish at the root (LATAM audience), English under /en/.
   i18n: {
-    locales: ['en', 'es'],
-    defaultLocale: 'en',
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
     routing: { prefixDefaultLocale: false },
   },
 
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+      i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
     }),
   ],
 
@@ -37,28 +37,22 @@ export default defineConfig({
   // Astro's built-in Fonts API: self-hosts and optimizes these at build time
   // (no Google-hosted requests, no extra npm packages, automatic preloading).
   // Each cssVariable below is consumed in src/styles/global.css inside the
-  // Tailwind @theme block (--font-display, --font-body, --font-mono).
+  // Tailwind @theme block (--font-body / --font-display and --font-mono).
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Fraunces',
-      cssVariable: '--ff-display',
-      weights: ['400', '500', '600'],
-      styles: ['normal', 'italic'],
-      subsets: ['latin'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Inter',
+      name: 'Geist',
       cssVariable: '--ff-body',
       weights: ['400', '500', '600'],
+      styles: ['normal'],
       subsets: ['latin'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Space Mono',
+      name: 'Geist Mono',
       cssVariable: '--ff-mono',
-      weights: ['400', '700'],
+      weights: ['400', '500'],
+      styles: ['normal'],
       subsets: ['latin'],
     },
   ],

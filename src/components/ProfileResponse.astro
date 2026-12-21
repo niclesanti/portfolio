@@ -1,0 +1,74 @@
+---
+// The hero's "API response": the profile summary rendered as the JSON a
+// backend would return for GET /developers/<handle>. Purely presentational;
+// every value comes from src/site.config.ts, so it stays in sync per locale.
+import { SITE, SITE_COPY } from '@/site.config';
+import { resolveLang } from '@/i18n/ui';
+
+const lang = resolveLang(Astro.currentLocale);
+const copy = SITE_COPY[lang];
+const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
+
+type Value = string | readonly string[] | { enum: string };
+const fields: [string, Value][] = [
+  ['name', SITE.name],
+  ['role', SITE.title],
+  ['stack', SITE.coreStack],
+  ['location', SITE.location],
+  ['seeking', copy.seeking],
+  ['availability', copy.availability],
+  ['status', { enum: 'OPEN_TO_WORK' }],
+];
+---
+
+<figure
+  class="border-line bg-surface/60 overflow-hidden rounded-lg border font-mono text-[12px] leading-6 sm:text-[13px]"
+>
+  <figcaption
+    class="border-line text-ink-soft flex items-center justify-between gap-3 border-b px-4 py-2"
+  >
+    <span class="min-w-0 truncate">
+      <span class="text-ink font-medium">GET</span> /developers/{handle}
+    </span>
+    <span class="text-signal flex shrink-0 items-center gap-1.5">
+      <span class="status-dot bg-signal h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
+      200 OK
+    </span>
+  </figcaption>
+
+  <div class="text-ink-soft px-4 py-3">
+    <span>{'{'}</span>
+    <dl class="pl-4">
+      {
+        fields.map(([key, value], index) => {
+          const comma = index < fields.length - 1 ? ',' : '';
+          return (
+            <div class="-indent-[2ch] pl-[2ch]">
+              <dt class="text-ink inline">"{key}":</dt>{' '}
+              <dd class="inline">
+                {typeof value === 'string' ? (
+                  <span class="text-signal">"{value}"</span>
+                ) : 'enum' in value ? (
+                  <span class="text-ink">{value.enum}</span>
+                ) : (
+                  <span>
+                    [
+                    {value.map((item, i) => (
+                      <span>
+                        <span class="text-signal">"{item}"</span>
+                        {i < value.length - 1 ? ', ' : ''}
+                      </span>
+                    ))}
+                    ]
+                  </span>
+                )}
+                {comma}
+              </dd>
+            </div>
+          );
+        })
+      }
+    </dl>
+    <span>{'}'}</span>
+  </div>
+</figure>

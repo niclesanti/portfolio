@@ -9,8 +9,8 @@ backend work: APIs, services, data modeling, infrastructure, and the engineering
 decisions behind them.
 
 It started from an Astro portfolio starter; the placeholder copy has been replaced
-with the owner's real profile and projects. The site is bilingual: English at the
-root and Spanish under `/es/`. Every content change must be made in both languages.
+with the owner's real profile and projects. The site is bilingual: Spanish at the
+root (default, LATAM audience) and English under `/en/`. Every content change must be made in both languages.
 
 ### Positioning rules
 
@@ -28,7 +28,7 @@ root and Spanish under `/es/`. Every content change must be made in both languag
 - [Astro](https://docs.astro.build) 7 (static output), TypeScript strict
 - Tailwind CSS v4 via `@tailwindcss/vite` + `@tailwindcss/typography`
 - Content Collections (Zod schemas) for projects
-- `@astrojs/sitemap`, Astro Fonts API (Fraunces, Inter, Space Mono)
+- `@astrojs/sitemap`, Astro Fonts API (Geist, Geist Mono)
 - Node.js >= 22
 
 ## Structure
@@ -41,7 +41,7 @@ src/
   content.config.ts   # "work" collection schema
   content/work/<lang>/*.md  # one project per file and locale; filename = URL slug (/work/<slug>)
   views/              # page bodies shared by the en and es routes
-  assets/profile.jpg  # profile photo (optimized by astro:assets)
+  assets/foto-perfil.jpg  # square profile photo (optimized by astro:assets)
   components/         # Astro components (Header, Footer, WorkRow, ThemeToggle, ...)
   layouts/BaseLayout.astro  # SEO, canonical and Open Graph metadata
   pages/              # thin routes: index, about, work/*, 404, and the same under es/
@@ -68,6 +68,7 @@ astro.config.mjs      # site URL, integrations, fonts
   unfinished entries.
 - **Styling** uses the design tokens in `src/styles/global.css`
   (`--paper`, `--ink`, `--ink-soft`, `--signal`, `--line`, `--surface`).
+  Stack items use `<Tag>`; section headings use `<SectionHeading index={n}>`.
   Never hardcode hex colors in components; keep dark mode working via the `.dark` class.
 - Use the `@/*` path alias for imports from `src/`.
 - Code, comments, identifiers, and commit messages in English.

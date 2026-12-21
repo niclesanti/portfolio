@@ -1,4 +1,5 @@
 ---
+import Tag from '@/components/Tag.astro';
 import type { SkillGroup } from '@/data/profile';
 
 interface Props {
@@ -8,17 +9,16 @@ interface Props {
 const { groups } = Astro.props;
 ---
 
-<dl class="grid gap-6 sm:grid-cols-2">
+<!-- A two-column spec table: area on the left, its tools on the right. -->
+<dl class="divide-line divide-y">
   {
     groups.map((group) => (
-      <div>
-        <dt class="text-ink mb-2 text-sm font-medium">{group.area}</dt>
+      <div class="grid gap-2 py-4 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-6">
+        <dt class="text-ink-soft font-mono text-xs sm:pt-1">{group.area}</dt>
         <dd>
-          <ul class="flex flex-wrap gap-2">
+          <ul class="flex flex-wrap gap-1.5">
             {group.items.map((item) => (
-              <li class="border-line text-ink-soft rounded-full border px-3 py-1 font-mono text-[11px]">
-                {item}
-              </li>
+              <Tag>{item}</Tag>
             ))}
           </ul>
         </dd>

@@ -9,9 +9,9 @@ interface Props {
 const { href, download, variant = 'solid', class: className } = Astro.props;
 
 const base =
-  'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors';
+  'inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors';
 const variants = {
-  solid: 'bg-ink text-paper hover:bg-signal',
+  solid: 'bg-ink text-paper hover:bg-signal hover:text-paper',
   ghost: 'border border-line text-ink hover:border-signal hover:text-signal',
 };
 

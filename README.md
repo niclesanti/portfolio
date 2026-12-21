@@ -1,7 +1,7 @@
 # portfolio
 
 Personal portfolio of **Santiago Nicle**, backend developer (Java & Spring Boot).
-Live at **https://niclesanti.github.io/portfolio/** (English) and `/es/` (Spanish).
+Live at **https://niclesanti.github.io/portfolio/** (Spanish) and `/en/` (English).
 
 Built with Astro, TypeScript and Tailwind CSS. See [`AGENTS.md`](AGENTS.md) for the
 structure and conventions.
