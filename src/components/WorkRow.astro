@@ -17,6 +17,13 @@ const month = (d: Date) => String(d.getUTCMonth() + 1).padStart(2, '0');
 const stamp = (d: Date) => `${month(d)}/${d.getUTCFullYear()}`;
 // Month precision is all the content carries, so `<time>` says exactly that.
 const isoMonth = (d: Date) => `${d.getUTCFullYear()}-${month(d)}`;
+
+// The context line is a " · "-separated list. Short units ("Equipo de 2",
+// "Team of 2") never break inside; long ones still wrap so 320px never
+// overflows. Each separator stays glued to the unit before it, so no line
+// starts with "·".
+const SHORT_UNIT = 24;
+const contextUnits = context ? context.split(' · ') : [];
 ---
 
 {/* The title link stretches over the whole row, so the row stays clickable while
@@ -41,7 +48,17 @@ const isoMonth = (d: Date) => `${d.getUTCFullYear()}-${month(d)}`;
         {title}
       </a>
     </h3>
-    {context && <p class="text-ink-soft mt-1 font-mono text-xs leading-5 text-pretty">{context}</p>}
+    {
+      contextUnits.length > 0 && (
+        <p class="text-ink-soft mt-1 font-mono text-xs leading-5 text-pretty">
+          {contextUnits.map((unit, i) => (
+            <>
+              <span class:list={[unit.length <= SHORT_UNIT && 'whitespace-nowrap']}>{unit}{i < contextUnits.length - 1 && '\u00a0·'}</span>{' '}
+            </>
+          ))}
+        </p>
+      )
+    }
     <p class="text-ink-soft mt-2 text-sm leading-relaxed sm:line-clamp-2">{summary}</p>
     {
       tags.length > 0 && (

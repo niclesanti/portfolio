@@ -24,12 +24,12 @@ const { item, compact = false } = Astro.props;
 
   {
     compact ? (
-      <p class="text-ink-soft mt-4 max-w-2xl text-sm leading-relaxed">{item.highlights[0]}</p>
+      <p class="text-ink-soft mt-4 max-w-xl text-sm leading-relaxed">{item.highlights[0]}</p>
     ) : (
       <>
         <p class="text-ink mt-4 max-w-2xl leading-relaxed">{item.summary}</p>
 
-        <ul class="text-ink-soft mt-4 max-w-2xl space-y-2 text-sm leading-relaxed">
+        <ul class="text-ink-soft mt-4 max-w-xl space-y-2 text-sm leading-relaxed">
           {item.highlights.map((highlight) => (
             <li class="relative pl-5">
               <span class="text-signal absolute left-0 font-mono" aria-hidden="true">
