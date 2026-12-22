@@ -274,7 +274,7 @@
       },
       {
         "name": "status-pulse",
-        "value": "1.8s ease-out infinite",
+        "value": "1.8s ease-out 3",
         "purpose": "Live status dot."
       },
       {
@@ -360,7 +360,7 @@
       "kind": "custom",
       "description": "Signature hero panel: the profile as a JSON response.",
       "html": "<figure class=\"ds-response\"><figcaption class=\"ds-response-bar\"><span><b class=\"ds-response-key\">GET</b> /developers/santiago-nicle</span><span class=\"ds-response-status\"><span class=\"ds-response-dot\" aria-hidden=\"true\"></span>200 OK</span></figcaption><div class=\"ds-response-body\">{<div class=\"ds-response-line\"><span class=\"ds-response-key\">\"name\":</span> <span class=\"ds-response-value\">\"Santiago Nicle\"</span>,</div><div class=\"ds-response-line\"><span class=\"ds-response-key\">\"status\":</span> <span class=\"ds-response-key\">OPEN_TO_WORK</span></div>}</div></figure>",
-      "css": ".ds-response { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in oklab, var(--surface) 60%, transparent); color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 13px; line-height: 24px; } .ds-response-bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .ds-response-key { color: var(--ink); font-weight: 400; } .ds-response-bar .ds-response-key { font-weight: 500; } .ds-response-status { display: flex; align-items: center; gap: 6px; color: var(--signal); } .ds-response-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--signal); animation: ds-pulse 1.8s ease-out infinite; } .ds-response-body { padding: 12px 16px; } .ds-response-line { padding-left: 16px; } .ds-response-value { color: var(--signal); } @keyframes ds-pulse { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 55%, transparent); } to { box-shadow: 0 0 0 7px transparent; } } @media (prefers-reduced-motion: reduce) { .ds-response-dot { animation: none; } }"
+      "css": ".ds-response { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in oklab, var(--surface) 60%, transparent); color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 13px; line-height: 24px; } .ds-response-bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .ds-response-key { color: var(--ink); font-weight: 400; } .ds-response-bar .ds-response-key { font-weight: 500; } .ds-response-status { display: flex; align-items: center; gap: 6px; color: var(--signal); } .ds-response-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--signal); animation: ds-pulse 1.8s ease-out 3; } .ds-response-body { padding: 12px 16px; } .ds-response-line { padding-left: 16px; } .ds-response-value { color: var(--signal); } @keyframes ds-pulse { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 55%, transparent); } to { box-shadow: 0 0 0 7px transparent; } } @media (prefers-reduced-motion: reduce) { .ds-response-dot { animation: none; } }"
     },
     {
       "name": "Diagram Tabs",

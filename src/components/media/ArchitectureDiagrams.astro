@@ -58,42 +58,44 @@ const tabbed = items.length > 1;
 
   {
     items.map(({ diagram, id, caption, attrs }, i) => (
-      <figure
+      <div
         id={id}
         class="mt-5"
         hidden={i > 0}
         {...(tabbed ? { role: 'tabpanel', 'aria-labelledby': `${id}-tab` } : {})}
       >
-        <button
-          type="button"
-          class="diagram-frame group w-full cursor-zoom-in"
-          aria-label={`${t('gallery.open')}: ${caption}`}
-          {...attrs}
-        >
-          <img
-            src={diagram.image.src}
-            width={diagram.image.width}
-            height={diagram.image.height}
-            alt={caption}
-            loading="lazy"
-            decoding="async"
-            class="mx-auto h-auto max-h-[30rem] w-auto max-w-full object-contain"
-          />
-          <span class="diagram-hint" aria-hidden="true">⤢</span>
-        </button>
-        <figcaption class="text-ink-soft mt-3 text-sm leading-relaxed">
-          {diagram.planned && (
-            <span class="border-signal/40 text-signal mr-2 inline-block rounded-full border px-2 py-0.5 align-middle font-mono text-[10px] tracking-wide uppercase">
-              {t('work.planned')}
-            </span>
-          )}
-          {caption}
-        </figcaption>
-      </figure>
+        <figure>
+          <button
+            type="button"
+            class="diagram-frame group w-full cursor-zoom-in"
+            aria-label={`${t('gallery.open')}: ${caption}`}
+            {...attrs}
+          >
+            <img
+              src={diagram.image.src}
+              width={diagram.image.width}
+              height={diagram.image.height}
+              alt={caption}
+              loading="lazy"
+              decoding="async"
+              class="mx-auto h-auto max-h-[30rem] w-auto max-w-full object-contain"
+            />
+            <span class="diagram-hint" aria-hidden="true">⤢</span>
+          </button>
+          <figcaption class="text-ink-soft mt-3 text-sm leading-relaxed">
+            {diagram.planned && (
+              <span class="border-signal/40 text-signal mr-2 inline-block rounded-full border px-2 py-0.5 align-middle font-mono text-[10px] tracking-wide uppercase">
+                {t('work.planned')}
+              </span>
+            )}
+            {caption}
+          </figcaption>
+        </figure>
+      </div>
     ))
   }
 
-  {note && <p class="text-ink-soft/80 mt-3 font-mono text-[11px]">{note}</p>}
+  {note && <p class="text-ink-soft mt-3 font-mono text-[11px]">{note}</p>}
 </section>
 
 <script>

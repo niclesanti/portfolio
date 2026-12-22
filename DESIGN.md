@@ -257,7 +257,7 @@ Components are compact and exact: small labels, thin borders, tight radii and qu
 
 - **Brand handle:** `~/santiago-nicle` in Geist Mono with a green `~/`. It types itself once per page change, 75ms per character after a 350ms delay, with a block cursor from 640px. This is a protected brand asset, and it deliberately keeps running under reduced motion because it is short.
 - **Links:** mono, 0.75rem (11px on small screens), Soft Ink at rest and Ink on hover. The current page gets Ink text on Surface.
-- **Small screens:** links stay inline, without a menu button. Only the contact link is hidden.
+- **Small screens:** links stay inline, without a menu button. Only the contact link is hidden. Below 360px the handle shortens to `~/santiago` so it never cuts mid-letter.
 
 ### Section Heading
 
@@ -265,11 +265,11 @@ An uppercase mono label above a hairline, with a green two-digit index on the le
 
 ### Project Row
 
-A full-width link with date, title, summary, up to four technologies and an arrow. On hover the title and arrow turn Signal Green, the hairline darkens to Soft Ink and the arrow moves 4px. There is no card around it.
+A full-width link with date, title, summary, up to four technologies and an arrow. On hover the title and arrow turn Signal Green, the hairline darkens to Soft Ink and the arrow moves 4px. There is no card around it. The title is a heading, and its link stretches over the whole row.
 
 ### Profile Response
 
-The signature component. The hero profile appears as the JSON body of `GET /developers/santiago-nicle`, with a bordered caption bar and a pulsing `200 OK` status. Keys are Ink, strings are Signal Green and punctuation is Soft Ink. The markup is a real description list, so it reads correctly without the visual reference.
+The signature component. The hero profile appears as the JSON body of `GET /developers/santiago-nicle`, with a bordered caption bar and a `200 OK` status whose dot pulses three times on load. Keys are Ink, strings are Signal Green and punctuation is Soft Ink. The markup is a real description list, so it reads correctly without the visual reference.
 
 ### Media Frames
 
@@ -281,7 +281,7 @@ Fully rounded mono tabs in a Surface track. The selected tab takes a Paper fill,
 
 ### Image Viewer
 
-A full-screen dialog with round controls, a mono counter, a caption and zoom for diagrams. It fades in over 180ms while the image area scales from 98% over 220ms. Both animations are off under reduced motion.
+A full-screen dialog with round 44px controls, a mono counter, a caption and zoom for diagrams. It fades in over 180ms while the image area scales from 98% over 220ms. Both animations are off under reduced motion. Below 640px the previous and next buttons sit on either side of the caption, clear of the image; swiping also works.
 
 ## Do's and Don'ts
 

@@ -15,9 +15,10 @@ const lang = resolveLang(Astro.currentLocale);
 const stamp = `${String(date.getUTCMonth() + 1).padStart(2, '0')}/${date.getUTCFullYear()}`;
 ---
 
-<a
-  href={localizePath(lang, `work/${workSlug(entry)}`)}
-  class="group border-line hover:border-ink-soft grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-b py-5 transition-colors first:pt-0 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-6"
+{/* The title link stretches over the whole row, so the row stays clickable while
+    the link's accessible name is just the project title. */}
+<article
+  class="group border-line relative hover:border-ink-soft grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-b py-5 transition-colors first:pt-0 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-6"
 >
   <time
     datetime={date.toISOString()}
@@ -26,21 +27,21 @@ const stamp = `${String(date.getUTCMonth() + 1).padStart(2, '0')}/${date.getUTCF
     {stamp}
   </time>
 
-  <span class="min-w-0">
-    <span
-      class="text-ink group-hover:text-signal block text-lg font-semibold tracking-[-0.01em] transition-colors"
+  <div class="min-w-0">
+    <h3
+      class="text-ink group-hover:text-signal text-lg font-semibold tracking-[-0.01em] transition-colors"
     >
-      {title}
-    </span>
-    <span class="text-ink-soft mt-1 block text-sm leading-relaxed sm:line-clamp-2">{summary}</span>
+      <a href={localizePath(lang, `work/${workSlug(entry)}`)} class="after:absolute after:inset-0">
+        {title}
+      </a>
+    </h3>
+    <p class="text-ink-soft mt-1 text-sm leading-relaxed sm:line-clamp-2">{summary}</p>
     {
       tags.length > 0 && (
-        <span class="text-ink-soft/80 mt-3 block font-mono text-[11px]">
-          {tags.slice(0, 4).join(' · ')}
-        </span>
+        <p class="text-ink-soft mt-3 font-mono text-[11px]">{tags.slice(0, 4).join(' · ')}</p>
       )
     }
-  </span>
+  </div>
 
   <span
     aria-hidden="true"
@@ -48,4 +49,4 @@ const stamp = `${String(date.getUTCMonth() + 1).padStart(2, '0')}/${date.getUTCF
   >
     →
   </span>
-</a>
+</article>

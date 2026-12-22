@@ -139,7 +139,8 @@
   mask-composite: intersect;
 }
 
-/* "Live" status dot: a soft pulse, disabled under reduced motion above. */
+/* "Live" status dot: three soft pulses on load, then still. Disabled
+   under reduced motion above. */
 @keyframes pulse-ring {
   0% {
     box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 55%, transparent);
@@ -149,7 +150,7 @@
   }
 }
 .status-dot {
-  animation: pulse-ring 1.8s ease-out infinite;
+  animation: pulse-ring 1.8s ease-out 3;
 }
 
 /* Tune @tailwindcss/typography to use the site's tokens instead of its

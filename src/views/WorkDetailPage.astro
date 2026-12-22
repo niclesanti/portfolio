@@ -31,10 +31,10 @@ const hasMedia = shotCount > 0 || diagrams.length > 0;
 ---
 
 <BaseLayout title={title} description={summary}>
-  <article class="mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-24 sm:pt-24">
+  <article class="wrap-break-word mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-24 sm:pt-24">
     <a
       href={localizePath(lang, 'work')}
-      class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
+      class="text-ink-soft hover:text-signal -my-2 inline-block py-2 font-mono text-xs transition-colors"
     >
       ← {t('work.back')}
     </a>
@@ -45,7 +45,7 @@ const hasMedia = shotCount > 0 || diagrams.length > 0;
     <p class="text-ink-soft mt-4 max-w-2xl">{summary}</p>
 
     <dl
-      class="border-line mt-8 grid grid-cols-[5.5rem_1fr] gap-x-6 gap-y-3 border-y py-5 text-sm sm:grid-cols-[7rem_1fr]"
+      class="border-line mt-8 grid grid-cols-[min(5.5rem,30%)_minmax(0,1fr)] gap-x-6 gap-y-3 border-y py-5 text-sm sm:grid-cols-[7rem_minmax(0,1fr)]"
     >
       <dt class="text-ink-soft font-mono text-xs leading-5">{t('work.role')}</dt>
       <dd class="text-ink">{role}</dd>

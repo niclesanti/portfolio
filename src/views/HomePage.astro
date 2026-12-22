@@ -61,7 +61,7 @@ const aboutHref = localizePath(lang, 'about');
     {
       allWork.length > selected.length && (
         <div class="mt-6">
-          <a href={workHref} class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
+          <a href={workHref} class="text-ink-soft hover:text-signal -my-2 inline-block py-2 font-mono text-xs transition-colors">
             {t('work.all')} ({allWork.length}) →
           </a>
         </div>
@@ -73,7 +73,7 @@ const aboutHref = localizePath(lang, 'about');
     <SectionHeading index={2} eyebrow={t('section.experience')} />
     {profile.experience.map((item) => <ExperienceItem item={item} compact />)}
     <div class="mt-6">
-      <a href={aboutHref} class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
+      <a href={aboutHref} class="text-ink-soft hover:text-signal -my-2 inline-block py-2 font-mono text-xs transition-colors">
         {t('experience.full')} →
       </a>
     </div>
@@ -96,7 +96,7 @@ const aboutHref = localizePath(lang, 'about');
       />
       <div>
         <p class="text-ink-soft max-w-xl leading-relaxed">{profile.about[0]}</p>
-        <a href={aboutHref} class="text-signal mt-4 inline-block font-mono text-xs hover:underline">
+        <a href={aboutHref} class="text-signal mt-2 inline-block py-2 font-mono text-xs hover:underline">
           {t('about.more')} →
         </a>
       </div>
