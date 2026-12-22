@@ -1,0 +1,25 @@
+---
+// Profile photo, cropped to a head-and-shoulders portrait so the face stays
+// readable at small sizes. Size and placement come from the parent via `class`.
+import { Image } from 'astro:assets';
+import { resolveLang, useTranslations } from '@/i18n/ui';
+import profilePhoto from '@/assets/foto-perfil.jpg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const t = useTranslations(resolveLang(Astro.currentLocale));
+---
+
+<div class:list={['border-line bg-surface aspect-square overflow-hidden rounded-lg border', className]}>
+  <Image
+    src={profilePhoto}
+    alt={t('about.photoAlt')}
+    width={640}
+    height={640}
+    loading="eager"
+    class="h-full w-full origin-[51%_9%] scale-[1.45] object-cover dark:brightness-[0.85]"
+  />
+</div>

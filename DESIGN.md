@@ -203,9 +203,11 @@ Every page uses one centered column with a maximum width of 768px. Gutters are 2
 - **Screenshots:** one column, then two from 640px. Phone screenshots go from two columns to four.
 - **Header:** sticky, 56px tall. Home sections use an 80px scroll margin so anchors clear it.
 
-- **Home:** the hero sets the name, the green mono role and a short plain-text list of facts (role sought, location, availability), with a small 8px-rounded photo beside them (above them below 640px). Experience is compact (role, company, period and one highlight) and Skills lists only the core groups; the About page keeps the full versions. Work, Experience, Skills and About each close with an onward link. The footer on home keeps only "Top", since the contact section sits right above it.
+- **Home:** the hero sets the name, the green mono role and a short plain-text list of facts (role sought, location, availability), with the profile photo to their left as one identity block: 160px and as tall as the text from 640px, 64px beside the name alone below it. Experience is compact (role, company, period and one highlight) and Skills lists only the core groups; the About page keeps the full versions. Work, Experience, Skills and About each close with an onward link. The footer on home keeps only "Top", since the contact section sits right above it.
+- **About:** from 640px a 192px side column holds the profile photo and the key facts next to the biography. Below 640px the photo sits beside the name and the facts follow the biography.
+- **Profile photo:** always `ProfilePhoto`, a head-and-shoulders crop with a hairline border, dimmed to 85% brightness in dark mode.
 
-A faint grid of crosshair marks (32px tile, Ink at 7%) sits behind the home hero and fades towards its edges. It is used once, on that hero only.
+A faint grid of crosshair marks (32px tile, Ink at 3%) sits behind the home hero and fades towards its edges. It is used once, on that hero only.
 
 ## Elevation & Depth
 
