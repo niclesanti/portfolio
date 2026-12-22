@@ -1,8 +1,10 @@
 ---
-// Pairs with the no-FOUC inline script in BaseLayout's <head>, which sets
-// the initial .dark class before first paint. This component only handles
-// the click-to-toggle interaction after that.
+// Pairs with the no-FOUC inline script in BaseHead, which sets the initial
+// .dark class before first paint and re-applies it after every ClientRouter
+// swap. This component handles the click-to-toggle interaction and mirrors
+// the .dark class into aria-pressed.
 interface Props {
+  /** Names the dark theme, so the button reads as "Dark theme, pressed". */
   label: string;
 }
 
@@ -46,14 +48,24 @@ const { label } = Astro.props;
 </button>
 
 <script>
+  function syncPressed(button: HTMLButtonElement) {
+    const isDark = document.documentElement.classList.contains('dark');
+    button.setAttribute('aria-pressed', String(isDark));
+  }
+
   function initThemeToggle() {
     const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-    if (!button || button.dataset.bound) return;
+    if (!button) return;
+    // The after-swap script may have re-applied the theme class, so the state
+    // is synced on every page load, not only when the listener is bound.
+    syncPressed(button);
+    if (button.dataset.bound) return;
     button.dataset.bound = 'true';
 
     button.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      syncPressed(button);
     });
   }
 

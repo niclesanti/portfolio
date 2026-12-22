@@ -2,6 +2,9 @@
 // Primary calls to action: optional CV download plus email and social links.
 // The CV button only renders when the PDF for the current locale exists in
 // public/ (see SITE.cv), so a missing file never produces a broken link.
+// The copy button next to the address is progressive enhancement: it stays
+// hidden without JavaScript or the Clipboard API, and it only announces
+// success after the clipboard write resolves.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Button from '@/components/Button.astro';
@@ -18,6 +21,8 @@ const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const cvFile = SITE.cv[lang];
 const hasCv = existsSync(join(process.cwd(), 'public', cvFile));
+// Email leads (solid) only when no work or CV button comes before it.
+const emailLeads = !(showWork && workHref) && !hasCv;
 ---
 
 <div class="flex flex-wrap items-center gap-3">
@@ -35,7 +40,7 @@ const hasCv = existsSync(join(process.cwd(), 'public', cvFile));
       </Button>
     )
   }
-  <Button href={`mailto:${SITE.email}`} variant="ghost">{t('hero.cta.contact')}</Button>
+  <Button href={`mailto:${SITE.email}`} variant={emailLeads ? 'solid' : 'ghost'}>{t('hero.cta.contact')}</Button>
 </div>
 
 <ul class="text-ink-soft mt-3 flex flex-wrap gap-x-5 font-mono text-xs">
@@ -48,7 +53,63 @@ const hasCv = existsSync(join(process.cwd(), 'public', cvFile));
       </li>
     ))
   }
-  <li>
+  <li
+    class="flex flex-wrap items-center gap-x-3"
+    data-copy-email={SITE.email}
+    data-copied={t('contact.copied')}
+    data-failed={t('contact.copyFailed')}
+  >
     <a href={`mailto:${SITE.email}`} class="hover:text-signal inline-block py-2 transition-colors">{SITE.email}</a>
+    <button
+      type="button"
+      hidden
+      aria-label={t('contact.copyLabel')}
+      class="border-line hover:border-signal hover:text-signal inline-flex min-h-6 cursor-pointer items-center rounded-md border px-2 text-[11px] transition-colors"
+    >
+      {t('contact.copy')}
+    </button>
+    <span role="status" class="text-signal"></span>
   </li>
 </ul>
+
+<script>
+  const CLEAR_AFTER_MS = { success: 2500, failure: 6000 };
+
+  function announce(status: HTMLElement, message: string, ok: boolean) {
+    window.clearTimeout(Number(status.dataset.timer));
+    // Empty first, so repeating the same message is announced again.
+    status.textContent = '';
+    status.classList.toggle('text-signal', ok);
+    status.classList.toggle('text-ink', !ok);
+    window.setTimeout(() => {
+      status.textContent = message;
+      status.dataset.timer = String(
+        window.setTimeout(() => (status.textContent = ''), ok ? CLEAR_AFTER_MS.success : CLEAR_AFTER_MS.failure),
+      );
+    }, 50);
+  }
+
+  function initCopyEmail() {
+    if (!navigator.clipboard?.writeText) return;
+    document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((item) => {
+      const button = item.querySelector('button');
+      const status = item.querySelector<HTMLElement>('[role="status"]');
+      if (!button || !status || item.dataset.bound) return;
+      item.dataset.bound = 'true';
+      button.hidden = false;
+
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(item.dataset.copyEmail ?? '');
+          announce(status, item.dataset.copied ?? '', true);
+        } catch {
+          announce(status, item.dataset.failed ?? '', false);
+        }
+      });
+    });
+  }
+
+  // Fires on the first load and after every <ClientRouter /> navigation, so
+  // each instance on the new page gets bound.
+  document.addEventListener('astro:page-load', initCopyEmail);
+</script>

@@ -1,0 +1,19 @@
+---
+// The quiet "continue elsewhere" link that closes a home section (all projects,
+// full experience, all skills, more about me). One component, so all of them
+// share one style: mono meta text, Soft Ink at rest, Signal Green on hover.
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<p class="mt-6">
+  <a
+    href={href}
+    class="text-ink-soft hover:text-signal -my-2 inline-block py-2 font-mono text-xs transition-colors"
+  >
+    <slot /> <span aria-hidden="true">→</span>
+  </a>
+</p>

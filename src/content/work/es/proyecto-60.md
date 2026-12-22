@@ -5,7 +5,7 @@ role: Único desarrollador (pasantía en Sicura S.R.L.)
 date: 2026-09-01
 endDate: 2026-12-01
 context: Sicura S.R.L. · Pasantía · MVP en producción con 4 usuarios piloto
-tags: [React, TypeScript, Supabase, PostgreSQL, Row Level Security, PWA, Cloudflare]
+tags: [Supabase, PostgreSQL, Row Level Security, React, TypeScript, PWA, Cloudflare]
 order: 2
 featured: true
 ---

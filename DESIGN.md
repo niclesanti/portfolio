@@ -199,9 +199,11 @@ Every page uses one centered column with a maximum width of 768px. Gutters are 2
 - **Page top:** 64px, rising to 96px from 640px. The home hero starts at 56px.
 - **Section headings:** a hairline below the label with 12px of padding, then 32px before the content.
 - **Spec tables:** key/value content uses a fixed label column on wider screens (176px for skills, 112px for project facts). Skills stack on small screens; project facts keep a narrower 88px label column.
-- **Project rows:** a 72px date column, flexible content and an arrow, separated by hairlines with 20px of vertical padding.
+- **Project rows:** a 72px date column, flexible content and an arrow, separated by hairlines with 20px of vertical padding. From 640px the end of the period drops under its start so it fits the column; below 640px the period runs on one line above the title.
 - **Screenshots:** one column, then two from 640px. Phone screenshots go from two columns to four.
 - **Header:** sticky, 56px tall. Home sections use an 80px scroll margin so anchors clear it.
+
+- **Home:** the hero sets the name, the green mono role and a short plain-text list of facts (role sought, location, availability), with a small 8px-rounded photo beside them (above them below 640px). Experience is compact (role, company, period and one highlight) and Skills lists only the core groups; the About page keeps the full versions. Work, Experience, Skills and About each close with an onward link. The footer on home keeps only "Top", since the contact section sits right above it.
 
 A faint grid of crosshair marks (32px tile, Ink at 7%) sits behind the home hero and fades towards its edges. It is used once, on that hero only.
 
@@ -225,7 +227,7 @@ The header is the one persistent translucent layer (Paper at 85% with a 12px bac
 Corners are tight, and their radius follows the job:
 
 - **4px:** tags and inline code.
-- **6px:** buttons, navigation items, icon buttons and the status label.
+- **6px:** buttons, navigation items, icon buttons and the copy-email button.
 - **8px:** the profile response panel, profile photos and images inside media frames.
 - **12px:** screenshot and diagram frames. Phone frames use 24px to echo the device.
 - **Fully round:** status dots, diagram tabs, viewer controls and labels attached to project media.
@@ -238,13 +240,13 @@ Borders are always 1px. Lists, tables and sections are separated by hairlines, n
 
 ## Components
 
-Components are compact and exact: small labels, thin borders, tight radii and quick color changes on hover (150ms to 200ms). Every interactive element shares one focus style, a 2px Signal Green outline offset by 3px. There are no form inputs, error states or disabled states in the current system.
+Components are compact and exact: small labels, thin borders, tight radii and quick color changes on hover (150ms to 200ms). Every interactive element shares one focus style, a 2px Signal Green outline offset by 3px. There are no form inputs or disabled states in the current system; the one error state is the copy-email failure message.
 
 ### Buttons
 
 - **Shape:** gently squared (6px radius), 40px tall with 16px side padding, 0.875rem Geist at weight 500.
 - **Solid:** Ink fill with Paper text. Hover changes the fill to Signal Green. It leads a group of actions.
-- **Ghost:** transparent with a Line border and Ink text. Hover turns the border and text Signal Green.
+- **Ghost:** transparent with a Soft Ink border and Ink text; Soft Ink keeps the resting border above 3:1 against Paper in both themes, where Line would not. Hover turns the border and text Signal Green.
 - **Direction glyphs:** text arrows show where an action goes: `→` onward, `↗` external, `↓` download.
 - **Icon button:** 32px square with a Line border and Soft Ink icon, used for the theme toggle. The language switch shares its height, border and hover.
 
@@ -257,7 +259,15 @@ Components are compact and exact: small labels, thin borders, tight radii and qu
 
 - **Brand handle:** `~/santiago-nicle` in Geist Mono with a green `~/`. It types itself once per page change, 75ms per character after a 350ms delay, with a block cursor from 640px. This is a protected brand asset, and it deliberately keeps running under reduced motion because it is short.
 - **Links:** mono, 0.75rem (11px on small screens), Soft Ink at rest and Ink on hover. The current page gets Ink text on Surface.
-- **Small screens:** links stay inline, without a menu button. Only the contact link is hidden. Below 360px the handle shortens to `~/santiago` so it never cuts mid-letter.
+- **Small screens:** links stay inline, without a menu button. Below 640px the contact link becomes a 32px bordered mail icon, like the icon buttons. The handle shortens so it never cuts mid-letter: `~/` alone below 360px, `~/santiago` from 360px to 409px and the full handle from 410px.
+
+### Onward Link
+
+The link that closes a home section and leads to the full version elsewhere (all projects, full experience, all skills, more about me). Geist Mono at 0.75rem, Soft Ink at rest, Signal Green on hover, followed by `→`, 24px below the section content. Every onward link uses this one style.
+
+### Copy Email
+
+Next to the visible email address, a small 6px-rounded mono button with a Line border copies it. It appears only when the Clipboard API exists and announces a localized confirmation in Signal Green, or a failure message in Ink, through a status region; nothing is announced before the copy resolves.
 
 ### Section Heading
 
@@ -265,7 +275,7 @@ An uppercase mono label above a hairline, with a green two-digit index on the le
 
 ### Project Row
 
-A full-width link with date, title, summary, up to four technologies and an arrow. On hover the title and arrow turn Signal Green, the hairline darkens to Soft Ink and the arrow moves 4px. There is no card around it. The title is a heading, and its link stretches over the whole row.
+A full-width link with the period (start to end, or the localized "present"), title, a mono context line, summary, up to four technologies as a mono `·` list and an arrow. Short context units such as "Team of 2" never break across lines. On hover the title and arrow turn Signal Green, the hairline darkens to Soft Ink and the arrow moves 4px. There is no card around it. The title is a heading, and its link stretches over the whole row.
 
 ### Profile Response
 
