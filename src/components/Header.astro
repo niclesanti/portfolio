@@ -23,7 +23,8 @@ const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 const switchHref = localizePath(otherLang, localized ? currentPath : '');
 // "Santiago Nicle" -> "santiago-nicle", rendered like a home directory.
 const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
-// Very narrow screens show the first name only, instead of cutting mid-letter.
+// Narrow screens show the first name only, and the narrowest only "~/", so the
+// handle never cuts mid-letter (see the media queries below).
 const shortLength = handle.split('-')[0]!.length;
 ---
 
@@ -31,7 +32,7 @@ const shortLength = handle.split('-')[0]!.length;
   <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-3 min-[375px]:px-4 sm:gap-3 sm:px-6">
     <a
       href={localizePath(lang)}
-      class="group text-ink flex min-h-8 min-w-0 items-center font-mono text-[12.5px] font-medium whitespace-nowrap sm:text-sm"
+      class="group text-ink flex min-h-8 min-w-6 items-center font-mono text-[12.5px] font-medium whitespace-nowrap sm:text-sm"
       aria-label={`${handle} (${SITE.name})`}
     >
       {/* Persisted across <ClientRouter /> navigations; the swap restarts its CSS
@@ -64,6 +65,28 @@ const shortLength = handle.split('-')[0]!.length;
           );
         })
       }
+      {/* One contact link per width: a bordered icon below 640px, where a third
+          text label does not fit, and the text link from 640px up. */}
+      <a
+        href={`${localizePath(lang)}#contact`}
+        aria-label={t('nav.contact')}
+        title={t('nav.contact')}
+        class="text-ink-soft hover:border-signal hover:text-signal border-line flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors sm:hidden"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+      </a>
       <a
         href={`${localizePath(lang)}#contact`}
         class="text-ink-soft hover:text-ink hidden rounded-md px-2 py-1.5 font-mono text-xs transition-colors sm:inline"
@@ -102,9 +125,17 @@ const shortLength = handle.split('-')[0]!.length;
     animation: type-handle calc(var(--chars) * 75ms) steps(var(--chars), end) 350ms both;
   }
 
-  @media (max-width: 359px) {
+  /* First name only where the full handle and the nav do not fit together;
+     below 360px only "~/" is left, so the hidden handle is not animated. */
+  @media (max-width: 409.98px) {
     .type-handle {
       --chars: var(--chars-short);
+    }
+  }
+
+  @media (max-width: 359.98px) {
+    .type-handle {
+      display: none;
     }
   }
 
