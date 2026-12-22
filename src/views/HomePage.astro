@@ -22,19 +22,13 @@ const allWork = await getWork(lang);
 const selected = allWork.filter((entry) => entry.data.featured);
 const workHref = localizePath(lang, 'work');
 const aboutHref = localizePath(lang, 'about');
+const coreSkills = profile.skills.filter((group) => group.core);
 ---
 
-<BaseLayout title={`${SITE.name} · ${copy.role}`}>
+<BaseLayout title={`${SITE.name} · ${copy.role}`} footerContact={false}>
   <section class="relative isolate">
     <div class="bg-cross-grid absolute inset-0 -z-10" aria-hidden="true"></div>
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">
-      <p
-        class="border-line bg-paper text-ink-soft mb-8 inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-mono text-xs"
-      >
-        <span class="status-dot bg-signal h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
-        {t('hero.status')}
-      </p>
-
       <h1 class="text-ink text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">{SITE.name}</h1>
       <p class="text-signal mt-3 font-mono text-sm">{copy.role}</p>
       <ul class="text-ink-soft mt-4 space-y-1 text-sm leading-relaxed text-pretty">
@@ -88,7 +82,12 @@ const aboutHref = localizePath(lang, 'about');
 
   <section id="skills" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
     <SectionHeading index={3} eyebrow={t('section.skills')} />
-    <SkillGroups groups={profile.skills} />
+    <SkillGroups groups={coreSkills} />
+    <div class="mt-6">
+      <a href={`${aboutHref}#skills`} class="text-ink-soft hover:text-signal -my-2 inline-block py-2 font-mono text-xs transition-colors">
+        {t('skills.all')} →
+      </a>
+    </div>
   </section>
 
   <section id="about" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
