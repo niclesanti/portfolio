@@ -23,10 +23,12 @@ const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 const switchHref = localizePath(otherLang, localized ? currentPath : '');
 // "Santiago Nicle" -> "santiago-nicle", rendered like a home directory.
 const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
+// Very narrow screens show the first name only, instead of cutting mid-letter.
+const shortLength = handle.split('-')[0]!.length;
 ---
 
 <header class="border-line bg-paper/85 sticky top-0 z-40 border-b backdrop-blur-md">
-  <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
+  <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-3 min-[375px]:px-4 sm:gap-3 sm:px-6">
     <a
       href={localizePath(lang)}
       class="group text-ink flex min-w-0 items-center font-mono text-[12.5px] font-medium whitespace-nowrap sm:text-sm"
@@ -36,7 +38,7 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
           animations, so the handle is typed again on every page change. */}
       <span class="flex min-w-0 items-center" aria-hidden="true" transition:persist="site-handle">
         <span class="text-signal">~/</span>
-        <span class="type-handle" data-motion="always" style={`--chars: ${handle.length}`}>{handle}</span>
+        <span class="type-handle" data-motion="always" style={`--chars-full: ${handle.length}; --chars-short: ${shortLength}`}>{handle}</span>
         <span
           data-motion="always"
           class="type-cursor bg-signal ml-0.5 hidden h-4 w-[7px] translate-y-px opacity-0 transition-opacity group-hover:opacity-100 sm:inline-block"
@@ -44,7 +46,7 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
       </span>
     </a>
 
-    <nav class="flex shrink-0 items-center gap-0.5 sm:gap-2" aria-label="Primary">
+    <nav class="flex shrink-0 items-center gap-0.5 sm:gap-2" aria-label={t('nav.primary')}>
       {
         NAV_LINKS.map((link) => {
           const isActive = currentPath === link.path || currentPath.startsWith(`${link.path}/`);
@@ -53,7 +55,7 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
               href={localizePath(lang, link.path)}
               aria-current={isActive ? 'page' : undefined}
               class:list={[
-                'rounded-md px-1.5 py-1.5 font-mono text-[11px] transition-colors sm:px-2 sm:text-xs',
+                'rounded-md px-1 py-2 min-[375px]:px-1.5 font-mono text-[11px] transition-colors sm:px-2 sm:text-xs',
                 isActive ? 'text-ink bg-surface' : 'text-ink-soft hover:text-ink',
               ]}
             >
@@ -73,7 +75,7 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
         href={switchHref}
         hreflang={otherLang}
         lang={otherLang}
-        aria-label={t('nav.switch')}
+        aria-label={`${otherLang.toUpperCase()}: ${t('nav.switch')}`}
         title={t('nav.switch')}
         class="text-ink-soft hover:border-signal hover:text-signal border-line ml-1 flex h-8 shrink-0 items-center rounded-md border px-2 font-mono text-[11px] uppercase transition-colors"
         data-astro-reload
@@ -91,12 +93,19 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
      every page change and is short, so it opts out of the global
      reduced-motion rule (data-motion="always"). */
   .type-handle {
+    --chars: var(--chars-full);
     display: inline-block;
     overflow: hidden;
     white-space: nowrap;
     width: calc(var(--chars) * 1ch);
     max-width: 100%;
     animation: type-handle calc(var(--chars) * 75ms) steps(var(--chars), end) 350ms both;
+  }
+
+  @media (max-width: 359px) {
+    .type-handle {
+      --chars: var(--chars-short);
+    }
   }
 
   .type-cursor {

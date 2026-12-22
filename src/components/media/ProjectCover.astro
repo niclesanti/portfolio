@@ -15,6 +15,7 @@ const { shot, total } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const caption = shot.caption[lang];
+const count = String(total).padStart(2, '0');
 const attrs = await lightboxAttrs(shot.image, caption, 'shots');
 ---
 
@@ -22,7 +23,7 @@ const attrs = await lightboxAttrs(shot.image, caption, 'shots');
   <button
     type="button"
     class="group shot-frame relative block w-full cursor-zoom-in"
-    aria-label={`${t('gallery.open')}: ${caption}`}
+    aria-label={`${t('gallery.openAll')} [${count}]: ${caption}`}
     {...attrs}
   >
     <Image
@@ -38,7 +39,7 @@ const attrs = await lightboxAttrs(shot.image, caption, 'shots');
       class="bg-paper/90 text-ink border-line group-hover:text-signal absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] backdrop-blur transition-colors"
     >
       {t('gallery.openAll')}
-      <span class="text-ink-soft">[{String(total).padStart(2, '0')}]</span>
+      <span class="text-ink-soft">[{count}]</span>
     </span>
   </button>
   <figcaption class="text-ink-soft mt-3 text-sm">{caption}</figcaption>

@@ -38,17 +38,17 @@ const hasCv = existsSync(join(process.cwd(), 'public', cvFile));
   <Button href={`mailto:${SITE.email}`} variant="ghost">{t('hero.cta.contact')}</Button>
 </div>
 
-<ul class="text-ink-soft mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+<ul class="text-ink-soft mt-3 flex flex-wrap gap-x-5 font-mono text-xs">
   {
     SITE.social.map((link) => (
       <li>
-        <a href={link.href} class="hover:text-signal transition-colors" rel="me">
+        <a href={link.href} class="hover:text-signal inline-block py-2 transition-colors" rel="me">
           {link.label} ↗
         </a>
       </li>
     ))
   }
   <li>
-    <a href={`mailto:${SITE.email}`} class="hover:text-signal transition-colors">{SITE.email}</a>
+    <a href={`mailto:${SITE.email}`} class="hover:text-signal inline-block py-2 transition-colors">{SITE.email}</a>
   </li>
 </ul>
