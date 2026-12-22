@@ -24,22 +24,28 @@ Every spec applies to both locales (es at `/portfolio/`, en at `/portfolio/en/`)
 - S14 (F3) The home project count equals the number of rows shown.
 - S15 (F5) The header shows a Contact link at every width, with no overflow or clipped text at 320, 360 and 390px.
 - S16 (F17) The profile photo moves from the home About section to the hero, small, `rounded-lg`, not crowding the name at 320px. The About page keeps its photo.
-- S17 (F21) Experience summary and highlights are capped at 672px or less.
+- S17 (F21) Experience summary is capped at 672px; the 14px highlights at 576px.
 - S18 (F13) All onward links on home share one style.
 - S19 (F20) The ghost button border at rest has at least 3:1 contrast in both themes, using an existing token.
 - S20 DESIGN.md describes the result wherever these changes made it inaccurate.
+- S21 (parent check of T1) The `context` line in `WorkRow` never splits a short unit such as "Equipo de 2" or "Team of 2" across lines, without overflow at 320px.
 
 ## Tasks
 
-- T1 S0-S5: `/impeccable clarify` · gentle-ai-worker (parallel with T2) · commit: pending
-- T2 S0,S6-S8: `/impeccable harden` · gentle-ai-worker (parallel with T1) · commit: pending
-- T3 S0,S9-S12: `/impeccable distill` · gentle-ai-worker · commit: pending
-- T4 S0,S13-S17: `/impeccable layout` · gentle-ai-worker · commit: pending
-- T5 S0,S18-S20: `/impeccable polish` · gentle-ai-worker · commit: pending
-- T6 all: verify outputs in the browser, build, detector · parent · pending
+- T1 S0-S5: `/impeccable clarify` · gentle-ai-worker (parallel with T2) · commit: b83efc1
+- T2 S0,S6-S8: `/impeccable harden` · gentle-ai-worker (parallel with T1) · commit: b3124bf
+- T3 S0,S9-S12: `/impeccable distill` · gentle-ai-worker · commit: fd9d387
+- T4 S0,S13-S17: `/impeccable layout` · gentle-ai-worker · commit: 5ad3f0a
+- T5 S0,S18-S21: `/impeccable polish` · gentle-ai-worker · commit: 2966e7c
+- T6 all: verify outputs in the browser, build, detector · parent · done
 
 ## Log
 
 - L1 (user, original request): "quiero que funciones de orquestador, lanza subagentes con los comandos y verifica las salidas."
 - L2 (user, critique answers): first "Proof and copy (F6, F7, F8)"; scope "All 23 findings"; CV "I'll add the PDFs"; JSON panel "Keep it exactly as is".
 - L3 (user, tagline): "Dejar el actual".
+- L4 (parent): T1 and T2 verified in headless Chrome, es/en, light/dark, 1280/390/360/320: no overflow, aria-pressed in sync, brand link 32px, no console errors. Found the split "Equipo de / 2", added S21.
+- L5 (parent): T3 verified (home 3746 -> 3197px at 1280; About keeps 8 skill groups and full footer). Parent added `id="skills"` on About so the "All skills" link lands there.
+- L6 (parent): T4 verified at 1280/390/360/320. Decision: below 360px the brand shows only `~/` so the contact icon fits without shrinking text or targets; first name 360-409px, full handle from 410px.
+- L7 (parent): S17 tightened: 672px at 14px still ran ~104 characters; 576px gives ~91, the narrowest measure DESIGN.md allows.
+- L8 (parent, T6): build 0 errors, 15 pages. 28 page/theme/width renders: no overflow, no console errors. 44/44 interaction checks (theme state, copy email incl. failure, contact and skills links, client-side navigation). `ProfileResponse.astro` and taglines unchanged. Detector leftovers: 11px tags (deliberate), Astro dev toolbar (not shipped), ~91-character highlight (accepted).
