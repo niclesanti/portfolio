@@ -5,7 +5,7 @@ role: Sole developer (internship at Sicura S.R.L.)
 date: 2026-09-01
 endDate: 2026-12-01
 context: Sicura S.R.L. · Internship · MVP in production with 4 pilot users
-tags: [React, TypeScript, Supabase, PostgreSQL, Row Level Security, PWA, Cloudflare]
+tags: [Supabase, PostgreSQL, Row Level Security, React, TypeScript, PWA, Cloudflare]
 order: 2
 featured: true
 ---

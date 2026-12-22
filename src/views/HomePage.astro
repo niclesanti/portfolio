@@ -37,6 +37,13 @@ const aboutHref = localizePath(lang, 'about');
 
       <h1 class="text-ink text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">{SITE.name}</h1>
       <p class="text-signal mt-3 font-mono text-sm">{copy.role}</p>
+      <ul class="text-ink-soft mt-4 space-y-1 text-sm leading-relaxed text-pretty">
+        <li>
+          <span class="whitespace-nowrap">{copy.seeking}</span> ·{' '}
+          <span class="whitespace-nowrap">{SITE.location}</span>
+        </li>
+        <li>{copy.availability}</li>
+      </ul>
 
       <p class="text-ink mt-8 max-w-2xl text-xl leading-snug font-medium tracking-[-0.01em] sm:text-2xl">
         {copy.tagline}
@@ -95,7 +102,7 @@ const aboutHref = localizePath(lang, 'about');
         class="border-line bg-surface aspect-square w-24 shrink-0 rounded-lg border object-cover sm:w-28"
       />
       <div>
-        <p class="text-ink-soft max-w-xl leading-relaxed">{profile.about[0]}</p>
+        <p class="text-ink-soft max-w-xl leading-relaxed">{profile.about[1]}</p>
         <a href={aboutHref} class="text-signal mt-2 inline-block py-2 font-mono text-xs hover:underline">
           {t('about.more')} →
         </a>
