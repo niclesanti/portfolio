@@ -4,11 +4,11 @@ import type { Experience } from '@/data/profile';
 
 interface Props {
   item: Experience;
+  /** Home summary: role, company, period and the first highlight only. */
   compact?: boolean;
 }
 
 const { item, compact = false } = Astro.props;
-const highlights = compact ? item.highlights.slice(0, 3) : item.highlights;
 ---
 
 <article class="border-line border-b pb-8">
@@ -19,25 +19,33 @@ const highlights = compact ? item.highlights.slice(0, 3) : item.highlights;
     <p class="text-ink-soft shrink-0 font-mono text-xs">{item.period}</p>
   </div>
   <p class="text-ink-soft mt-1 font-mono text-xs">
-    <span class="text-signal">@</span>{item.company} · {item.location}
+    <span class="text-signal">@</span>{item.company}{!compact && ` · ${item.location}`}
   </p>
 
-  <p class="text-ink mt-4 leading-relaxed">{item.summary}</p>
+  {
+    compact ? (
+      <p class="text-ink-soft mt-4 max-w-xl text-sm leading-relaxed">{item.highlights[0]}</p>
+    ) : (
+      <>
+        <p class="text-ink mt-4 max-w-2xl leading-relaxed">{item.summary}</p>
 
-  <ul class="text-ink-soft mt-4 space-y-2 text-sm leading-relaxed">
-    {
-      highlights.map((highlight) => (
-        <li class="relative pl-5">
-          <span class="text-signal absolute left-0 font-mono" aria-hidden="true">
-            ›
-          </span>
-          {highlight}
-        </li>
-      ))
-    }
-  </ul>
+        <ul class="text-ink-soft mt-4 max-w-xl space-y-2 text-sm leading-relaxed">
+          {item.highlights.map((highlight) => (
+            <li class="relative pl-5">
+              <span class="text-signal absolute left-0 font-mono" aria-hidden="true">
+                ›
+              </span>
+              {highlight}
+            </li>
+          ))}
+        </ul>
 
-  <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
-    {item.stack.map((tech) => <Tag>{tech}</Tag>)}
-  </ul>
+        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
+          {item.stack.map((tech) => (
+            <Tag>{tech}</Tag>
+          ))}
+        </ul>
+      </>
+    )
+  }
 </article>

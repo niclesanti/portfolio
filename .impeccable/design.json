@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T15:13:18.521Z",
+  "title": "Design System: Santiago Nicle Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "canonical": "#157a3e",
+        "tonalRamp": [
+          "oklch(15% 0.058 151)",
+          "oklch(26% 0.090 151)",
+          "oklch(38% 0.115 151)",
+          "oklch(49% 0.128 151)",
+          "oklch(61% 0.128 151)",
+          "oklch(72% 0.109 151)",
+          "oklch(84% 0.070 151)",
+          "oklch(95% 0.032 151)"
+        ]
+      },
+      "signal-dark": {
+        "role": "primary",
+        "displayName": "Signal Green (dark theme)",
+        "canonical": "#4ade80",
+        "tonalRamp": [
+          "oklch(15% 0.082 152)",
+          "oklch(26% 0.127 152)",
+          "oklch(38% 0.164 152)",
+          "oklch(49% 0.182 152)",
+          "oklch(61% 0.182 152)",
+          "oklch(72% 0.155 152)",
+          "oklch(84% 0.100 152)",
+          "oklch(95% 0.046 152)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f8f8f6",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(26% 0.002 106)",
+          "oklch(38% 0.002 106)",
+          "oklch(49% 0.003 106)",
+          "oklch(61% 0.003 106)",
+          "oklch(72% 0.002 106)",
+          "oklch(84% 0.001 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark theme)",
+        "canonical": "#0d0e10",
+        "tonalRamp": [
+          "oklch(15% 0.002 264)",
+          "oklch(26% 0.003 264)",
+          "oklch(38% 0.004 264)",
+          "oklch(49% 0.005 264)",
+          "oklch(61% 0.005 264)",
+          "oklch(72% 0.004 264)",
+          "oklch(84% 0.002 264)",
+          "oklch(95% 0.001 264)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#131417",
+        "tonalRamp": [
+          "oklch(15% 0.003 271)",
+          "oklch(26% 0.004 271)",
+          "oklch(38% 0.006 271)",
+          "oklch(49% 0.006 271)",
+          "oklch(61% 0.006 271)",
+          "oklch(72% 0.005 271)",
+          "oklch(84% 0.003 271)",
+          "oklch(95% 0.002 271)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "canonical": "#ededea",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(26% 0.003 106)",
+          "oklch(38% 0.004 106)",
+          "oklch(49% 0.004 106)",
+          "oklch(61% 0.004 106)",
+          "oklch(72% 0.003 106)",
+          "oklch(84% 0.002 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#5c5f68",
+        "tonalRamp": [
+          "oklch(15% 0.007 271)",
+          "oklch(26% 0.010 271)",
+          "oklch(38% 0.013 271)",
+          "oklch(49% 0.015 271)",
+          "oklch(61% 0.015 271)",
+          "oklch(72% 0.013 271)",
+          "oklch(84% 0.008 271)",
+          "oklch(95% 0.004 271)"
+        ]
+      },
+      "ink-soft-dark": {
+        "role": "neutral",
+        "displayName": "Soft Ink (dark theme)",
+        "canonical": "#9b9ea8",
+        "tonalRamp": [
+          "oklch(15% 0.007 273)",
+          "oklch(26% 0.010 273)",
+          "oklch(38% 0.013 273)",
+          "oklch(49% 0.015 273)",
+          "oklch(61% 0.015 273)",
+          "oklch(72% 0.013 273)",
+          "oklch(84% 0.008 273)",
+          "oklch(95% 0.004 273)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e3e3de",
+        "tonalRamp": [
+          "oklch(15% 0.003 107)",
+          "oklch(26% 0.005 107)",
+          "oklch(38% 0.006 107)",
+          "oklch(49% 0.007 107)",
+          "oklch(61% 0.007 107)",
+          "oklch(72% 0.006 107)",
+          "oklch(84% 0.004 107)",
+          "oklch(95% 0.002 107)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line (dark theme)",
+        "canonical": "#24262b",
+        "tonalRamp": [
+          "oklch(15% 0.004 268)",
+          "oklch(26% 0.007 268)",
+          "oklch(38% 0.009 268)",
+          "oklch(49% 0.010 268)",
+          "oklch(61% 0.010 268)",
+          "oklch(72% 0.008 268)",
+          "oklch(84% 0.005 268)",
+          "oklch(95% 0.002 268)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#efefeb",
+        "tonalRamp": [
+          "oklch(15% 0.002 107)",
+          "oklch(26% 0.004 107)",
+          "oklch(38% 0.005 107)",
+          "oklch(49% 0.005 107)",
+          "oklch(61% 0.005 107)",
+          "oklch(72% 0.005 107)",
+          "oklch(84% 0.003 107)",
+          "oklch(95% 0.001 107)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark theme)",
+        "canonical": "#16171b",
+        "tonalRamp": [
+          "oklch(15% 0.004 275)",
+          "oklch(26% 0.006 275)",
+          "oklch(38% 0.007 275)",
+          "oklch(49% 0.008 275)",
+          "oklch(61% 0.008 275)",
+          "oklch(72% 0.007 275)",
+          "oklch(84% 0.004 275)",
+          "oklch(95% 0.002 275)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas (dark theme)",
+        "canonical": "#131313",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the home page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The contact statement."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names in lists and role names in experience."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Introductions and summaries."
+      },
+      "body-sm": {
+        "displayName": "Small Body",
+        "purpose": "Highlights, row summaries and captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section headings."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, periods, navigation and secondary links."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Stack items and compact annotations."
+      }
+    },
+    "shadows": [
+      {
+        "name": "media-hover",
+        "value": "0 18px 40px -24px rgb(0 0 0 / 0.45)",
+        "purpose": "Screenshot, phone and diagram frames on hover."
+      },
+      {
+        "name": "viewer-image",
+        "value": "0 24px 60px -24px rgb(0 0 0 / 0.45)",
+        "purpose": "The image inside the open viewer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-change",
+        "value": "150ms",
+        "purpose": "Hover color changes."
+      },
+      {
+        "name": "frame-hover",
+        "value": "200ms ease",
+        "purpose": "Media frame border, shadow and lift; theme change."
+      },
+      {
+        "name": "status-pulse",
+        "value": "1.8s ease-out 3",
+        "purpose": "Live status dot."
+      },
+      {
+        "name": "viewer-fade",
+        "value": "180ms ease-out",
+        "purpose": "Viewer and backdrop opening."
+      },
+      {
+        "name": "viewer-rise",
+        "value": "220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Viewer image area opening."
+      },
+      {
+        "name": "handle-typing",
+        "value": "75ms per character, steps(), 350ms delay",
+        "purpose": "Typed header handle."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Leads a group of actions.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">View projects →</a>",
+      "css": ".ds-btn-solid { display: inline-flex; box-sizing: border-box; height: 40px; align-items: center; gap: 8px; padding: 0 16px; border-radius: 6px; font-family: var(--ff-body, 'Geist', sans-serif); font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; border: 0; background: var(--ink); color: var(--paper); } .ds-btn-solid:hover, .ds-btn-solid:active { background: var(--signal); } .ds-btn-solid:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions next to a solid button.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Source code ↗</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; box-sizing: border-box; height: 40px; align-items: center; gap: 8px; padding: 0 16px; border-radius: 6px; font-family: var(--ff-body, 'Geist', sans-serif); font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; border: 1px solid var(--line); background: transparent; color: var(--ink); } .ds-btn-ghost:hover, .ds-btn-ghost:active { border-color: var(--signal); color: var(--signal); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Theme toggle in the header.",
+      "html": "<button class=\"ds-icon-btn\" type=\"button\" aria-label=\"Toggle theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z\"/></svg></button>",
+      "css": ".ds-icon-btn { display: flex; box-sizing: border-box; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink-soft); cursor: pointer; transition: color 150ms, border-color 150ms; } .ds-icon-btn:hover, .ds-icon-btn:active { border-color: var(--signal); color: var(--signal); } .ds-icon-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Static label for a technology.",
+      "html": "<span class=\"ds-tag\">Spring Boot</span>",
+      "css": ".ds-tag { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 11px; line-height: 20px; }"
+    },
+    {
+      "name": "Navigation Links",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header links; the current page sits on Surface.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">work</a><a class=\"ds-nav-link\" href=\"#\">about</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 8px; } .ds-nav-link { padding: 6px 8px; border-radius: 6px; color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 12px; line-height: 16px; text-decoration: none; transition: color 150ms; } .ds-nav-link:hover, .ds-nav-link:active { color: var(--ink); } .ds-nav-link[aria-current=\"page\"] { background: var(--surface); color: var(--ink); } .ds-nav-link:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "Numbered mono label above a hairline.",
+      "html": "<div class=\"ds-section\"><h2 class=\"ds-section-title\"><span class=\"ds-section-index\" aria-hidden=\"true\">01</span>Projects</h2><span class=\"ds-section-count\">[04]</span></div>",
+      "css": ".ds-section { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 12px; } .ds-section-title { display: flex; gap: 12px; margin: 0; color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; } .ds-section-index { color: var(--signal); } .ds-section-count { color: var(--ink-soft); }"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "description": "Full-width project link with date, title, summary and arrow.",
+      "html": "<a class=\"ds-row\" href=\"#\"><time class=\"ds-row-date\">MM/YYYY</time><span><span class=\"ds-row-title\">Project title</span><span class=\"ds-row-text\">One-sentence project summary.</span></span><span class=\"ds-row-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: 72px 1fr auto; column-gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--ff-body, 'Geist', sans-serif); transition: border-color 150ms; } .ds-row-date { padding-top: 4px; color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 12px; font-variant-numeric: tabular-nums; } .ds-row-title { display: block; color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; transition: color 150ms; } .ds-row-text { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 14px; line-height: 1.625; } .ds-row-arrow { align-self: center; color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); transition: transform 150ms; } .ds-row:hover, .ds-row:active { border-color: var(--ink-soft); } .ds-row:hover .ds-row-title, .ds-row:hover .ds-row-arrow { color: var(--signal); } .ds-row:hover .ds-row-arrow { transform: translateX(4px); } .ds-row:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Profile Response",
+      "kind": "custom",
+      "description": "Signature hero panel: the profile as a JSON response.",
+      "html": "<figure class=\"ds-response\"><figcaption class=\"ds-response-bar\"><span><b class=\"ds-response-key\">GET</b> /developers/santiago-nicle</span><span class=\"ds-response-status\"><span class=\"ds-response-dot\" aria-hidden=\"true\"></span>200 OK</span></figcaption><div class=\"ds-response-body\">{<div class=\"ds-response-line\"><span class=\"ds-response-key\">\"name\":</span> <span class=\"ds-response-value\">\"Santiago Nicle\"</span>,</div><div class=\"ds-response-line\"><span class=\"ds-response-key\">\"status\":</span> <span class=\"ds-response-key\">OPEN_TO_WORK</span></div>}</div></figure>",
+      "css": ".ds-response { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in oklab, var(--surface) 60%, transparent); color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 13px; line-height: 24px; } .ds-response-bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .ds-response-key { color: var(--ink); font-weight: 400; } .ds-response-bar .ds-response-key { font-weight: 500; } .ds-response-status { display: flex; align-items: center; gap: 6px; color: var(--signal); } .ds-response-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--signal); animation: ds-pulse 1.8s ease-out 3; } .ds-response-body { padding: 12px 16px; } .ds-response-line { padding-left: 16px; } .ds-response-value { color: var(--signal); } @keyframes ds-pulse { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 55%, transparent); } to { box-shadow: 0 0 0 7px transparent; } } @media (prefers-reduced-motion: reduce) { .ds-response-dot { animation: none; } }"
+    },
+    {
+      "name": "Diagram Tabs",
+      "kind": "nav",
+      "refersTo": "diagram-tab",
+      "description": "Switches between architecture diagrams.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Diagrams\"><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Components</button><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Deployment</button></div>",
+      "css": ".ds-tabs { display: inline-flex; max-width: 100%; gap: 4px; padding: 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); } .ds-tab { flex: none; padding: 5.6px 14.4px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font-family: var(--ff-mono, 'Geist Mono', monospace); font-size: 12px; cursor: pointer; transition: color 150ms, background-color 150ms; } .ds-tab:hover, .ds-tab:active { color: var(--ink); } .ds-tab[aria-selected=\"true\"] { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line); } .ds-tab:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Screenshot Frame",
+      "kind": "card",
+      "refersTo": "shot-frame",
+      "description": "Button frame that opens a screenshot in the viewer.",
+      "html": "<button class=\"ds-shot\" type=\"button\" aria-label=\"Open screenshot\"><span class=\"ds-shot-image\"></span></button>",
+      "css": ".ds-shot { display: block; box-sizing: border-box; width: 100%; padding: 4.8px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: zoom-in; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; } .ds-shot-image { display: block; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--paper); } .ds-shot:hover, .ds-shot:active { border-color: var(--ink-soft); box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.45); } @media (prefers-reduced-motion: no-preference) { .ds-shot:hover { transform: translateY(-2px); } } .ds-shot:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The 200 OK Response",
+    "overview": "The site behaves like a well-formed API reply: structured, predictable and honest. Content arrives in ruled sections and key/value pairs, in a narrow column that can be scanned in seconds or read in depth. The hero states the idea literally by rendering the profile as the JSON a backend would return.\n\nThe mood is precise, calm and candid. Near-neutral paper and ink carry almost everything, and one green marks what is live, actionable or structural. Geist sets the prose; Geist Mono sets the metadata around it. Technical references work as labels and structure, never as costume.\n\nThe system rejects three looks: hacker terminal cosplay (mono body text, neon on black, scanlines, fake consoles), SaaS landing gloss (gradients, glassy cards, glowing blobs, big metric tiles) and the animated showpiece portfolio (scroll hijacking, parallax, 3D, long entrance animations).",
+    "keyCharacteristics": [
+      "One narrow reading column (768px) on every page.",
+      "One accent color, used sparingly.",
+      "Sans for reading, mono for metadata.",
+      "Hairline rules and tonal surfaces instead of resting shadows.",
+      "Light and dark themes with equal standing.",
+      "Compact, exact components whose hover states are mostly color changes."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Green is the only accent. If a screen needs a second accent to make sense, fix its hierarchy instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Rule",
+        "body": "Components never hardcode a color. They read the custom properties, so both themes stay correct.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Metadata Rule",
+        "body": "Geist Mono labels, dates, counts and identifies. Sentences meant for reading are set in Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat At Rest Rule",
+        "body": "Nothing casts a shadow at rest on the page. A shadow means project media is being hovered or viewed.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Round Means Media Rule",
+        "body": "Fully rounded controls belong to project media and its viewer. Page buttons and tags keep their tight corners.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep Signal Green (#157a3e light, #4ade80 dark) as the only accent.",
+      "Do read every color from the custom properties, and check each change in both light and dark themes.",
+      "Do keep page content inside the 768px column, separated by 1px rules.",
+      "Do set reading text in Geist, and dates, counts, paths and labels in Geist Mono.",
+      "Do keep surfaces flat at rest and reserve shadows for project media.",
+      "Do preserve the typed `~/santiago-nicle` handle in the header.",
+      "Do keep the 2px Signal Green focus outline with its 3px offset on every interactive element.",
+      "Do turn off decorative animation under `prefers-reduced-motion`; the short header handle is the only exception."
+    ],
+    "donts": [
+      "Don't drift into hacker terminal cosplay: no mono body text, neon on black, scanlines or added fake consoles.",
+      "Don't add SaaS landing gloss: no gradients as decoration, glassy cards, glowing blobs or big metric tiles.",
+      "Don't build an animated showpiece: no scroll hijacking, parallax, 3D or long entrance animations.",
+      "Don't repeat the crosshair grid outside the home hero.",
+      "Don't use fully rounded corners on page buttons or tags; keep them at 6px and 4px.",
+      "Don't wrap project rows or experience entries in cards.",
+      "Don't reduce the opacity of Soft Ink text to create another text level; at 80% on light Paper its contrast drops to 3.83:1, below the 4.5:1 AA minimum."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "883936f02fe1f90a056c2498f456c5c42bfea981fa40f774cc365fd89807cc1d"
+  }
+}

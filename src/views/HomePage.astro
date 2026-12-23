@@ -7,6 +7,7 @@ import ExperienceItem from '@/components/ExperienceItem.astro';
 import SkillGroups from '@/components/SkillGroups.astro';
 import ContactLinks from '@/components/ContactLinks.astro';
 import ProfileResponse from '@/components/ProfileResponse.astro';
+import OnwardLink from '@/components/OnwardLink.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
@@ -22,21 +23,34 @@ const allWork = await getWork(lang);
 const selected = allWork.filter((entry) => entry.data.featured);
 const workHref = localizePath(lang, 'work');
 const aboutHref = localizePath(lang, 'about');
+const coreSkills = profile.skills.filter((group) => group.core);
 ---
 
-<BaseLayout title={`${SITE.name} · ${copy.role}`}>
+<BaseLayout title={`${SITE.name} · ${copy.role}`} footerContact={false}>
   <section class="relative isolate">
     <div class="bg-cross-grid absolute inset-0 -z-10" aria-hidden="true"></div>
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">
-      <p
-        class="border-line bg-paper text-ink-soft mb-8 inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-mono text-xs"
-      >
-        <span class="status-dot bg-signal h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
-        {t('hero.status')}
-      </p>
-
-      <h1 class="text-ink text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">{SITE.name}</h1>
-      <p class="text-signal mt-3 font-mono text-sm">{copy.role}</p>
+      <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+        <div class="min-w-0">
+          <h1 class="text-ink text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">{SITE.name}</h1>
+          <p class="text-signal mt-3 font-mono text-sm">{copy.role}</p>
+          <ul class="text-ink-soft mt-4 space-y-1 text-sm leading-relaxed text-pretty">
+            <li>
+              <span class="whitespace-nowrap">{copy.seeking}</span> ·{' '}
+              <span class="whitespace-nowrap">{SITE.location}</span>
+            </li>
+            <li>{copy.availability}</li>
+          </ul>
+        </div>
+        <Image
+          src={profilePhoto}
+          alt={t('about.photoAlt')}
+          width={192}
+          height={192}
+          loading="eager"
+          class="border-line bg-surface aspect-square w-16 shrink-0 rounded-lg border object-cover sm:mt-2 sm:w-24"
+        />
+      </div>
 
       <p class="text-ink mt-8 max-w-2xl text-xl leading-snug font-medium tracking-[-0.01em] sm:text-2xl">
         {copy.tagline}
@@ -54,17 +68,15 @@ const aboutHref = localizePath(lang, 'about');
   </section>
 
   <section id="work" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
-    <SectionHeading index={1} eyebrow={t('section.work')} count={allWork.length} />
+    <SectionHeading index={1} eyebrow={t('section.work')} count={selected.length} />
     <div>
       {selected.map((entry) => <WorkRow entry={entry} />)}
     </div>
     {
       allWork.length > selected.length && (
-        <div class="mt-6">
-          <a href={workHref} class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
-            {t('work.all')} ({allWork.length}) →
-          </a>
-        </div>
+        <OnwardLink href={workHref}>
+          {t('work.all')} ({allWork.length})
+        </OnwardLink>
       )
     }
   </section>
@@ -72,35 +84,19 @@ const aboutHref = localizePath(lang, 'about');
   <section id="experience" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
     <SectionHeading index={2} eyebrow={t('section.experience')} />
     {profile.experience.map((item) => <ExperienceItem item={item} compact />)}
-    <div class="mt-6">
-      <a href={aboutHref} class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
-        {t('experience.full')} →
-      </a>
-    </div>
+    <OnwardLink href={aboutHref}>{t('experience.full')}</OnwardLink>
   </section>
 
   <section id="skills" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
     <SectionHeading index={3} eyebrow={t('section.skills')} />
-    <SkillGroups groups={profile.skills} />
+    <SkillGroups groups={coreSkills} />
+    <OnwardLink href={`${aboutHref}#skills`}>{t('skills.all')}</OnwardLink>
   </section>
 
   <section id="about" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
     <SectionHeading index={4} eyebrow={t('section.about')} />
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
-      <Image
-        src={profilePhoto}
-        alt={t('about.photoAlt')}
-        width={224}
-        height={224}
-        class="border-line bg-surface aspect-square w-24 shrink-0 rounded-lg border object-cover sm:w-28"
-      />
-      <div>
-        <p class="text-ink-soft max-w-xl leading-relaxed">{profile.about[0]}</p>
-        <a href={aboutHref} class="text-signal mt-4 inline-block font-mono text-xs hover:underline">
-          {t('about.more')} →
-        </a>
-      </div>
-    </div>
+    <p class="text-ink-soft max-w-xl leading-relaxed">{profile.about[1]}</p>
+    <OnwardLink href={aboutHref}>{t('about.more')}</OnwardLink>
   </section>
 
   <section id="contact" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-24 sm:px-6">

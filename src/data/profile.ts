@@ -22,6 +22,8 @@ export interface Education {
 export interface SkillGroup {
   area: string;
   items: string[];
+  /** Core groups are the only ones shown on the home page; About lists them all. */
+  core?: boolean;
 }
 
 export interface Profile {
@@ -128,11 +130,11 @@ export const PROFILE: Record<Lang, Profile> = {
       },
     ],
     skills: [
-      { area: 'Backend', items: skillItems.backend },
-      { area: 'Data', items: skillItems.data },
-      { area: 'Architecture & messaging', items: skillItems.architecture },
+      { area: 'Backend', items: skillItems.backend, core: true },
+      { area: 'Data', items: skillItems.data, core: true },
+      { area: 'Architecture & messaging', items: skillItems.architecture, core: true },
       { area: 'Testing', items: skillItems.testing },
-      { area: 'DevOps & infrastructure', items: skillItems.devops },
+      { area: 'DevOps & infrastructure', items: skillItems.devops, core: true },
       { area: 'Observability', items: skillItems.observability },
       { area: 'Frontend', items: skillItems.frontend },
       {
@@ -212,14 +214,15 @@ export const PROFILE: Record<Lang, Profile> = {
       },
     ],
     skills: [
-      { area: 'Backend', items: skillItems.backend },
-      { area: 'Datos', items: skillItems.data },
+      { area: 'Backend', items: skillItems.backend, core: true },
+      { area: 'Datos', items: skillItems.data, core: true },
       {
         area: 'Arquitectura y mensajería',
         items: ['Monolito modular', 'Microservicios', 'Eventos de dominio', 'RabbitMQ', 'Modelo C4'],
+        core: true,
       },
       { area: 'Testing', items: skillItems.testing },
-      { area: 'DevOps e infraestructura', items: skillItems.devops },
+      { area: 'DevOps e infraestructura', items: skillItems.devops, core: true },
       { area: 'Observabilidad', items: skillItems.observability },
       { area: 'Frontend', items: skillItems.frontend },
       {

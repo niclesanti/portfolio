@@ -1,46 +1,71 @@
 ---
 import { workSlug, type WorkEntry } from '@/utils/work';
-import { localizePath, resolveLang } from '@/i18n/ui';
+import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
 
 interface Props {
   entry: WorkEntry;
 }
 
 const { entry } = Astro.props;
-const { title, summary, date, tags } = entry.data;
+const { title, summary, date, endDate, context, tags } = entry.data;
 const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 // Fixed MM/YYYY in every locale so the date column always lines up
 // (es-AR's Intl output drops the leading zero).
-const stamp = `${String(date.getUTCMonth() + 1).padStart(2, '0')}/${date.getUTCFullYear()}`;
+const month = (d: Date) => String(d.getUTCMonth() + 1).padStart(2, '0');
+const stamp = (d: Date) => `${month(d)}/${d.getUTCFullYear()}`;
+// Month precision is all the content carries, so `<time>` says exactly that.
+const isoMonth = (d: Date) => `${d.getUTCFullYear()}-${month(d)}`;
+
+// The context line is a " · "-separated list. Short units ("Equipo de 2",
+// "Team of 2") never break inside; long ones still wrap so 320px never
+// overflows. Each separator stays glued to the unit before it, so no line
+// starts with "·".
+const SHORT_UNIT = 24;
+const contextUnits = context ? context.split(' · ') : [];
 ---
 
-<a
-  href={localizePath(lang, `work/${workSlug(entry)}`)}
-  class="group border-line hover:border-ink-soft grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-b py-5 transition-colors first:pt-0 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-6"
+{/* The title link stretches over the whole row, so the row stays clickable while
+    the link's accessible name is just the project title. */}
+<article
+  class="group border-line relative hover:border-ink-soft grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-b py-5 transition-colors first:pt-0 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-6"
 >
-  <time
-    datetime={date.toISOString()}
-    class="text-ink-soft col-span-2 font-mono text-xs sm:col-span-1 sm:pt-1"
-  >
-    {stamp}
-  </time>
-
-  <span class="min-w-0">
-    <span
-      class="text-ink group-hover:text-signal block text-lg font-semibold tracking-[-0.01em] transition-colors"
-    >
-      {title}
+  {/* One line on phones; from sm the end of the period drops under the start
+      so it fits the fixed date column. */}
+  <p class="text-ink-soft col-span-2 font-mono text-xs tabular-nums sm:col-span-1 sm:pt-1 sm:leading-5">
+    <time datetime={isoMonth(date)}>{stamp(date)}</time> –{' '}
+    <span class="sm:block">
+      {endDate ? <time datetime={isoMonth(endDate)}>{stamp(endDate)}</time> : t('work.present')}
     </span>
-    <span class="text-ink-soft mt-1 block text-sm leading-relaxed sm:line-clamp-2">{summary}</span>
+  </p>
+
+  <div class="min-w-0">
+    <h3
+      class="text-ink group-hover:text-signal text-lg font-semibold tracking-[-0.01em] transition-colors"
+    >
+      <a href={localizePath(lang, `work/${workSlug(entry)}`)} class="after:absolute after:inset-0">
+        {title}
+      </a>
+    </h3>
     {
-      tags.length > 0 && (
-        <span class="text-ink-soft/80 mt-3 block font-mono text-[11px]">
-          {tags.slice(0, 4).join(' · ')}
-        </span>
+      contextUnits.length > 0 && (
+        <p class="text-ink-soft mt-1 font-mono text-xs leading-5 text-pretty">
+          {contextUnits.map((unit, i) => (
+            <>
+              <span class:list={[unit.length <= SHORT_UNIT && 'whitespace-nowrap']}>{unit}{i < contextUnits.length - 1 && '\u00a0·'}</span>{' '}
+            </>
+          ))}
+        </p>
       )
     }
-  </span>
+    <p class="text-ink-soft mt-2 text-sm leading-relaxed sm:line-clamp-2">{summary}</p>
+    {
+      tags.length > 0 && (
+        <p class="text-ink-soft mt-3 font-mono text-[11px]">{tags.slice(0, 4).join(' · ')}</p>
+      )
+    }
+  </div>
 
   <span
     aria-hidden="true"
@@ -48,4 +73,4 @@ const stamp = `${String(date.getUTCMonth() + 1).padStart(2, '0')}/${date.getUTCF
   >
     →
   </span>
-</a>
+</article>

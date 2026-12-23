@@ -121,8 +121,8 @@ const t = useTranslations(resolveLang(Astro.currentLocale));
       transform 150ms ease;
   }
   .lb-btn {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
   .lb-btn:hover,
   .lb-nav:hover {
@@ -165,10 +165,25 @@ const t = useTranslations(resolveLang(Astro.currentLocale));
   .lb-nav[hidden] {
     display: none;
   }
-  /* Touch screens swipe; arrows only get in the way of the image there. */
-  @media (hover: none) and (max-width: 639px) {
+  /* Narrow screens: the arrows sit beside the caption instead of over the
+     image. The shell, not the stage, positions them there. */
+  @media (max-width: 639px) {
+    .lb-shell {
+      position: relative;
+    }
+    .lb-stage {
+      position: static;
+    }
     .lb-nav {
-      display: none;
+      top: auto;
+      bottom: 0.75rem;
+      translate: none;
+    }
+    .lb-prev {
+      left: 0.75rem;
+    }
+    .lb-next {
+      right: 0.75rem;
     }
   }
 
@@ -234,13 +249,23 @@ const t = useTranslations(resolveLang(Astro.currentLocale));
     line-height: 1.5;
     color: var(--color-ink-soft);
   }
+  @media (max-width: 639px) {
+    .lb-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0 3.5rem;
+    }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .lightbox[open],
     .lightbox[open]::backdrop {
       animation: lb-fade 180ms ease-out;
     }
-    .lightbox[open] .lb-stage {
+    .lightbox[open] .lb-viewport {
       animation: lb-rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }

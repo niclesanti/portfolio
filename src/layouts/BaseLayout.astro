@@ -11,9 +11,11 @@ interface Props {
   image?: string;
   /** False for pages that exist in one locale only (e.g. 404). */
   localized?: boolean;
+  /** False to drop the footer's social and email links (home has its own contact section). */
+  footerContact?: boolean;
 }
 
-const { title, description, image, localized = true } = Astro.props;
+const { title, description, image, localized = true, footerContact = true } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 ---
 
@@ -27,6 +29,6 @@ const lang = resolveLang(Astro.currentLocale);
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer showContact={footerContact} />
   </body>
 </html>
