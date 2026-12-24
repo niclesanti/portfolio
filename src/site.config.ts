@@ -9,8 +9,6 @@ export const SITE = {
   // Core stack and locations, shown in the hero's API-response card.
   coreStack: ['Java', 'Spring Boot', 'PostgreSQL', 'MongoDB', 'Docker'],
   locations: ['Santa Fe, Argentina', 'Rosario, Argentina'],
-  // Source of this site, linked from the footer.
-  repo: 'https://github.com/niclesanti/portfolio',
   social: [
     { label: 'GitHub', href: 'https://github.com/niclesanti' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/santiago-nicle' },

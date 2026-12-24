@@ -14,9 +14,11 @@ import { resolveLang, useTranslations, withBase } from '@/i18n/ui';
 interface Props {
   showWork?: boolean;
   workHref?: string;
+  /** When set, renders a ghost "More about me" button after the work button. */
+  aboutHref?: string;
 }
 
-const { showWork = false, workHref } = Astro.props;
+const { showWork = false, workHref, aboutHref } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const cvFile = SITE.cv[lang];
@@ -30,6 +32,13 @@ const emailLeads = !(showWork && workHref) && !hasCv;
     showWork && workHref && (
       <Button href={workHref} variant="solid">
         {t('hero.cta.work')} →
+      </Button>
+    )
+  }
+  {
+    aboutHref && (
+      <Button href={aboutHref} variant="ghost">
+        {t('about.more')}
       </Button>
     )
   }
