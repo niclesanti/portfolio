@@ -8,6 +8,7 @@ import ContactLinks from '@/components/ContactLinks.astro';
 import ProfilePhoto from '@/components/ProfilePhoto.astro';
 import ProfileResponse from '@/components/ProfileResponse.astro';
 import OnwardLink from '@/components/OnwardLink.astro';
+import TraceBackground from '@/components/TraceBackground.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
@@ -27,7 +28,7 @@ const coreSkills = profile.skills.filter((group) => group.core);
 
 <BaseLayout title={`${SITE.name} · ${copy.role}`} footerContact={false}>
   <section class="relative isolate">
-    <div class="bg-cross-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+    <TraceBackground />
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">
       {/* Identity block: photo beside the name; from 640px it spans the facts too. */}
       <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 sm:gap-x-7">

@@ -16,6 +16,8 @@ colors:
   surface-dark: "#16171b"
   canvas: "#ffffff"
   canvas-dark: "#131313"
+  trace: "#5f7a69"
+  trace-dark: "#8fa89a"
 typography:
   display:
     fontFamily: "Geist, sans-serif"
@@ -162,6 +164,7 @@ A warm-tinted neutral scale with a single green. Tokens ending in `-dark` in the
 - **Line** (#e3e3de light, #24262b dark): every border, rule and divider.
 - **Surface** (#efefeb light, #16171b dark): tags, inline code, the active navigation item, the profile response panel and media frames.
 - **Canvas** (#ffffff light, #131313 dark): the backdrop of architecture diagrams only. Dark mode inverts the diagram image and rotates its hues back, so colors keep their meaning.
+- **Trace** (#5f7a69 light, #8fa89a dark): the hero background traces only, always at low opacity.
 
 ### Named Rules
 
@@ -207,7 +210,7 @@ Every page uses one centered column with a maximum width of 768px. Gutters are 2
 - **About:** from 640px a 192px side column holds the profile photo and the key facts next to the biography. Below 640px the photo sits beside the name and the facts follow the biography.
 - **Profile photo:** always `ProfilePhoto`, a head-and-shoulders crop with a hairline border, dimmed to 85% brightness in dark mode.
 
-A faint grid of crosshair marks (32px tile, Ink at 3%) sits behind the home hero and fades towards its edges. It is used once, on that hero only.
+Faint horizontal segments of random length, like the spans of a distributed trace, sit behind the home hero (`TraceBackground`). They run in 24px rows, gather on the right and fade towards the text; a few use Signal. They are softer below 1024px and hidden below 640px. The pattern is used once, on that hero only.
 
 ## Elevation & Depth
 
@@ -313,7 +316,7 @@ A full-screen dialog with round 44px controls, a mono counter, a caption and zoo
 - **Don't** drift into hacker terminal cosplay: no mono body text, neon on black, scanlines or added fake consoles.
 - **Don't** add SaaS landing gloss: no gradients as decoration, glassy cards, glowing blobs or big metric tiles.
 - **Don't** build an animated showpiece: no scroll hijacking, parallax, 3D or long entrance animations.
-- **Don't** repeat the crosshair grid outside the home hero.
+- **Don't** repeat the trace background outside the home hero.
 - **Don't** use fully rounded corners on page buttons or tags; keep them at 6px and 4px.
 - **Don't** wrap project rows or experience entries in cards.
 - **Don't** reduce the opacity of Soft Ink text to create another text level; at 80% on light Paper its contrast drops to 3.83:1, below the 4.5:1 AA minimum.
