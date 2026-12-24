@@ -4,7 +4,7 @@ import type { Experience } from '@/data/profile';
 
 interface Props {
   item: Experience;
-  /** Home summary: role, company, period and the first highlight only. */
+  /** Home summary: role, company, period and the summary only. */
   compact?: boolean;
 }
 
@@ -24,7 +24,7 @@ const { item, compact = false } = Astro.props;
 
   {
     compact ? (
-      <p class="text-ink-soft mt-4 max-w-xl text-sm leading-relaxed">{item.highlights[0]}</p>
+      <p class="text-ink-soft mt-4 max-w-xl text-sm leading-relaxed">{item.summary}</p>
     ) : (
       <>
         <p class="text-ink mt-4 max-w-2xl leading-relaxed">{item.summary}</p>

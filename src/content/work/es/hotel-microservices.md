@@ -1,11 +1,11 @@
 ---
 title: Gestión hotelera · Microservicios
-summary: Sistema académico de reservas hoteleras basado en microservicios, con API gateway, service discovery, RabbitMQ, persistencia políglota y OpenTelemetry.
-role: Configuración, infraestructura y DevOps · Desarrollador backend
+summary: Plataforma de reservas hoteleras sobre una arquitectura de microservicios. Proyecto académico utilizado para aprender conceptos sobre microservicios.
+role: Desarrollador Backend
 date: 2025-03-01
 endDate: 2026-08-01
 context: Proyecto académico · Desarrollo de Aplicaciones en la Nube (UTN FRSF) · Equipo de 2
-tags: [Java 21, Spring Cloud, RabbitMQ, PostgreSQL, MongoDB, MySQL, OpenTelemetry, Docker]
+tags: [Java 21, Spring Boot, Spring Cloud, RabbitMQ, PostgreSQL, MongoDB, MySQL, Docker, Grafana, Prometheus, Loki, Tempo, Eureka]
 repo: https://github.com/niclesanti/tp-dan-2025
 order: 4
 featured: false
@@ -25,8 +25,8 @@ Un sistema de gestión y reservas hoteleras desarrollado para la materia *Desarr
 - **Mensajería asincrónica con RabbitMQ**: el servicio de gestión publica eventos que consume el de reservas.
 - Una librería compartida para los DTOs y eventos que cruzan los límites entre servicios.
 - **Observabilidad completa**: un OpenTelemetry Collector que alimenta Prometheus (métricas), Tempo (trazas) y Loki (logs), visualizados en Grafana.
-- **Docker Compose** con archivos por capas (base, dev y prod) para levantar todo el stack con un solo comando.
+- **Docker Compose** para levantar todo el stack con un solo comando.
 
 ## Mi rol
 
-En un equipo de dos, estuve a cargo de la configuración del proyecto, la infraestructura y DevOps (contenedores, el build multi-módulo de Maven y el stack de observabilidad). También participé en la implementación de todos los microservicios y de la mensajería entre ellos.
+En un equipo de dos, estuve a cargo de la configuración del proyecto, la infraestructura y DevOps. También participé en la implementación de todos los microservicios y de la mensajería entre ellos.
