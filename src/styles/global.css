@@ -21,6 +21,7 @@
   --surface: #efefeb; /* cards, raised panels */
   --canvas: #ffffff; /* backdrop for white-background diagrams */
   --trace: #5f7a69; /* decorative hero traces */
+  --photo: #dcdfd9; /* backdrop behind the transparent profile photo */
 }
 
 .dark {
@@ -35,6 +36,7 @@
   --canvas: #ffffff; /* stays white: dark mode inverts the diagram, see below */
   --canvas-dark: #131313; /* what --canvas turns into under the dark-mode diagram filter */
   --trace: #8fa89a;
+  --photo: #3d4540; /* mid-tone on purpose: dark hair disappears on --surface */
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -48,6 +50,7 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-canvas: var(--canvas);
+  --color-photo: var(--photo);
 
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
      astro.config.mjs). These map them to font-display / font-body /

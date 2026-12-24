@@ -57,7 +57,7 @@ Real users and the directed AI-assisted workflow are supporting facts, not the l
   - Proyecto 60: MVP in production with 4 pilot users (featured).
   - Personal Finance Manager: in production, used by family and friends.
   - Hotel Management microservices: academic project.
-- Screenshots and architecture diagrams: `src/assets/projects/`. Profile photo: `src/assets/foto-perfil.jpg`.
+- Screenshots and architecture diagrams: `src/assets/projects/`. Profile photo: `src/assets/foto-perfil.png`.
 - Not available: CV PDFs, testimonials, press and business-impact metrics. Do not fabricate them, or any employers, projects or figures.
 
 ## Product Principles
