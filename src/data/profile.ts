@@ -48,7 +48,7 @@ const skillItems = {
   data: ['PostgreSQL', 'MongoDB', 'MySQL', 'Flyway'],
   architecture: ['Modular monolith', 'Microservices', 'Event-Driven', 'RabbitMQ'],
   testing: ['JUnit 5', 'Mockito', 'Testcontainers', 'JaCoCo'],
-  devops: ['Docker', 'GitHub Actions', 'Cloudflare', 'Oracle Cloud', 'AWS'],
+  devops: ['Docker', 'Git', 'GitHub','GitHub Actions', 'Cloudflare', 'Oracle Cloud', 'AWS'],
   observability: ['Prometheus', 'Grafana', 'Loki'],
   frontend: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
 };
