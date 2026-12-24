@@ -12,10 +12,9 @@ const handle = SITE.name.toLowerCase().replace(/\s+/g, '-');
 type Value = string | readonly string[] | { enum: string };
 const fields: [string, Value][] = [
   ['name', SITE.name],
-  ['role', SITE.title],
+  ['role', copy.roles],
   ['stack', SITE.coreStack],
-  ['location', SITE.location],
-  ['seeking', copy.seeking],
+  ['locations', SITE.locations],
   ['availability', copy.availability],
   ['status', { enum: 'OPEN_TO_WORK' }],
 ];
