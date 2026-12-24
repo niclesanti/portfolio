@@ -16,12 +16,7 @@ const year = new Date().getFullYear();
   <div
     class="text-ink-soft mx-auto flex max-w-3xl flex-col gap-4 px-5 py-8 font-mono text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6"
   >
-    <p>
-      © {year} {SITE.name} ·{' '}
-      <a href={SITE.repo} class="hover:text-signal inline-block py-2 underline-offset-4 transition-colors hover:underline">
-        {t('footer.source')} ↗
-      </a>
-    </p>
+    <p class="py-2">© {year} {SITE.name}</p>
 
     {
       showContact ? (
