@@ -1,14 +1,13 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import ExperienceItem from '@/components/ExperienceItem.astro';
 import SkillGroups from '@/components/SkillGroups.astro';
 import ContactLinks from '@/components/ContactLinks.astro';
+import ProfilePhoto from '@/components/ProfilePhoto.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { resolveLang, useTranslations } from '@/i18n/ui';
-import profilePhoto from '@/assets/foto-perfil.jpg';
 
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -21,36 +20,37 @@ const profile = PROFILE[lang];
     <p class="text-ink-soft mb-6 font-mono text-xs"><span class="text-signal">~/</span>about
     </p>
 
-    <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
-      <div>
-        <h1 class="text-ink font-semibold tracking-[-0.02em] text-4xl sm:text-5xl">{SITE.name}</h1>
-        <p class="text-signal mt-2 font-mono text-sm">{copy.role}</p>
-        <div class="prose prose-sm sm:prose-base mt-8 max-w-xl">
-          {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
+    {/* Below 640px the photo sits beside the name; above, it heads a side column with the facts. */}
+    <div
+      class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[minmax(0,1fr)_12rem] sm:grid-rows-[auto_auto_auto_1fr] sm:items-start sm:gap-x-12"
+    >
+      <ProfilePhoto class="w-16 sm:col-start-2 sm:row-start-3 sm:mt-8 sm:w-full" />
+      <h1
+        class="text-ink text-3xl font-semibold tracking-[-0.03em] min-[360px]:text-4xl sm:col-span-2 sm:col-start-1 sm:row-start-1 sm:text-5xl sm:tracking-[-0.02em]"
+      >
+        {SITE.name}
+      </h1>
+      <p class="text-signal col-span-2 mt-5 font-mono text-sm sm:row-start-2 sm:mt-2">{copy.role}</p>
+      <div
+        class="prose prose-sm sm:prose-base col-span-2 mt-6 max-w-xl sm:col-span-1 sm:col-start-1 sm:row-span-2 sm:row-start-3 sm:mt-8"
+      >
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
       </div>
-      <Image
-        src={profilePhoto}
-        alt={t('about.photoAlt')}
-        width={320}
-        height={320}
-        loading="eager"
-        class="border-line bg-surface aspect-square w-28 shrink-0 rounded-lg border object-cover sm:mt-2 sm:w-40"
-      />
+      <dl
+        class="border-line col-span-2 mt-8 grid gap-4 border-y py-6 sm:col-span-1 sm:col-start-2 sm:row-start-4 sm:mt-6 sm:border-y-0 sm:py-0"
+      >
+        {
+          profile.facts.map((fact) => (
+            <div>
+              <dt class="text-ink-soft font-mono text-[11px] tracking-[0.1em] uppercase">
+                {fact.label}
+              </dt>
+              <dd class="text-ink mt-1 text-sm">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
-
-    <dl class="border-line mt-10 grid gap-4 border-y py-6 sm:grid-cols-2">
-      {
-        profile.facts.map((fact) => (
-          <div>
-            <dt class="text-ink-soft font-mono text-[11px] tracking-[0.1em] uppercase">
-              {fact.label}
-            </dt>
-            <dd class="text-ink mt-1 text-sm">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pb-16">

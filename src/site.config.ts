@@ -6,12 +6,9 @@ import type { Lang } from '@/i18n/ui';
 export const SITE = {
   name: 'Santiago Nicle',
   email: 'niclesantiago@gmail.com',
-  location: 'Santa Fe, Argentina',
-  // Short job title and core stack, shown in the hero's API-response card.
-  title: 'Backend Developer',
-  coreStack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
-  // Source of this site, linked from the footer.
-  repo: 'https://github.com/niclesanti/portfolio',
+  // Core stack and locations, shown in the hero's API-response card.
+  coreStack: ['Java', 'Spring Boot', 'PostgreSQL', 'MongoDB', 'Docker'],
+  locations: ['Santa Fe, Argentina', 'Rosario, Argentina'],
   social: [
     { label: 'GitHub', href: 'https://github.com/niclesanti' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/santiago-nicle' },
@@ -26,25 +23,39 @@ export const SITE = {
 
 export const SITE_COPY: Record<
   Lang,
-  { role: string; tagline: string; description: string; seeking: string; availability: string }
+  {
+    role: string;
+    // Job titles listed in the hero's API-response card.
+    roles: readonly string[];
+    tagline: string;
+    description: string;
+    seeking: string;
+    // Where the owner works from, shown under the name on the home page.
+    location: string;
+    availability: string;
+  }
 > = {
   en: {
     role: 'Backend Developer · Java & Spring Boot',
+    roles: ['Backend Developer', 'Full-Stack Developer'],
     tagline:
       'I design robust, maintainable systems, built to scale, that solve real operational problems.',
     description:
       'Portfolio of Santiago Nicle, backend developer (Java & Spring Boot): software architecture, data modeling, security and infrastructure.',
-    seeking: 'Backend or full stack roles',
-    availability: 'Full-time · remote, hybrid or on-site (Santa Fe / Rosario)',
+    seeking: 'Backend or Full-Stack roles',
+    location: 'Santa Fe and Rosario, Argentina',
+    availability: 'Full-time · Remote, hybrid or on-site',
   },
   es: {
     role: 'Backend Developer · Java & Spring Boot',
+    roles: ['Desarrollador Backend', 'Desarrollador Full-Stack'],
     tagline:
       'Diseño sistemas robustos, mantenibles y escalables a futuro que resuelven problemas operativos reales.',
     description:
       'Portfolio de Santiago Nicle, desarrollador backend (Java y Spring Boot): arquitectura de software, modelado de datos, seguridad e infraestructura.',
-    seeking: 'Roles backend o full stack',
-    availability: 'Full-time · remoto, híbrido o presencial (Santa Fe / Rosario)',
+    seeking: 'Roles Backend o Full-Stack',
+    location: 'Santa Fe y Rosario, Argentina',
+    availability: 'Full-time · Remoto, híbrido o presencial',
   },
 };
 
