@@ -49,7 +49,7 @@ src/
   pages/              # thin routes: index, about, work/*, 404, and the same under es/
   styles/global.css   # design tokens (light/dark) and Tailwind @theme
   utils/              # small helpers
-public/               # favicons, og-image, robots.txt, manifest, cv/ (downloadable PDFs)
+public/               # favicons, og-santiago-nicle-<lang>.jpg share cards, robots.txt, manifest, cv/ (downloadable PDFs)
 astro.config.mjs      # site URL, integrations, fonts
 ```
 
