@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import WorkRow from '@/components/WorkRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import ScrollReveal from '@/components/ScrollReveal.astro';
 import { resolveLang, useTranslations } from '@/i18n/ui';
 import { getWork } from '@/utils/work';
 
@@ -11,12 +12,16 @@ const allWork = await getWork(lang);
 ---
 
 <BaseLayout title={t('work.title')} description={t('work.description')}>
+  <ScrollReveal />
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-24 sm:pt-24">
-    <h1 class="text-ink font-semibold tracking-[-0.02em] text-4xl sm:text-5xl">{t('work.title')}</h1>
-    <p class="text-ink-soft mt-4 mb-12 max-w-xl">{t('work.description')}</p>
-    <SectionHeading eyebrow={t('work.title')} count={allWork.length} />
-    <div>
-      {allWork.map((entry) => <WorkRow entry={entry} />)}
+    <h1 class="text-ink font-semibold tracking-[-0.02em] text-4xl sm:text-5xl" data-enter style="--d: 0">{t('work.title')}</h1>
+    <p class="text-ink-soft mt-4 mb-12 max-w-xl" data-enter style="--d: 1">{t('work.description')}</p>
+    {/* Rows on screen at load rise in with the intro; the rest reveal on scroll. */}
+    <div data-enter style="--d: 2">
+      <SectionHeading reveal eyebrow={t('work.title')} count={allWork.length} />
+      <div>
+        {allWork.map((entry) => <WorkRow entry={entry} />)}
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -1,8 +1,10 @@
 ---
-// Primary calls to action: optional CV download plus email and social links.
+// Calls to action. With `workHref` (the home hero) it renders the projects
+// button plus the CV download, falling back to the email button while the
+// locale has no CV; without it (contact sections) CV plus email.
 // The CV button only renders when the PDF for the current locale exists in
 // public/ (see SITE.cv), so a missing file never produces a broken link.
-// The copy button next to the address is progressive enhancement: it stays
+// The copy icon next to the address is progressive enhancement: it stays
 // hidden without JavaScript or the Clipboard API, and it only announces
 // success after the clipboard write resolves.
 import { existsSync } from 'node:fs';
@@ -12,44 +14,43 @@ import { SITE } from '@/site.config';
 import { resolveLang, useTranslations, withBase } from '@/i18n/ui';
 
 interface Props {
-  showWork?: boolean;
+  /** When set, leads with a solid "View projects" button (home hero). */
   workHref?: string;
-  /** When set, renders a ghost "More about me" button after the work button. */
-  aboutHref?: string;
 }
 
-const { showWork = false, workHref, aboutHref } = Astro.props;
+const { workHref } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const cvFile = SITE.cv[lang];
 const hasCv = existsSync(join(process.cwd(), 'public', cvFile));
+// The hero keeps two buttons: the email one only fills in for a missing CV.
+const showEmail = !(workHref && hasCv);
 // Email leads (solid) only when no work or CV button comes before it.
-const emailLeads = !(showWork && workHref) && !hasCv;
+const emailLeads = !workHref && !hasCv;
 ---
 
 <div class="flex flex-wrap items-center gap-3">
   {
-    showWork && workHref && (
+    workHref && (
       <Button href={workHref} variant="solid">
         {t('hero.cta.work')} →
       </Button>
     )
   }
   {
-    aboutHref && (
-      <Button href={aboutHref} variant="ghost">
-        {t('about.more')}
-      </Button>
-    )
-  }
-  {
     hasCv && (
-      <Button href={withBase(cvFile)} variant={showWork ? 'ghost' : 'solid'} download>
+      <Button href={withBase(cvFile)} variant={workHref ? 'ghost' : 'solid'} download>
         {t('hero.cta.cv')} ↓
       </Button>
     )
   }
-  <Button href={`mailto:${SITE.email}`} variant={emailLeads ? 'solid' : 'ghost'}>{t('hero.cta.contact')}</Button>
+  {
+    showEmail && (
+      <Button href={`mailto:${SITE.email}`} variant={emailLeads ? 'solid' : 'ghost'}>
+        {t('hero.cta.contact')}
+      </Button>
+    )
+  }
 </div>
 
 <ul class="text-ink-soft mt-3 flex flex-wrap gap-x-5 font-mono text-xs">
@@ -63,7 +64,7 @@ const emailLeads = !(showWork && workHref) && !hasCv;
     ))
   }
   <li
-    class="flex flex-wrap items-center gap-x-3"
+    class="flex flex-wrap items-center gap-x-1.5"
     data-copy-email={SITE.email}
     data-copied={t('contact.copied')}
     data-failed={t('contact.copyFailed')}
@@ -73,9 +74,22 @@ const emailLeads = !(showWork && workHref) && !hasCv;
       type="button"
       hidden
       aria-label={t('contact.copyLabel')}
-      class="border-line hover:border-signal hover:text-signal inline-flex min-h-6 cursor-pointer items-center rounded-md border px-2 text-[11px] transition-colors"
+      title={t('contact.copy')}
+      class="hover:text-signal focus-visible:text-signal inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md transition-colors"
     >
-      {t('contact.copy')}
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+        <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
+      </svg>
     </button>
     <span role="status" class="text-signal"></span>
   </li>
@@ -91,7 +105,7 @@ const emailLeads = !(showWork && workHref) && !hasCv;
     status.classList.toggle('text-signal', ok);
     status.classList.toggle('text-ink', !ok);
     window.setTimeout(() => {
-      status.textContent = message;
+      status.textContent = ok ? `✓ ${message}` : message;
       status.dataset.timer = String(
         window.setTimeout(() => (status.textContent = ''), ok ? CLEAR_AFTER_MS.success : CLEAR_AFTER_MS.failure),
       );

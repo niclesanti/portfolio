@@ -18,6 +18,10 @@ colors:
   canvas-dark: "#131313"
   trace: "#5f7a69"
   trace-dark: "#8fa89a"
+  cta: "#1d1f23"
+  cta-dark: "#e4e4e0"
+  cta-hover: "#000000"
+  cta-hover-dark: "#ffffff"
 typography:
   display:
     fontFamily: "Geist, sans-serif"
@@ -80,13 +84,13 @@ spacing:
   section: "80px"
 components:
   button-solid:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.cta}"
     textColor: "{colors.paper}"
     rounded: "{rounded.md}"
     padding: "0 16px"
     height: "40px"
   button-solid-hover:
-    backgroundColor: "{colors.signal}"
+    backgroundColor: "{colors.cta-hover}"
     textColor: "{colors.paper}"
   button-ghost:
     textColor: "{colors.ink}"
@@ -94,7 +98,7 @@ components:
     padding: "0 16px"
     height: "40px"
   button-ghost-hover:
-    textColor: "{colors.signal}"
+    textColor: "{colors.ink}"
   tag:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink-soft}"
@@ -133,7 +137,7 @@ components:
 
 **Creative North Star: "The 200 OK Response"**
 
-The site behaves like a well-formed API reply: structured, predictable and honest. Content arrives in ruled sections and key/value pairs, in a narrow column that can be scanned in seconds or read in depth. The hero states the idea literally by rendering the profile as the JSON a backend would return.
+The site behaves like a well-formed API reply: structured, predictable and honest. Content arrives in ruled sections and key/value pairs, in a narrow column that can be scanned in seconds or read in depth.
 
 The mood is precise, calm and candid. Near-neutral paper and ink carry almost everything, and one green marks what is live, actionable or structural. Geist sets the prose; Geist Mono sets the metadata around it. Technical references work as labels and structure, never as costume.
 
@@ -154,15 +158,15 @@ A warm-tinted neutral scale with a single green. Tokens ending in `-dark` in the
 
 ### Primary
 
-- **Signal Green** (#157a3e light, #4ade80 dark): the only accent. It marks the live status dot, section numbers, list markers, the `~/` prefix, JSON string values, prose links, hover states and focus rings. It is also the solid button's hover fill and the text selection color.
+- **Signal Green** (#157a3e light, #4ade80 dark): the only accent. It marks section numbers, list markers, the `~/` prefix, prose links, hover states, focus rings and the copy-email confirmation. It is also the text selection color.
 
 ### Neutral
 
 - **Paper** (#f8f8f6 light, #0d0e10 dark): the page background, and the text color on filled ink or green.
-- **Ink** (#131417 light, #ededea dark): headings, primary text and solid buttons.
+- **Ink** (#131417 light, #ededea dark): headings and primary text. Solid buttons use the CTA tokens instead: a near-Ink fill in light mode and a soft white (#e4e4e0, never pure white at rest) in dark mode, each stepping to full black or white on hover.
 - **Soft Ink** (#5c5f68 light, #9b9ea8 dark): secondary prose, dates, captions and resting links.
 - **Line** (#e3e3de light, #24262b dark): every border, rule and divider.
-- **Surface** (#efefeb light, #16171b dark): tags, inline code, the active navigation item, the profile response panel and media frames.
+- **Surface** (#efefeb light, #16171b dark): tags, inline code, the active navigation item and media frames.
 - **Canvas** (#ffffff light, #131313 dark): the backdrop of architecture diagrams only. Dark mode inverts the diagram image and rotates its hues back, so colors keep their meaning.
 - **Trace** (#5f7a69 light, #8fa89a dark): the hero background traces only, always at low opacity.
 
@@ -232,10 +236,10 @@ The header is the one persistent translucent layer (Paper at 85% with a 12px bac
 Corners are tight, and their radius follows the job:
 
 - **4px:** tags and inline code.
-- **6px:** buttons, navigation items, icon buttons and the copy-email button.
-- **8px:** the profile response panel, profile photos and images inside media frames.
+- **6px:** buttons, navigation items, icon buttons and the copy-email icon.
+- **8px:** profile photos and images inside media frames.
 - **12px:** screenshot and diagram frames. Phone frames use 24px to echo the device.
-- **Fully round:** status dots, diagram tabs, viewer controls and labels attached to project media.
+- **Fully round:** diagram tabs, viewer controls and labels attached to project media.
 
 Borders are always 1px. Lists, tables and sections are separated by hairlines, not enclosed in boxes.
 
@@ -250,8 +254,8 @@ Components are compact and exact: small labels, thin borders, tight radii and qu
 ### Buttons
 
 - **Shape:** gently squared (6px radius), 40px tall with 16px side padding, 0.875rem Geist at weight 500.
-- **Solid:** Ink fill with Paper text. Hover changes the fill to Signal Green. It leads a group of actions.
-- **Ghost:** transparent with a Soft Ink border and Ink text; Soft Ink keeps the resting border above 3:1 against Paper in both themes, where Line would not. Hover turns the border and text Signal Green.
+- **Solid:** CTA fill with Paper text and a transparent 1px border, so it lines up with the ghost. Hover steps the fill to CTA Hover. It leads a group of actions; the home hero keeps at most two buttons.
+- **Ghost:** a barely visible Ink fill (4%) with a subtle Ink border (15%) and Ink text; the label carries the affordance, so the border stays quiet on purpose. Hover and focus raise the border to 35% and the fill to 7%.
 - **Direction glyphs:** text arrows show where an action goes: `→` onward, `↗` external, `↓` download.
 - **Icon button:** 32px square with a Line border and Soft Ink icon, used for the theme toggle. The language switch shares its height, border and hover.
 
@@ -272,7 +276,7 @@ The link that closes a home section and leads to the full version elsewhere (all
 
 ### Copy Email
 
-Next to the visible email address, a small 6px-rounded mono button with a Line border copies it. It appears only when the Clipboard API exists and announces a localized confirmation in Signal Green, or a failure message in Ink, through a status region; nothing is announced before the copy resolves.
+Next to the visible email address, a borderless 32px clipboard icon copies it. It appears only when the Clipboard API exists and announces a localized `✓ Copied` confirmation in Signal Green, or a failure message in Ink, through a status region; nothing is announced before the copy resolves.
 
 ### Section Heading
 
@@ -281,10 +285,6 @@ An uppercase mono label above a hairline, with a green two-digit index on the le
 ### Project Row
 
 A full-width link with the period (start to end, or the localized "present"), title, a mono context line, summary, up to four technologies as a mono `·` list and an arrow. Short context units such as "Team of 2" never break across lines. On hover the title and arrow turn Signal Green, the hairline darkens to Soft Ink and the arrow moves 4px. There is no card around it. The title is a heading, and its link stretches over the whole row.
-
-### Profile Response
-
-The signature component. The hero profile appears as the JSON body of `GET /developers/santiago-nicle`, with a bordered caption bar and a `200 OK` status whose dot pulses three times on load. Keys are Ink, strings are Signal Green and punctuation is Soft Ink. The markup is a real description list, so it reads correctly without the visual reference.
 
 ### Media Frames
 

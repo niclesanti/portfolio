@@ -22,6 +22,8 @@
   --canvas: #ffffff; /* backdrop for white-background diagrams */
   --trace: #5f7a69; /* decorative hero traces */
   --photo: #dcdfd9; /* backdrop behind the transparent profile photo */
+  --cta: #1d1f23; /* primary button fill */
+  --cta-hover: #000000;
 }
 
 .dark {
@@ -37,6 +39,8 @@
   --canvas-dark: #131313; /* what --canvas turns into under the dark-mode diagram filter */
   --trace: #8fa89a;
   --photo: #3d4540; /* mid-tone on purpose: dark hair disappears on --surface */
+  --cta: #e4e4e0; /* soft white: pure white flashes against --paper */
+  --cta-hover: #ffffff;
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -51,6 +55,8 @@
   --color-surface: var(--surface);
   --color-canvas: var(--canvas);
   --color-photo: var(--photo);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
 
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
      astro.config.mjs). These map them to font-display / font-body /
@@ -126,18 +132,166 @@
   }
 }
 
-/* "Live" status dot: three soft pulses on load, then still. Disabled
-   under reduced motion above. */
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 55%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 7px transparent;
+/* ---------------------------------------------------------------------
+   Scroll motion (home, about, work). Active only when <ScrollReveal /> has added
+   .motion to <html> (JavaScript on, motion allowed); otherwise everything
+   below renders in its final, static state. Print always shows it all.
+   --------------------------------------------------------------------- */
+.span-bar {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: var(--span, 30%);
+  height: 3px;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, var(--color-signal) 55%, transparent);
+}
+.timeline-rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background-color: var(--color-line);
+}
+.timeline-node {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: var(--color-signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-signal) 18%, transparent);
+}
+/* One line from sm up; phones let it wrap instead of clipping at 320px. */
+@media (min-width: 640px) {
+  .status-line {
+    overflow: hidden;
+    white-space: nowrap;
   }
 }
-.status-dot {
-  animation: pulse-ring 1.8s ease-out 3;
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page intro: [data-enter] elements rise in once on load, staggered by
+     --d. Pure CSS, so it also plays without JavaScript and ends visible. */
+  [data-enter] {
+    animation: enter-rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0) * 110ms);
+  }
+  .photo-enter[data-enter] {
+    animation-name: enter-focus;
+  }
+
+  /* Horizontal reveals must not widen the page while they slide in. */
+  .motion main {
+    overflow-x: clip;
+  }
+  .motion [data-reveal] {
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 150ms ease;
+    transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0ms;
+  }
+  /* Default reveal rises into place; data-reveal="left" / "right" slide in
+     from that side, like spans being drawn onto a trace. */
+  .motion [data-reveal]:not(.in) {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+  .motion [data-reveal='left']:not(.in) {
+    transform: translateX(-40px);
+  }
+  .motion [data-reveal='right']:not(.in) {
+    transform: translateX(40px);
+  }
+
+  /* Section heading: the rule and the span bar draw from the left. */
+  .motion [data-heading] {
+    border-bottom-color: transparent;
+  }
+  .motion [data-heading]::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background-color: var(--color-line);
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms;
+  }
+  .motion [data-heading] .span-bar {
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms;
+  }
+  .motion [data-heading]:not(.in)::after,
+  .motion [data-heading]:not(.in) .span-bar {
+    transform: scaleX(0);
+  }
+
+  /* Experience: the rail grows down from the node. */
+  .motion .timeline-item .timeline-rail {
+    transform-origin: top;
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 200ms;
+  }
+  .motion .timeline-item:not(.in) .timeline-rail {
+    transform: scaleY(0);
+  }
+
+  /* Contact: the status line is typed once, where it fits on one line. */
+  @media (min-width: 640px) {
+    .motion .status-line {
+      width: calc(var(--chars) * 1ch + 1ch);
+      transition: width 1.2s steps(var(--chars)) 300ms;
+    }
+    .motion .status-line:not(.in) {
+      width: 0;
+      transform: none;
+    }
+    .motion .status-line.in::after {
+      content: '▍';
+      color: var(--color-signal);
+      animation: caret-blink 1s steps(1) 1.5s 4 both;
+    }
+  }
+}
+
+@media print {
+  .motion [data-reveal],
+  [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+@keyframes enter-focus {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(6px);
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Tune @tailwindcss/typography to use the site's tokens instead of its

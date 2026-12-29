@@ -1,0 +1,165 @@
+---
+// Home only: a vertical "root span" along the left edge of the screen that fills as the page
+// scrolls, with one node per section. Scroll reveals live in ScrollReveal.
+// Decorative and mouse-only: the same sections are reachable through the
+// page itself, so the spine is hidden from assistive tech and the tab order.
+// Without JavaScript or with reduced motion the page renders fully, static.
+interface Props {
+  items: { id: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="request-spine" data-spine aria-hidden="true">
+  <span class="spine-track"></span>
+  <span class="spine-fill" data-spine-fill></span>
+  {
+    items.map((item) => (
+      <a href={`#${item.id}`} data-for={item.id} tabindex="-1">
+        <i />
+        <span>{item.label}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .request-spine {
+    position: fixed;
+    top: 7.5rem;
+    bottom: 5rem;
+    left: 1.75rem;
+    z-index: 30;
+    width: 1px;
+    pointer-events: none;
+  }
+  .spine-track,
+  .spine-fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-line);
+  }
+  .spine-fill {
+    background-color: var(--color-signal);
+    transform-origin: top;
+    transform: scaleY(var(--progress, 0));
+  }
+  a {
+    position: absolute;
+    left: -0.875rem;
+    display: grid;
+    place-items: center;
+    width: 1.8125rem;
+    height: 1.375rem;
+    pointer-events: auto;
+    transform: translateY(-50%);
+  }
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-line);
+    background-color: var(--color-paper);
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+  /* Labels sit right of the node; they need the gutter wider screens leave. */
+  a span {
+    position: absolute;
+    left: 1.625rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--color-ink-soft);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  a.is-passed i {
+    border-color: var(--color-signal);
+    background-color: var(--color-signal);
+  }
+  a.is-current span,
+  a:hover span {
+    opacity: 1;
+  }
+  a.is-current span {
+    color: var(--color-signal);
+  }
+  @media (max-width: 1023px) {
+    .request-spine {
+      display: none;
+    }
+  }
+  @media (max-width: 1279px) {
+    a span {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  let controller: AbortController | undefined;
+
+  function initHomeMotion() {
+    controller?.abort();
+    const spine = document.querySelector<HTMLElement>('[data-spine]');
+    if (!spine) return;
+
+    controller = new AbortController();
+    const { signal } = controller;
+    const root = document.documentElement;
+
+    // Spine: nodes sit at each section's share of the scrollable height; the
+    // fill tracks scroll progress; a section counts as passed once its top
+    // crosses 40% of the viewport.
+    const fill = spine.querySelector<HTMLElement>('[data-spine-fill]');
+    const links = [...spine.querySelectorAll<HTMLAnchorElement>('a[data-for]')];
+    const targets = links.map((link) => document.getElementById(link.dataset.for ?? ''));
+    let maxScroll = 1;
+    let tops: number[] = [];
+
+    const layout = () => {
+      maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+      tops = targets.map((t) => (t ? t.getBoundingClientRect().top + window.scrollY : 0));
+      links.forEach((link, i) => {
+        link.style.top = `${Math.min(100, (tops[i] / maxScroll) * 100)}%`;
+      });
+      update();
+    };
+
+    const update = () => {
+      const y = window.scrollY;
+      fill?.style.setProperty('--progress', Math.min(1, y / maxScroll).toFixed(4));
+      const atEnd = y >= maxScroll - 2;
+      let current = 0;
+      links.forEach((link, i) => {
+        const passed = atEnd || tops[i] - window.innerHeight * 0.4 <= y;
+        link.classList.toggle('is-passed', passed);
+        if (passed) current = i;
+      });
+      links.forEach((link, i) => link.classList.toggle('is-current', i === current));
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    };
+
+    layout();
+    document.fonts?.ready.then(layout);
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+    window.addEventListener('resize', layout, { signal });
+  }
+
+  // First load and every <ClientRouter /> navigation; the previous page's
+  // listeners are dropped before the swap.
+  document.addEventListener('astro:page-load', initHomeMotion);
+  document.addEventListener('astro:before-swap', () => controller?.abort());
+</script>

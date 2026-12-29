@@ -10,10 +10,14 @@ const { href, download, variant = 'solid', class: className } = Astro.props;
 
 const base =
   'inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors';
+// Both variants share height, radius and a 1px border so they read as one
+// system with the header chips; only fill and border strength set the rank.
 const variants = {
-  solid: 'bg-ink text-paper hover:bg-signal hover:text-paper',
-  // Soft Ink, not Line: the resting border must reach 3:1 against Paper.
-  ghost: 'border border-ink-soft text-ink hover:border-signal hover:text-signal',
+  solid: 'border border-transparent bg-cta text-paper hover:bg-cta-hover',
+  // A barely-there fill instead of a heavy outline; the label carries the
+  // affordance, the border brightens on hover and focus.
+  ghost:
+    'border border-ink/15 bg-ink/[0.04] text-ink hover:border-ink/35 hover:bg-ink/[0.07] focus-visible:border-ink/35',
 };
 
 const classes = [base, variants[variant], className].filter(Boolean).join(' ');

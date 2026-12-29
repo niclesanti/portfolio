@@ -1,0 +1,74 @@
+---
+// Opt-in scroll reveals for the page that renders it: [data-reveal] elements
+// get `.in` as they enter the viewport (see the `.motion` rules in
+// global.css). Pages without this component keep their [data-reveal]
+// elements static. Without JavaScript or with reduced motion the page
+// renders fully, static.
+---
+
+<div data-scroll-reveal hidden></div>
+
+<script>
+  let controller: AbortController | undefined;
+
+  function initScrollReveal() {
+    controller?.abort();
+    if (!document.querySelector('[data-scroll-reveal]')) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    controller = new AbortController();
+    const root = document.documentElement;
+
+    // Stagger siblings, show what is already on screen at once (no flash),
+    // and animate the rest as they enter the viewport. Reveals are
+    // reversible: once an element is fully off screen it resets, so it plays
+    // again every time it scrolls back into view, in either direction.
+    // [data-reveal-children] reveals each direct child on its own (e.g. the
+    // blocks of a Markdown write-up), without a stagger: long runs of
+    // siblings would otherwise wait seconds for their turn.
+    document
+      .querySelectorAll<HTMLElement>('[data-reveal-children] > :not([data-reveal])')
+      .forEach((el) => el.setAttribute('data-reveal', ''));
+    const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+    items.forEach((el) => {
+      if (el.parentElement?.hasAttribute('data-reveal-children')) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('in');
+        return;
+      }
+      const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.hasAttribute('data-reveal'));
+      el.style.setProperty('--i', String(Math.max(0, siblings.indexOf(el))));
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('in');
+    });
+    root.classList.add('motion');
+
+    // Enter a little past the bottom edge so the motion is seen; reset only
+    // when fully out, so nothing disappears while still partly visible.
+    const enter = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('in');
+        }),
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    const leave = new IntersectionObserver((entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) entry.target.classList.remove('in');
+      }),
+    );
+    items.forEach((el) => {
+      enter.observe(el);
+      leave.observe(el);
+    });
+    controller.signal.addEventListener('abort', () => {
+      enter.disconnect();
+      leave.disconnect();
+      root.classList.remove('motion');
+    });
+  }
+
+  // First load and every <ClientRouter /> navigation; the previous page's
+  // observers are dropped before the swap.
+  document.addEventListener('astro:page-load', initScrollReveal);
+  document.addEventListener('astro:before-swap', () => controller?.abort());
+</script>

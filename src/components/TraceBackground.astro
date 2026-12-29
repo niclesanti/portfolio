@@ -1,7 +1,10 @@
 ---
 /* Rows of random-length segments, like the spans of a distributed trace.
    Generated at build time from a fixed seed, so the drawing is stable and
-   ships no JavaScript. Decorative: sits behind the home hero only. */
+   ships no JavaScript. Decorative: sits behind the home hero only.
+   Motion (CSS only, skipped under reduced motion): on load each row of spans
+   slides in from the left or the right, staggered, and settles into the
+   static drawing. Nothing moves after that. */
 const WIDTH = 1600;
 const HEIGHT = 960;
 const ROW = 24;
@@ -17,10 +20,12 @@ const createRandom = (seed: number) => () => {
 
 const random = createRandom(SEED);
 const levels = [0.12, 0.22, 0.34, 0.48];
-const paths = levels.map(() => '');
-let signal = '';
+type Row = { paths: string[]; signal: string };
+const rows: Row[] = [];
 
 for (let y = ROW; y < HEIGHT; y += ROW) {
+  const paths = levels.map(() => '');
+  let signal = '';
   let x = Math.round(random() * 80);
   while (x < WIDTH) {
     const length = Math.round(12 + random() ** 2 * 110);
@@ -31,13 +36,31 @@ for (let y = ROW; y < HEIGHT; y += ROW) {
     }
     x += length + Math.round(16 + random() * 64);
   }
+  rows.push({ paths, signal });
 }
+
+// Arrival of each row: direction, distance, delay and duration derived from
+// the row index (not the seeded generator, which would change the drawing),
+// so rows enter from both sides at slightly different paces.
+const arrival = (i: number) => {
+  const side = (i * 7) % 3 === 0 ? 1 : i % 2 === 0 ? -1 : 1;
+  const distance = 90 + ((i * 53) % 150);
+  const delay = (i * 89) % 520;
+  const duration = 1100 + ((i * 131) % 600);
+  return `--from: ${side * distance}px; --delay: ${delay}ms; --duration: ${duration}ms`;
+};
 ---
 
 <div class="traces" aria-hidden="true">
   <svg width={WIDTH} height={HEIGHT} fill="none" stroke-width="1.5" stroke-linecap="round">
-    {paths.map((d, i) => <path d={d} stroke="var(--trace)" opacity={levels[i]} />)}
-    <path d={signal} stroke="var(--signal)" opacity="0.7" />
+    {
+      rows.map((row, r) => (
+        <g class="row" style={arrival(r)}>
+          {row.paths.map((d, i) => d && <path d={d} stroke="var(--trace)" opacity={levels[i]} />)}
+          {row.signal && <path d={row.signal} stroke="var(--signal)" opacity="0.7" />}
+        </g>
+      ))
+    }
   </svg>
 </div>
 
@@ -57,6 +80,21 @@ for (let y = ROW; y < HEIGHT; y += ROW) {
     top: 0;
     right: 0;
     max-width: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      animation: row-in var(--duration) cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+    }
+  }
+  @keyframes row-in {
+    from {
+      transform: translateX(var(--from));
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
   }
   /* Narrower screens put the traces right behind the hero text: soften them. */
   @media (max-width: 1023px) {
