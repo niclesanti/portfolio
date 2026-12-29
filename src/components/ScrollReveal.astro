@@ -24,8 +24,18 @@
     // and animate the rest as they enter the viewport. Reveals are
     // reversible: once an element is fully off screen it resets, so it plays
     // again every time it scrolls back into view, in either direction.
+    // [data-reveal-children] reveals each direct child on its own (e.g. the
+    // blocks of a Markdown write-up), without a stagger: long runs of
+    // siblings would otherwise wait seconds for their turn.
+    document
+      .querySelectorAll<HTMLElement>('[data-reveal-children] > :not([data-reveal])')
+      .forEach((el) => el.setAttribute('data-reveal', ''));
     const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
     items.forEach((el) => {
+      if (el.parentElement?.hasAttribute('data-reveal-children')) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('in');
+        return;
+      }
       const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.hasAttribute('data-reveal'));
       el.style.setProperty('--i', String(Math.max(0, siblings.indexOf(el))));
       if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('in');

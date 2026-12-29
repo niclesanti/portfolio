@@ -133,7 +133,7 @@
 }
 
 /* ---------------------------------------------------------------------
-   Scroll motion (home, about). Active only when <ScrollReveal /> has added
+   Scroll motion (home, about, work). Active only when <ScrollReveal /> has added
    .motion to <html> (JavaScript on, motion allowed); otherwise everything
    below renders in its final, static state. Print always shows it all.
    --------------------------------------------------------------------- */

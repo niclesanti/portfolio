@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import Tag from '@/components/Tag.astro';
 import Lightbox from '@/components/Lightbox.astro';
+import ScrollReveal from '@/components/ScrollReveal.astro';
 import ProjectCover from '@/components/media/ProjectCover.astro';
 import ScreenshotGallery from '@/components/media/ScreenshotGallery.astro';
 import ArchitectureDiagrams from '@/components/media/ArchitectureDiagrams.astro';
@@ -31,21 +32,26 @@ const hasMedia = shotCount > 0 || diagrams.length > 0;
 ---
 
 <BaseLayout title={title} description={summary}>
+  <ScrollReveal />
   <article class="wrap-break-word mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-24 sm:pt-24">
     <a
       href={localizePath(lang, 'work')}
       class="text-ink-soft hover:text-signal -my-2 inline-block py-2 font-mono text-xs transition-colors"
+      data-enter
+      style="--d: 0"
     >
       ← {t('work.back')}
     </a>
 
-    <h1 class="text-ink font-semibold tracking-[-0.02em] mt-6 max-w-2xl text-3xl sm:text-4xl">
+    <h1 class="text-ink font-semibold tracking-[-0.02em] mt-6 max-w-2xl text-3xl sm:text-4xl" data-enter style="--d: 1">
       {title}
     </h1>
-    <p class="text-ink-soft mt-4 max-w-2xl">{summary}</p>
+    <p class="text-ink-soft mt-4 max-w-2xl" data-enter style="--d: 2">{summary}</p>
 
     <dl
       class="border-line mt-8 grid grid-cols-[min(5.5rem,30%)_minmax(0,1fr)] gap-x-6 gap-y-3 border-y py-5 text-sm sm:grid-cols-[7rem_minmax(0,1fr)]"
+      data-enter
+      style="--d: 3"
     >
       <dt class="text-ink-soft font-mono text-xs leading-5">{t('work.role')}</dt>
       <dd class="text-ink">{role}</dd>
@@ -75,21 +81,36 @@ const hasMedia = shotCount > 0 || diagrams.length > 0;
       }
     </dl>
 
-    {cover && <ProjectCover shot={cover} total={shotCount} />}
-
-    <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl">
-      <Content />
-    </div>
-
-    {diagrams.length > 0 && <ArchitectureDiagrams diagrams={diagrams} />}
-
     {
-      (restShots.length > 0 || mobile.length > 0) && (
-        <ScreenshotGallery shots={restShots} mobile={mobile} startAt={cover ? 2 : 1} />
+      cover && (
+        <div data-enter style="--d: 4">
+          <ProjectCover shot={cover} total={shotCount} />
+        </div>
       )
     }
 
-    <div class="mt-10 flex flex-wrap items-center gap-3">
+    {/* Each block of the write-up rises in on its own as it is reached. */}
+    <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl" data-reveal-children>
+      <Content />
+    </div>
+
+    {
+      diagrams.length > 0 && (
+        <div data-reveal>
+          <ArchitectureDiagrams diagrams={diagrams} />
+        </div>
+      )
+    }
+
+    {
+      (restShots.length > 0 || mobile.length > 0) && (
+        <div data-reveal>
+          <ScreenshotGallery shots={restShots} mobile={mobile} startAt={cover ? 2 : 1} />
+        </div>
+      )
+    }
+
+    <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal>
       {
         url && (
           <Button href={url} variant="solid">
