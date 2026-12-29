@@ -173,15 +173,30 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Horizontal reveals must not widen the page while they slide in. */
+  .motion main {
+    overflow-x: clip;
+  }
   .motion [data-reveal] {
     transition:
-      opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--i, 0) * 80ms);
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 150ms ease;
+    transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0ms;
   }
+  /* Default reveal rises into place; data-reveal="left" / "right" slide in
+     from that side, like spans being drawn onto a trace. */
   .motion [data-reveal]:not(.in) {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+  .motion [data-reveal='left']:not(.in) {
+    transform: translateX(-40px);
+  }
+  .motion [data-reveal='right']:not(.in) {
+    transform: translateX(40px);
   }
 
   /* Section heading: the rule and the span bar draw from the left. */
