@@ -113,7 +113,9 @@ const { items } = Astro.props;
     const root = document.documentElement;
 
     // Reveals: stagger siblings, show what is already on screen at once (no
-    // flash), and animate the rest as they enter the viewport.
+    // flash), and animate the rest as they enter the viewport. They are
+    // reversible: once an element is fully off screen it resets, so it plays
+    // again every time it scrolls back into view, in either direction.
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce && 'IntersectionObserver' in window) {
       const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
@@ -124,18 +126,27 @@ const { items } = Astro.props;
       });
       root.classList.add('motion');
 
-      const observer = new IntersectionObserver(
+      // Enter a little past the bottom edge so the motion is seen; reset only
+      // when fully out, so nothing disappears while still partly visible.
+      const enter = new IntersectionObserver(
         (entries) =>
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            observer.unobserve(entry.target);
+            if (entry.isIntersecting) entry.target.classList.add('in');
           }),
         { rootMargin: '0px 0px -12% 0px' },
       );
-      items.filter((el) => !el.classList.contains('in')).forEach((el) => observer.observe(el));
+      const leave = new IntersectionObserver((entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) entry.target.classList.remove('in');
+        }),
+      );
+      items.forEach((el) => {
+        enter.observe(el);
+        leave.observe(el);
+      });
       signal.addEventListener('abort', () => {
-        observer.disconnect();
+        enter.disconnect();
+        leave.disconnect();
         root.classList.remove('motion');
       });
     }
