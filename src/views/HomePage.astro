@@ -7,6 +7,7 @@ import SkillGroups from '@/components/SkillGroups.astro';
 import ContactLinks from '@/components/ContactLinks.astro';
 import OnwardLink from '@/components/OnwardLink.astro';
 import TraceBackground from '@/components/TraceBackground.astro';
+import RequestSpine from '@/components/RequestSpine.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
@@ -22,9 +23,35 @@ const selected = allWork.filter((entry) => entry.data.featured);
 const workHref = localizePath(lang, 'work');
 const aboutHref = localizePath(lang, 'about');
 const coreSkills = profile.skills.filter((group) => group.core);
+
+// The page reads as one request: each section is a span of it (see RequestSpine).
+// Routes follow REST naming and stay in English in every locale, like code:
+// plural collections, a singular singleton (contact), an uncountable noun
+// (experience), and query filters where the home shows a subset.
+const route = {
+  work: '/projects',
+  experience: '/experience',
+  skills: '/skills',
+  contact: '/contact',
+};
+const request = {
+  work: `${route.work}?featured=true`,
+  experience: route.experience,
+  skills: `${route.skills}?core=true`,
+  contact: route.contact,
+};
+const spineItems = [
+  { id: 'top', label: '00 · request' },
+  { id: 'work', label: `01 · ${route.work}` },
+  { id: 'experience', label: `02 · ${route.experience}` },
+  { id: 'skills', label: `03 · ${route.skills}` },
+  { id: 'contact', label: '04 · 200 OK' },
+];
+const status = `HTTP/1.1 200 OK · ${t('contact.status')}`;
 ---
 
 <BaseLayout title={`${SITE.name} · ${copy.role}`} footerContact={false}>
+  <RequestSpine items={spineItems} />
   <section class="relative isolate">
     <TraceBackground />
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">
@@ -52,7 +79,7 @@ const coreSkills = profile.skills.filter((group) => group.core);
   </section>
 
   <section id="work" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
-    <SectionHeading index={1} eyebrow={t('section.work')} count={selected.length} />
+    <SectionHeading index={1} eyebrow={t('section.work')} count={selected.length} route={request.work} />
     <div>
       {selected.map((entry) => <WorkRow entry={entry} />)}
     </div>
@@ -66,24 +93,27 @@ const coreSkills = profile.skills.filter((group) => group.core);
   </section>
 
   <section id="experience" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
-    <SectionHeading index={2} eyebrow={t('section.experience')} />
-    {profile.experience.map((item) => <ExperienceItem item={item} compact />)}
+    <SectionHeading index={2} eyebrow={t('section.experience')} route={request.experience} />
+    {profile.experience.map((item) => <ExperienceItem item={item} compact timeline />)}
     <OnwardLink href={aboutHref}>{t('experience.full')}</OnwardLink>
   </section>
 
   <section id="skills" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-20 sm:px-6">
-    <SectionHeading index={3} eyebrow={t('section.skills')} />
+    <SectionHeading index={3} eyebrow={t('section.skills')} route={request.skills} />
     <SkillGroups groups={coreSkills} />
     <OnwardLink href={`${aboutHref}#skills`}>{t('skills.all')}</OnwardLink>
   </section>
 
   <section id="contact" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-24 sm:px-6">
-    <SectionHeading index={4} eyebrow={t('section.contact')} />
-    <p class="text-ink max-w-lg text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+    <SectionHeading index={4} eyebrow={t('section.contact')} route={request.contact} />
+    <p class="status-line text-ink-soft mb-5 font-mono text-xs" data-reveal style={`--chars: ${status.length}`}>
+      <span class="text-signal font-medium">HTTP/1.1 200 OK</span> · {t('contact.status')}
+    </p>
+    <p data-reveal class="text-ink max-w-lg text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
       {t('contact.heading')}
     </p>
-    <p class="text-ink-soft mt-3 max-w-lg">{t('contact.body')}</p>
-    <div class="mt-6">
+    <p data-reveal class="text-ink-soft mt-3 max-w-lg">{t('contact.body')}</p>
+    <div data-reveal class="mt-6">
       <ContactLinks />
     </div>
   </section>
