@@ -57,11 +57,11 @@ const status = `HTTP/1.1 200 OK · ${t('contact.status')}`;
   <section class="relative isolate">
     <TraceBackground />
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">
-      <h1 class="text-ink text-3xl font-semibold tracking-[-0.03em] min-[360px]:text-4xl sm:text-6xl">
+      <h1 class="text-ink text-3xl font-semibold tracking-[-0.03em] min-[360px]:text-4xl sm:text-6xl" data-enter style="--d: 0">
         {SITE.name}
       </h1>
-      <p class="text-signal mt-4 font-mono text-sm">{copy.role}</p>
-      <ul class="text-ink-soft mt-3 space-y-1 text-sm leading-relaxed text-pretty">
+      <p class="text-signal mt-4 font-mono text-sm" data-enter style="--d: 1">{copy.role}</p>
+      <ul class="text-ink-soft mt-3 space-y-1 text-sm leading-relaxed text-pretty" data-enter style="--d: 2">
         <li>
           <span class="whitespace-nowrap">{copy.seeking}</span> ·{' '}
           <span class="whitespace-nowrap">{copy.location}</span>
@@ -69,12 +69,12 @@ const status = `HTTP/1.1 200 OK · ${t('contact.status')}`;
         <li>{copy.availability}</li>
       </ul>
 
-      <p class="text-ink mt-8 max-w-2xl text-xl leading-snug font-medium tracking-[-0.01em] sm:text-2xl">
+      <p class="text-ink mt-8 max-w-2xl text-xl leading-snug font-medium tracking-[-0.01em] sm:text-2xl" data-enter style="--d: 3">
         {copy.tagline}
       </p>
-      <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">{profile.intro}</p>
+      <p class="text-ink-soft mt-4 max-w-xl leading-relaxed" data-enter style="--d: 4">{profile.intro}</p>
 
-      <div class="mt-8">
+      <div class="mt-8" data-enter style="--d: 5">
         <ContactLinks workHref={workHref} />
       </div>
     </div>
