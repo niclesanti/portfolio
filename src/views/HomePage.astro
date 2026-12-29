@@ -5,7 +5,6 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import ExperienceItem from '@/components/ExperienceItem.astro';
 import SkillGroups from '@/components/SkillGroups.astro';
 import ContactLinks from '@/components/ContactLinks.astro';
-import ProfileResponse from '@/components/ProfileResponse.astro';
 import OnwardLink from '@/components/OnwardLink.astro';
 import TraceBackground from '@/components/TraceBackground.astro';
 import { SITE, SITE_COPY } from '@/site.config';
@@ -47,11 +46,7 @@ const coreSkills = profile.skills.filter((group) => group.core);
       <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">{profile.intro}</p>
 
       <div class="mt-8">
-        <ContactLinks showWork workHref={workHref} aboutHref={aboutHref} />
-      </div>
-
-      <div class="mt-12 max-w-2xl">
-        <ProfileResponse />
+        <ContactLinks workHref={workHref} />
       </div>
     </div>
   </section>

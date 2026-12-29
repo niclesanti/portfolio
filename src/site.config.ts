@@ -6,9 +6,6 @@ import type { Lang } from '@/i18n/ui';
 export const SITE = {
   name: 'Santiago Nicle',
   email: 'niclesantiago@gmail.com',
-  // Core stack and locations, shown in the hero's API-response card.
-  coreStack: ['Java', 'Spring Boot', 'PostgreSQL', 'MongoDB', 'Docker'],
-  locations: ['Santa Fe, Argentina', 'Rosario, Argentina'],
   social: [
     { label: 'GitHub', href: 'https://github.com/niclesanti' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/santiago-nicle' },
@@ -25,8 +22,6 @@ export const SITE_COPY: Record<
   Lang,
   {
     role: string;
-    // Job titles listed in the hero's API-response card.
-    roles: readonly string[];
     tagline: string;
     description: string;
     seeking: string;
@@ -37,7 +32,6 @@ export const SITE_COPY: Record<
 > = {
   en: {
     role: 'Backend Developer · Java & Spring Boot',
-    roles: ['Backend Developer', 'Full-Stack Developer'],
     tagline:
       'I design robust, maintainable systems, built to scale, that solve real operational problems.',
     description:
@@ -48,7 +42,6 @@ export const SITE_COPY: Record<
   },
   es: {
     role: 'Backend Developer · Java & Spring Boot',
-    roles: ['Desarrollador Backend', 'Desarrollador Full-Stack'],
     tagline:
       'Diseño sistemas robustos, mantenibles y escalables a futuro que resuelven problemas operativos reales.',
     description:

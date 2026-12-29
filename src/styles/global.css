@@ -22,6 +22,8 @@
   --canvas: #ffffff; /* backdrop for white-background diagrams */
   --trace: #5f7a69; /* decorative hero traces */
   --photo: #dcdfd9; /* backdrop behind the transparent profile photo */
+  --cta: #1d1f23; /* primary button fill */
+  --cta-hover: #000000;
 }
 
 .dark {
@@ -37,6 +39,8 @@
   --canvas-dark: #131313; /* what --canvas turns into under the dark-mode diagram filter */
   --trace: #8fa89a;
   --photo: #3d4540; /* mid-tone on purpose: dark hair disappears on --surface */
+  --cta: #e4e4e0; /* soft white: pure white flashes against --paper */
+  --cta-hover: #ffffff;
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -51,6 +55,8 @@
   --color-surface: var(--surface);
   --color-canvas: var(--canvas);
   --color-photo: var(--photo);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
 
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
      astro.config.mjs). These map them to font-display / font-body /
@@ -124,20 +130,6 @@
       animation: none !important;
     }
   }
-}
-
-/* "Live" status dot: three soft pulses on load, then still. Disabled
-   under reduced motion above. */
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 55%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 7px transparent;
-  }
-}
-.status-dot {
-  animation: pulse-ring 1.8s ease-out 3;
 }
 
 /* Tune @tailwindcss/typography to use the site's tokens instead of its
