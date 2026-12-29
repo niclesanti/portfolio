@@ -5,7 +5,6 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import ExperienceItem from '@/components/ExperienceItem.astro';
 import SkillGroups from '@/components/SkillGroups.astro';
 import ContactLinks from '@/components/ContactLinks.astro';
-import ProfilePhoto from '@/components/ProfilePhoto.astro';
 import ProfileResponse from '@/components/ProfileResponse.astro';
 import OnwardLink from '@/components/OnwardLink.astro';
 import TraceBackground from '@/components/TraceBackground.astro';
@@ -30,23 +29,17 @@ const coreSkills = profile.skills.filter((group) => group.core);
   <section class="relative isolate">
     <TraceBackground />
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">
-      {/* Identity block: photo beside the name; from 640px it spans the facts too. */}
-      <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 sm:gap-x-7">
-        <ProfilePhoto class="w-16 sm:row-span-2 sm:w-40" />
-        <h1 class="text-ink text-3xl font-semibold tracking-[-0.03em] min-[360px]:text-4xl sm:self-end sm:text-6xl">
-          {SITE.name}
-        </h1>
-        <div class="col-span-2 mt-5 sm:col-span-1 sm:col-start-2 sm:mt-3 sm:self-start">
-          <p class="text-signal font-mono text-sm">{copy.role}</p>
-          <ul class="text-ink-soft mt-3 space-y-1 text-sm leading-relaxed text-pretty">
-            <li>
-              <span class="whitespace-nowrap">{copy.seeking}</span> ·{' '}
-              <span class="whitespace-nowrap">{copy.location}</span>
-            </li>
-            <li>{copy.availability}</li>
-          </ul>
-        </div>
-      </div>
+      <h1 class="text-ink text-3xl font-semibold tracking-[-0.03em] min-[360px]:text-4xl sm:text-6xl">
+        {SITE.name}
+      </h1>
+      <p class="text-signal mt-4 font-mono text-sm">{copy.role}</p>
+      <ul class="text-ink-soft mt-3 space-y-1 text-sm leading-relaxed text-pretty">
+        <li>
+          <span class="whitespace-nowrap">{copy.seeking}</span> ·{' '}
+          <span class="whitespace-nowrap">{copy.location}</span>
+        </li>
+        <li>{copy.availability}</li>
+      </ul>
 
       <p class="text-ink mt-8 max-w-2xl text-xl leading-snug font-medium tracking-[-0.01em] sm:text-2xl">
         {copy.tagline}
