@@ -5,6 +5,7 @@ import ExperienceItem from '@/components/ExperienceItem.astro';
 import SkillGroups from '@/components/SkillGroups.astro';
 import ContactLinks from '@/components/ContactLinks.astro';
 import ProfilePhoto from '@/components/ProfilePhoto.astro';
+import ScrollReveal from '@/components/ScrollReveal.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { resolveLang, useTranslations } from '@/i18n/ui';
@@ -16,28 +17,37 @@ const profile = PROFILE[lang];
 ---
 
 <BaseLayout title={t('about.title')} description={profile.intro}>
+  <ScrollReveal />
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-16 sm:pt-24">
-    <p class="text-ink-soft mb-6 font-mono text-xs"><span class="text-signal">~/</span>about
+    <p class="text-ink-soft mb-6 font-mono text-xs" data-enter style="--d: 0"><span class="text-signal">~/</span>about
     </p>
 
     {/* Below 640px the photo sits beside the name; above, it heads a side column with the facts. */}
     <div
       class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[minmax(0,1fr)_12rem] sm:grid-rows-[auto_auto_auto_1fr] sm:items-start sm:gap-x-12"
     >
-      <ProfilePhoto class="w-16 sm:col-start-2 sm:row-start-3 sm:mt-8 sm:w-full" />
+      <div class="photo-enter sm:col-start-2 sm:row-start-3 sm:mt-8" data-enter style="--d: 3">
+        <ProfilePhoto class="w-16 sm:w-full" />
+      </div>
       <h1
         class="text-ink text-3xl font-semibold tracking-[-0.03em] min-[360px]:text-4xl sm:col-span-2 sm:col-start-1 sm:row-start-1 sm:text-5xl sm:tracking-[-0.02em]"
+        data-enter
+        style="--d: 1"
       >
         {SITE.name}
       </h1>
-      <p class="text-signal col-span-2 mt-5 font-mono text-sm sm:row-start-2 sm:mt-2">{copy.role}</p>
+      <p class="text-signal col-span-2 mt-5 font-mono text-sm sm:row-start-2 sm:mt-2" data-enter style="--d: 2">{copy.role}</p>
       <div
         class="prose prose-sm sm:prose-base col-span-2 mt-6 max-w-xl sm:col-span-1 sm:col-start-1 sm:row-span-2 sm:row-start-3 sm:mt-8"
+        data-enter
+        style="--d: 3"
       >
         {profile.about.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <dl
         class="border-line col-span-2 mt-8 grid gap-4 border-y py-6 sm:col-span-1 sm:col-start-2 sm:row-start-4 sm:mt-6 sm:border-y-0 sm:py-0"
+        data-enter
+        style="--d: 4"
       >
         {
           profile.facts.map((fact) => (
@@ -54,11 +64,11 @@ const profile = PROFILE[lang];
   </section>
 
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pb-16">
-    <SectionHeading index={1} eyebrow={t('section.howIWork')} />
+    <SectionHeading reveal index={1} eyebrow={t('section.howIWork')} />
     <div class="grid gap-6 sm:grid-cols-3">
       {
         profile.howIWork.map((item) => (
-          <div>
+          <div data-reveal>
             <h3 class="text-ink font-semibold">{item.title}</h3>
             <p class="text-ink-soft mt-2 text-sm">{item.body}</p>
           </div>
@@ -68,16 +78,16 @@ const profile = PROFILE[lang];
   </section>
 
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pb-16">
-    <SectionHeading index={2} eyebrow={t('section.experience')} />
+    <SectionHeading reveal index={2} eyebrow={t('section.experience')} />
     {profile.experience.map((item) => <ExperienceItem item={item} />)}
   </section>
 
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pb-16">
-    <SectionHeading index={3} eyebrow={t('section.education')} />
+    <SectionHeading reveal index={3} eyebrow={t('section.education')} />
     <ul class="space-y-6">
       {
         profile.education.map((item) => (
-          <li>
+          <li data-reveal="left">
             <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
               <h3 class="text-ink font-semibold">{item.degree}</h3>
               <p class="text-ink-soft shrink-0 font-mono text-xs">{item.period}</p>
@@ -91,29 +101,29 @@ const profile = PROFILE[lang];
   </section>
 
   <section id="skills" class="mx-auto max-w-3xl scroll-mt-20 px-5 sm:px-6 pb-16">
-    <SectionHeading index={4} eyebrow={t('section.skills')} />
+    <SectionHeading reveal index={4} eyebrow={t('section.skills')} />
     <SkillGroups groups={profile.skills} />
   </section>
 
   <section class="mx-auto grid max-w-3xl gap-10 px-5 sm:px-6 pb-16 sm:grid-cols-2">
     <div>
-      <SectionHeading index={5} eyebrow={t('section.learning')} />
+      <SectionHeading reveal index={5} eyebrow={t('section.learning')} />
       <ul class="text-ink-soft list-['›__'] space-y-2 pl-4 text-sm marker:text-signal marker:font-mono">
-        {profile.learning.map((item) => <li>{item}</li>)}
+        {profile.learning.map((item) => <li data-reveal="left">{item}</li>)}
       </ul>
     </div>
     <div>
-      <SectionHeading index={6} eyebrow={t('section.languages')} />
+      <SectionHeading reveal index={6} eyebrow={t('section.languages')} />
       <ul class="text-ink-soft list-['›__'] space-y-2 pl-4 text-sm marker:text-signal marker:font-mono">
-        {profile.languages.map((item) => <li>{item}</li>)}
+        {profile.languages.map((item) => <li data-reveal="left">{item}</li>)}
       </ul>
     </div>
   </section>
 
   <section id="contact" class="mx-auto max-w-3xl px-5 sm:px-6 pb-24">
-    <SectionHeading index={7} eyebrow={t('section.contact')} />
-    <p class="text-ink font-semibold tracking-[-0.02em] max-w-lg text-2xl sm:text-3xl">{t('contact.heading')}</p>
-    <div class="mt-6">
+    <SectionHeading reveal index={7} eyebrow={t('section.contact')} />
+    <p data-reveal class="text-ink font-semibold tracking-[-0.02em] max-w-lg text-2xl sm:text-3xl">{t('contact.heading')}</p>
+    <div data-reveal class="mt-6">
       <ContactLinks />
     </div>
   </section>

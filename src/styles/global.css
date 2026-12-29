@@ -133,9 +133,9 @@
 }
 
 /* ---------------------------------------------------------------------
-   Home scroll motion. Active only when <RequestSpine /> has added .motion
-   to <html> (JavaScript on, motion allowed); otherwise everything below
-   renders in its final, static state.
+   Scroll motion (home, about). Active only when <ScrollReveal /> has added
+   .motion to <html> (JavaScript on, motion allowed); otherwise everything
+   below renders in its final, static state. Print always shows it all.
    --------------------------------------------------------------------- */
 .span-bar {
   position: absolute;
@@ -173,6 +173,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Page intro: [data-enter] elements rise in once on load, staggered by
+     --d. Pure CSS, so it also plays without JavaScript and ends visible. */
+  [data-enter] {
+    animation: enter-rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0) * 110ms);
+  }
+  .photo-enter[data-enter] {
+    animation-name: enter-focus;
+  }
+
   /* Horizontal reveals must not widen the page while they slide in. */
   .motion main {
     overflow-x: clip;
@@ -247,6 +257,31 @@
       color: var(--color-signal);
       animation: caret-blink 1s steps(1) 1.5s 4 both;
     }
+  }
+}
+
+@media print {
+  .motion [data-reveal],
+  [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+@keyframes enter-focus {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(6px);
   }
 }
 

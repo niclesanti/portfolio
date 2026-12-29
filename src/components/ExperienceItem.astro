@@ -15,7 +15,7 @@ const { item, compact = false, timeline = false } = Astro.props;
 
 <article
   class:list={['border-line border-b pb-8', timeline && 'timeline-item relative pl-7']}
-  data-reveal={timeline ? 'right' : undefined}
+  data-reveal={timeline ? 'right' : ''}
 >
   {
     timeline && (

@@ -8,6 +8,7 @@ import ContactLinks from '@/components/ContactLinks.astro';
 import OnwardLink from '@/components/OnwardLink.astro';
 import TraceBackground from '@/components/TraceBackground.astro';
 import RequestSpine from '@/components/RequestSpine.astro';
+import ScrollReveal from '@/components/ScrollReveal.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
@@ -52,6 +53,7 @@ const status = `HTTP/1.1 200 OK · ${t('contact.status')}`;
 
 <BaseLayout title={`${SITE.name} · ${copy.role}`} footerContact={false}>
   <RequestSpine items={spineItems} />
+  <ScrollReveal />
   <section class="relative isolate">
     <TraceBackground />
     <div class="mx-auto max-w-3xl px-5 pt-14 pb-20 sm:px-6 sm:pt-24">

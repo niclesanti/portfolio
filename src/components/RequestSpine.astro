@@ -1,7 +1,6 @@
 ---
 // Home only: a vertical "root span" along the left edge of the screen that fills as the page
-// scrolls, with one node per section. Its script also drives the home's
-// scroll reveals ([data-reveal] -> .in) and the typed contact status line.
+// scrolls, with one node per section. Scroll reveals live in ScrollReveal.
 // Decorative and mouse-only: the same sections are reachable through the
 // page itself, so the spine is hidden from assistive tech and the tab order.
 // Without JavaScript or with reduced motion the page renders fully, static.
@@ -111,45 +110,6 @@ const { items } = Astro.props;
     controller = new AbortController();
     const { signal } = controller;
     const root = document.documentElement;
-
-    // Reveals: stagger siblings, show what is already on screen at once (no
-    // flash), and animate the rest as they enter the viewport. They are
-    // reversible: once an element is fully off screen it resets, so it plays
-    // again every time it scrolls back into view, in either direction.
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && 'IntersectionObserver' in window) {
-      const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
-      items.forEach((el) => {
-        const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.hasAttribute('data-reveal'));
-        el.style.setProperty('--i', String(Math.max(0, siblings.indexOf(el))));
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('in');
-      });
-      root.classList.add('motion');
-
-      // Enter a little past the bottom edge so the motion is seen; reset only
-      // when fully out, so nothing disappears while still partly visible.
-      const enter = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add('in');
-          }),
-        { rootMargin: '0px 0px -12% 0px' },
-      );
-      const leave = new IntersectionObserver((entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) entry.target.classList.remove('in');
-        }),
-      );
-      items.forEach((el) => {
-        enter.observe(el);
-        leave.observe(el);
-      });
-      signal.addEventListener('abort', () => {
-        enter.disconnect();
-        leave.disconnect();
-        root.classList.remove('motion');
-      });
-    }
 
     // Spine: nodes sit at each section's share of the scrollable height; the
     // fill tracks scroll progress; a section counts as passed once its top
