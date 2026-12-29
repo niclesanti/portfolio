@@ -11,9 +11,11 @@ interface Props {
    * Phones show only the count: the request line does not fit beside it.
    */
   route?: string;
+  /** Lets the scroll motion draw the heading's rule (implied by `route`). */
+  reveal?: boolean;
 }
 
-const { eyebrow, index, count, route } = Astro.props;
+const { eyebrow, index, count, route, reveal = Boolean(route) } = Astro.props;
 const countLabel = typeof count === 'number' ? `[${String(count).padStart(2, '0')}]` : undefined;
 // Purely visual span lengths, so consecutive headings read as a waterfall.
 const SPAN_WIDTHS = [38, 22, 30, 12];
@@ -22,8 +24,8 @@ const spanWidth = SPAN_WIDTHS[((index ?? 1) - 1) % SPAN_WIDTHS.length];
 
 <div
   class="border-line relative mb-8 flex items-baseline justify-between gap-4 border-b pb-3"
-  data-reveal={route ? '' : undefined}
-  data-heading={route ? '' : undefined}
+  data-reveal={reveal ? '' : undefined}
+  data-heading={reveal ? '' : undefined}
 >
   <h2 class="text-ink flex items-baseline gap-3 font-mono text-xs font-medium tracking-[0.12em] uppercase">
     {
