@@ -132,6 +132,118 @@
   }
 }
 
+/* ---------------------------------------------------------------------
+   Home scroll motion. Active only when <RequestSpine /> has added .motion
+   to <html> (JavaScript on, motion allowed); otherwise everything below
+   renders in its final, static state.
+   --------------------------------------------------------------------- */
+.span-bar {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: var(--span, 30%);
+  height: 3px;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, var(--color-signal) 55%, transparent);
+}
+.timeline-rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background-color: var(--color-line);
+}
+.timeline-node {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: var(--color-signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-signal) 18%, transparent);
+}
+/* One line from sm up; phones let it wrap instead of clipping at 320px. */
+@media (min-width: 640px) {
+  .status-line {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-reveal] {
+    transition:
+      opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .motion [data-reveal]:not(.in) {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* Section heading: the rule and the span bar draw from the left. */
+  .motion [data-heading] {
+    border-bottom-color: transparent;
+  }
+  .motion [data-heading]::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background-color: var(--color-line);
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms;
+  }
+  .motion [data-heading] .span-bar {
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms;
+  }
+  .motion [data-heading]:not(.in)::after,
+  .motion [data-heading]:not(.in) .span-bar {
+    transform: scaleX(0);
+  }
+
+  /* Experience: the rail grows down from the node. */
+  .motion .timeline-item .timeline-rail {
+    transform-origin: top;
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 200ms;
+  }
+  .motion .timeline-item:not(.in) .timeline-rail {
+    transform: scaleY(0);
+  }
+
+  /* Contact: the status line is typed once, where it fits on one line. */
+  @media (min-width: 640px) {
+    .motion .status-line {
+      width: calc(var(--chars) * 1ch + 1ch);
+      transition: width 1.2s steps(var(--chars)) 300ms;
+    }
+    .motion .status-line:not(.in) {
+      width: 0;
+      transform: none;
+    }
+    .motion .status-line.in::after {
+      content: '▍';
+      color: var(--color-signal);
+      animation: caret-blink 1s steps(1) 1.5s 4 both;
+    }
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* Tune @tailwindcss/typography to use the site's tokens instead of its
    default gray scale, so rendered Markdown matches the rest of the page. */
 .prose {

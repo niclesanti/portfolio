@@ -6,12 +6,25 @@ interface Props {
   item: Experience;
   /** Home summary: role, company, period and the summary only. */
   compact?: boolean;
+  /** Home: draws a timeline rail and node beside the entry. */
+  timeline?: boolean;
 }
 
-const { item, compact = false } = Astro.props;
+const { item, compact = false, timeline = false } = Astro.props;
 ---
 
-<article class="border-line border-b pb-8">
+<article
+  class:list={['border-line border-b pb-8', timeline && 'timeline-item relative pl-7']}
+  data-reveal={timeline ? '' : undefined}
+>
+  {
+    timeline && (
+      <>
+        <span class="timeline-rail" aria-hidden="true" />
+        <span class="timeline-node" aria-hidden="true" />
+      </>
+    )
+  }
   <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
     <h3 class="text-ink text-lg font-semibold tracking-[-0.01em]">
       {item.role}

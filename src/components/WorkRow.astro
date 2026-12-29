@@ -27,8 +27,10 @@ const contextUnits = context ? context.split(' · ') : [];
 ---
 
 {/* The title link stretches over the whole row, so the row stays clickable while
-    the link's accessible name is just the project title. */}
+    the link's accessible name is just the project title. data-reveal only
+    animates where the home scroll motion runs. */}
 <article
+  data-reveal
   class="group border-line relative hover:border-ink-soft grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 border-b py-5 transition-colors first:pt-0 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-6"
 >
   {/* One line on phones; from sm the end of the period drops under the start

@@ -4,12 +4,27 @@ interface Props {
   /** Position of the section on the page, rendered as "01", "02"... */
   index?: number;
   count?: number;
+  /**
+   * Home only: renders the heading as a span of the page's "request"
+   * (`GET /projects?featured=true 200 · [02]`) and lets the scroll motion
+   * draw its rule and duration bar. Decorative; the route is not a real URL.
+   * Phones show only the count: the request line does not fit beside it.
+   */
+  route?: string;
 }
 
-const { eyebrow, index, count } = Astro.props;
+const { eyebrow, index, count, route } = Astro.props;
+const countLabel = typeof count === 'number' ? `[${String(count).padStart(2, '0')}]` : undefined;
+// Purely visual span lengths, so consecutive headings read as a waterfall.
+const SPAN_WIDTHS = [38, 22, 30, 12];
+const spanWidth = SPAN_WIDTHS[((index ?? 1) - 1) % SPAN_WIDTHS.length];
 ---
 
-<div class="border-line mb-8 flex items-baseline justify-between gap-4 border-b pb-3">
+<div
+  class="border-line relative mb-8 flex items-baseline justify-between gap-4 border-b pb-3"
+  data-reveal={route ? '' : undefined}
+  data-heading={route ? '' : undefined}
+>
   <h2 class="text-ink flex items-baseline gap-3 font-mono text-xs font-medium tracking-[0.12em] uppercase">
     {
       typeof index === 'number' && (
@@ -21,8 +36,17 @@ const { eyebrow, index, count } = Astro.props;
     {eyebrow}
   </h2>
   {
-    typeof count === 'number' && (
-      <span class="text-ink-soft font-mono text-xs">[{String(count).padStart(2, '0')}]</span>
+    route ? (
+      <span class="text-ink-soft font-mono text-xs whitespace-nowrap">
+        <span class="hidden sm:inline" aria-hidden="true">
+          <span class="text-ink">GET</span> {route} <span class="text-signal">200</span>
+          {countLabel && ' · '}
+        </span>
+        {countLabel}
+      </span>
+    ) : (
+      countLabel && <span class="text-ink-soft font-mono text-xs">{countLabel}</span>
     )
   }
+  {route && <span class="span-bar" style={`--span: ${spanWidth}%`} aria-hidden="true" />}
 </div>

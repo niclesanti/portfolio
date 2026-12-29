@@ -1,7 +1,10 @@
 ---
 /* Rows of random-length segments, like the spans of a distributed trace.
    Generated at build time from a fixed seed, so the drawing is stable and
-   ships no JavaScript. Decorative: sits behind the home hero only. */
+   ships no JavaScript. Decorative: sits behind the home hero only.
+   Motion (CSS only, skipped under reduced motion): the drawing sweeps in from
+   the right on load, then a short pulse now and then runs along each green
+   "signal" span, like a request travelling through it. */
 const WIDTH = 1600;
 const HEIGHT = 960;
 const ROW = 24;
@@ -19,6 +22,7 @@ const random = createRandom(SEED);
 const levels = [0.12, 0.22, 0.34, 0.48];
 const paths = levels.map(() => '');
 let signal = '';
+const signals: string[] = [];
 
 for (let y = ROW; y < HEIGHT; y += ROW) {
   let x = Math.round(random() * 80);
@@ -26,18 +30,29 @@ for (let y = ROW; y < HEIGHT; y += ROW) {
     const length = Math.round(12 + random() ** 2 * 110);
     if (random() > 0.4) {
       const segment = `M${x} ${y}h${length}`;
-      if (random() < 0.03) signal += segment;
+      if (random() < 0.03) {
+        signal += segment;
+        signals.push(segment);
+      }
       else paths[Math.floor(random() * levels.length)] += segment;
     }
     x += length + Math.round(16 + random() * 64);
   }
 }
+// Pulse start offsets: spread by index (not the seeded generator, which would
+// change the drawing) so the pulses never fire together.
+const pulseDelay = (i: number) => 1600 + ((i * 1370) % 4600);
 ---
 
 <div class="traces" aria-hidden="true">
   <svg width={WIDTH} height={HEIGHT} fill="none" stroke-width="1.5" stroke-linecap="round">
     {paths.map((d, i) => <path d={d} stroke="var(--trace)" opacity={levels[i]} />)}
     <path d={signal} stroke="var(--signal)" opacity="0.7" />
+    {
+      signals.map((d, i) => (
+        <path class="pulse" d={d} pathLength="1" stroke="var(--signal)" stroke-width="2.5" style={`--delay: ${pulseDelay(i)}ms`} />
+      ))
+    }
   </svg>
 </div>
 
@@ -57,6 +72,43 @@ for (let y = ROW; y < HEIGHT; y += ROW) {
     top: 0;
     right: 0;
     max-width: none;
+  }
+  .pulse {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .traces svg {
+      animation: traces-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .pulse {
+      stroke-dasharray: 0.18 1.82;
+      animation: traces-pulse 5.5s linear var(--delay) infinite;
+    }
+  }
+  @keyframes traces-in {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes traces-pulse {
+    0% {
+      stroke-dashoffset: 2;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    55% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
   }
   /* Narrower screens put the traces right behind the hero text: soften them. */
   @media (max-width: 1023px) {
