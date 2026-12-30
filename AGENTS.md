@@ -66,6 +66,11 @@ astro.config.mjs      # site URL, integrations, fonts
   section (tabs when there are several diagrams) and a gallery; everything opens
   in the shared `<Lightbox />`. Redact personal or client data before adding a
   screenshot. Diagrams are SVG rendered from the projects' `.puml` sources.
+- **SEO**: `BaseHead` emits canonical, hreflang, Open Graph and schema.org JSON-LD.
+  Pages pass `structuredData` (built with `src/utils/structuredData.ts`: Person,
+  WebSite, project + breadcrumb), `type="article"` and the cover as `image` on
+  project pages, and `noindex` on the 404. GitHub Pages serves one `404.html`
+  (Spanish); it redirects missing `/en/...` URLs to `/en/404/`.
 - **Analytics**: GoatCounter (cookieless, no consent banner), configured by
   `SITE.analytics.goatcounter` and loaded only in production by
   `src/components/Analytics.astro`. Page views are counted on `astro:page-load`;

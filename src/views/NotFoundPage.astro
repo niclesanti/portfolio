@@ -1,0 +1,31 @@
+---
+// 404 body shared by /404.html (Spanish) and /en/404/ (English). GitHub Pages
+// serves a single 404.html for every missing URL, so the Spanish page sends
+// visitors of a missing /en/... URL to the English one before first paint.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
+
+const lang = resolveLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const englishPrefix = localizePath('en');
+const english404 = localizePath('en', '404');
+---
+
+<BaseLayout title="404" localized={false} noindex>
+  {
+    lang !== 'en' && (
+      <script is:inline define:vars={{ englishPrefix, english404 }}>
+        const path = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+        if (path.startsWith(englishPrefix) && path !== english404) location.replace(english404);
+      </script>
+    )
+  }
+  <section class="mx-auto flex max-w-3xl flex-col items-start gap-4 px-5 py-32 sm:px-6">
+    <p class="text-ink-soft font-mono text-xs">{t('notFound.code')}</p>
+    <h1 class="text-ink text-3xl font-semibold tracking-[-0.02em]">{t('notFound.title')}</h1>
+    <p class="text-ink-soft">{t('notFound.body')}</p>
+    <a href={localizePath(lang)} class="text-signal font-mono text-sm hover:underline">
+      ← {t('notFound.back')}
+    </a>
+  </section>
+</BaseLayout>

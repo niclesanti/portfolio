@@ -4,19 +4,33 @@ import Footer from '@/components/Footer.astro';
 import Analytics from '@/components/Analytics.astro';
 import { resolveLang, useTranslations } from '@/i18n/ui';
 import '@/styles/global.css';
-import BaseHead from '@/components/BaseHead.astro';
+import BaseHead, { type ShareImage } from '@/components/BaseHead.astro';
+import type { JsonLd } from '@/utils/structuredData';
 
 interface Props {
   title: string;
   description?: string;
-  image?: string;
+  image?: ShareImage;
+  type?: 'website' | 'article';
+  /** Keeps the page out of search results (404). */
+  noindex?: boolean;
+  structuredData?: JsonLd[];
   /** False for pages that exist in one locale only (e.g. 404). */
   localized?: boolean;
   /** False to drop the footer's social and email links (home has its own contact section). */
   footerContact?: boolean;
 }
 
-const { title, description, image, localized = true, footerContact = true } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  type,
+  noindex,
+  structuredData,
+  localized = true,
+  footerContact = true,
+} = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
@@ -24,7 +38,15 @@ const t = useTranslations(lang);
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead title={title} description={description} image={image} localized={localized} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      localized={localized}
+      noindex={noindex}
+      structuredData={structuredData}
+    />
   </head>
   <body id="top" class="bg-paper text-ink">
     {/* First focusable element: lets keyboard users jump past the header. */}

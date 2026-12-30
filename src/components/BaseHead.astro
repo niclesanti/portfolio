@@ -11,15 +11,39 @@ import {
   withBase,
   type Lang,
 } from '@/i18n/ui';
+import type { JsonLd } from '@/utils/structuredData';
+
+export interface ShareImage {
+  /** Absolute or base-prefixed URL of a raster image (JPEG/PNG). */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
 
 interface Props {
   title: string;
   description?: string;
-  image?: string;
+  /** Share card; defaults to the per-locale site card. */
+  image?: ShareImage;
+  /** Open Graph type: "article" for project write-ups. */
+  type?: 'website' | 'article';
   localized?: boolean;
+  /** Keeps the page out of search results and drops its canonical (404). */
+  noindex?: boolean;
+  /** schema.org entities, emitted as one JSON-LD @graph. */
+  structuredData?: JsonLd[];
 }
 
-const { title: pageTitle, description: pageDescription, image, localized = true } = Astro.props;
+const {
+  title: pageTitle,
+  description: pageDescription,
+  image,
+  type = 'website',
+  localized = true,
+  noindex = false,
+  structuredData = [],
+} = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 
 const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle} · ${SITE.name}`;
@@ -27,7 +51,19 @@ const description = pageDescription || SITE_COPY[lang].description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Per-locale share card. Rename the files when their design changes: chat apps
 // cache link previews by image URL.
-const socialImage = new URL(image || withBase(`/og-santiago-nicle-${lang}.jpg`), Astro.site);
+const share: ShareImage = image ?? {
+  src: withBase(`/og-santiago-nicle-${lang}.jpg`),
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name} · ${SITE_COPY[lang].role}`,
+};
+const socialImage = new URL(share.src, Astro.site);
+const ogLocale = (locale: Lang) => (locale === 'es' ? 'es_AR' : 'en_US');
+
+// "<" is escaped so no string can close the script element early.
+const jsonLd =
+  structuredData.length > 0 &&
+  JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData }).replace(/</g, '\\u003c');
 
 // hreflang alternates: the same page in every locale.
 const pagePath = unlocalizedPath(Astro.url.pathname);
@@ -43,8 +79,8 @@ const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((lo
 <meta name="generator" content={Astro.generator} />
 <meta name="author" content={SITE.name} />
 
-{/* Canonical URL */}
-<link rel="canonical" href={canonicalURL} />
+{/* Canonical URL: none on noindex pages, whose URL is whatever was mistyped. */}
+{!noindex && <link rel="canonical" href={canonicalURL} />}
 
 {/* Primary Meta Tags */}
 <title>{fullTitle}</title>
@@ -65,23 +101,32 @@ const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((lo
 }
 
 {/* Open Graph / Facebook */}
-<meta property="og:type" content="website" />
-<meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={ogLocale(lang)} />
+{
+  alternates
+    .filter(({ locale }) => locale !== lang)
+    .map(({ locale }) => <meta property="og:locale:alternate" content={ogLocale(locale)} />)
+}
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={fullTitle} />
-<meta property="og:url" content={canonicalURL} />
+{!noindex && <meta property="og:url" content={canonicalURL} />}
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImage} />
-{!image && <meta property="og:image:width" content="1200" />}
-{!image && <meta property="og:image:height" content="630" />}
-{!image && <meta property="og:image:alt" content={`${SITE.name} · ${SITE_COPY[lang].role}`} />}
+<meta property="og:image:width" content={String(share.width)} />
+<meta property="og:image:height" content={String(share.height)} />
+<meta property="og:image:alt" content={share.alt} />
 
 {/* Twitter */}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={canonicalURL} />
+{!noindex && <meta name="twitter:url" content={canonicalURL} />}
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={share.alt} />
+
+{/* Structured data (schema.org) */}
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 
 {/* Favicons */}
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
@@ -108,8 +153,8 @@ const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((lo
   data-dark={SITE.themeColor.dark}
 />
 
-{/* Optional */}
-<meta name="robots" content="index, follow" />
+{/* Indexing */}
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
 {/* Fonts API (Astro 5.x+)*/}
 <Font cssVariable="--ff-body" preload />

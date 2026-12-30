@@ -24,6 +24,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
+      // The English 404 (/en/404/) is a regular page; keep it out like /404.html.
+      filter: (page) => !/\/404\/?$/.test(page),
     }),
   ],
 
