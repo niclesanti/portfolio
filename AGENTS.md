@@ -66,6 +66,11 @@ astro.config.mjs      # site URL, integrations, fonts
   section (tabs when there are several diagrams) and a gallery; everything opens
   in the shared `<Lightbox />`. Redact personal or client data before adding a
   screenshot. Diagrams are SVG rendered from the projects' `.puml` sources.
+- **Analytics**: GoatCounter (cookieless, no consent banner), configured by
+  `SITE.analytics.goatcounter` and loaded only in production by
+  `src/components/Analytics.astro`. Page views are counted on `astro:page-load`;
+  to track a click, add `data-track="<event-name>"` to the element (or the
+  `track` prop on `<Button>`). Keep event names kebab-case.
 - **CV download**: drop `santiago-nicle-cv-en.pdf` / `santiago-nicle-cv-es.pdf` into
   `public/cv/`; the download button appears automatically for that locale.
 - **Projects** are Markdown files in `src/content/work/` that must satisfy the

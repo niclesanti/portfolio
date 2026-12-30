@@ -16,6 +16,11 @@ export const SITE = {
     en: 'cv/santiago-nicle-cv-en.pdf',
     es: 'cv/santiago-nicle-cv-es.pdf',
   },
+  // GoatCounter site code (https://<code>.goatcounter.com). Empty disables
+  // analytics and the privacy note in the footer.
+  analytics: {
+    goatcounter: 'niclesanti' as string,
+  },
 } as const;
 
 export const SITE_COPY: Record<

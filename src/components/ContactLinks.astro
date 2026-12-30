@@ -39,14 +39,14 @@ const emailLeads = !workHref && !hasCv;
   }
   {
     hasCv && (
-      <Button href={withBase(cvFile)} variant={workHref ? 'ghost' : 'solid'} download>
+      <Button href={withBase(cvFile)} variant={workHref ? 'ghost' : 'solid'} download track={`cv-download-${lang}`}>
         {t('hero.cta.cv')} ↓
       </Button>
     )
   }
   {
     showEmail && (
-      <Button href={`mailto:${SITE.email}`} variant={emailLeads ? 'solid' : 'ghost'}>
+      <Button href={`mailto:${SITE.email}`} variant={emailLeads ? 'solid' : 'ghost'} track="email-click">
         {t('hero.cta.contact')}
       </Button>
     )
@@ -57,7 +57,12 @@ const emailLeads = !workHref && !hasCv;
   {
     SITE.social.map((link) => (
       <li>
-        <a href={link.href} class="hover:text-signal inline-block py-2 transition-colors" rel="me">
+        <a
+          href={link.href}
+          class="hover:text-signal inline-block py-2 transition-colors"
+          rel="me"
+          data-track={`${link.label.toLowerCase()}-click`}
+        >
           {link.label} ↗
         </a>
       </li>
@@ -69,10 +74,15 @@ const emailLeads = !workHref && !hasCv;
     data-copied={t('contact.copied')}
     data-failed={t('contact.copyFailed')}
   >
-    <a href={`mailto:${SITE.email}`} class="hover:text-signal inline-block py-2 transition-colors">{SITE.email}</a>
+    <a
+      href={`mailto:${SITE.email}`}
+      class="hover:text-signal inline-block py-2 transition-colors"
+      data-track="email-click">{SITE.email}</a
+    >
     <button
       type="button"
       hidden
+      data-track="email-copy"
       aria-label={t('contact.copyLabel')}
       title={t('contact.copy')}
       class="hover:text-signal focus-visible:text-signal inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md transition-colors"

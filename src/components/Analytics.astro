@@ -1,0 +1,64 @@
+---
+// Privacy-friendly analytics with GoatCounter: no cookies, no personal data,
+// so no consent banner is needed. Only production builds load the counter;
+// GoatCounter also ignores localhost and known bots by itself.
+//
+// Page views: <ClientRouter /> swaps pages without a full reload, so the
+// automatic onload count is disabled and every page (the first one included)
+// is counted on `astro:page-load`.
+// Events: any element with `data-track="<event-name>"` sends one event when
+// clicked (CV download, email, social and project links). The page the click
+// happened on is sent as the event title.
+import { SITE } from '@/site.config';
+
+const code = SITE.analytics.goatcounter;
+const enabled = import.meta.env.PROD && Boolean(code);
+---
+
+{
+  enabled && (
+    <script
+      is:inline
+      id="goatcounter"
+      async
+      data-goatcounter={`https://${code}.goatcounter.com/count`}
+      data-goatcounter-settings='{"no_onload": true}'
+      src="https://gc.zgo.at/count.js"
+    />
+  )
+}
+
+<script>
+  type CountVars = { path: string; title?: string; event?: boolean };
+  type GoatCounter = { count?: (vars: CountVars) => void };
+
+  const counter = () => (window as Window & { goatcounter?: GoatCounter }).goatcounter;
+
+  // Sends now when count.js is ready, otherwise once it finishes loading.
+  // Without the script (dev builds, blocked by the browser) it does nothing.
+  function send(vars: CountVars) {
+    if (counter()?.count) {
+      counter()!.count!(vars);
+      return;
+    }
+    document
+      .getElementById('goatcounter')
+      ?.addEventListener('load', () => counter()?.count?.(vars), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    send({ path: location.pathname, title: document.title });
+  });
+
+  // Module scripts run once, so this delegated listener survives navigations.
+  // `auxclick` covers middle-click (open in a new tab).
+  function track(event: MouseEvent) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const target = (event.target as Element | null)?.closest<HTMLElement>('[data-track]');
+    if (!target?.dataset.track) return;
+    send({ path: target.dataset.track, title: location.pathname, event: true });
+  }
+
+  document.addEventListener('click', track);
+  document.addEventListener('auxclick', track);
+</script>

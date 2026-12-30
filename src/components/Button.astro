@@ -4,9 +4,11 @@ interface Props {
   download?: boolean;
   variant?: 'solid' | 'ghost';
   class?: string;
+  /** Analytics event name sent on click (see Analytics.astro). */
+  track?: string;
 }
 
-const { href, download, variant = 'solid', class: className } = Astro.props;
+const { href, download, variant = 'solid', class: className, track } = Astro.props;
 
 const base =
   'inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors';
@@ -24,6 +26,6 @@ const classes = [base, variants[variant], className].filter(Boolean).join(' ');
 const Tag = href ? 'a' : 'button';
 ---
 
-<Tag class={classes} href={href} download={download}>
+<Tag class={classes} href={href} download={download} data-track={track}>
   <slot />
 </Tag>
