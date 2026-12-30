@@ -13,6 +13,7 @@ import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
 import { getWork } from '@/utils/work';
+import { personSchema, websiteSchema } from '@/utils/structuredData';
 
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -51,7 +52,11 @@ const spineItems = [
 const status = `HTTP/1.1 200 OK · ${t('contact.status')}`;
 ---
 
-<BaseLayout title={`${SITE.name} · ${copy.role}`} footerContact={false}>
+<BaseLayout
+  title={`${SITE.name} · ${copy.role}`}
+  footerContact={false}
+  structuredData={[websiteSchema(lang, Astro.site!), await personSchema(lang, Astro.site!)]}
+>
   <RequestSpine items={spineItems} />
   <ScrollReveal />
   <section class="relative isolate">

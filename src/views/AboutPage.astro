@@ -9,14 +9,25 @@ import ScrollReveal from '@/components/ScrollReveal.astro';
 import { SITE, SITE_COPY } from '@/site.config';
 import { PROFILE } from '@/data/profile';
 import { resolveLang, useTranslations } from '@/i18n/ui';
+import { personSchema, websiteSchema } from '@/utils/structuredData';
 
 const lang = resolveLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const copy = SITE_COPY[lang];
 const profile = PROFILE[lang];
+const site = Astro.site!;
+const structuredData = [
+  {
+    '@type': 'ProfilePage',
+    url: new URL(Astro.url.pathname, site).href,
+    inLanguage: lang,
+    mainEntity: await personSchema(lang, site),
+  },
+  websiteSchema(lang, site),
+];
 ---
 
-<BaseLayout title={t('about.title')} description={profile.intro}>
+<BaseLayout title={t('about.title')} description={profile.intro} structuredData={structuredData}>
   <ScrollReveal />
   <section class="mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-16 sm:pt-24">
     <p class="text-ink-soft mb-6 font-mono text-xs" data-enter style="--d: 0"><span class="text-signal">~/</span>about

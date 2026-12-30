@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import Tag from '@/components/Tag.astro';
@@ -12,6 +13,8 @@ import { getProjectMedia } from '@/data/projectMedia';
 import { formatPeriod } from '@/utils/formatDate';
 import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
 import { workSlug, type WorkEntry } from '@/utils/work';
+import { personSchema, websiteSchema, workSchemas } from '@/utils/structuredData';
+import type { ShareImage } from '@/components/BaseHead.astro';
 
 interface Props {
   entry: WorkEntry;
@@ -29,9 +32,37 @@ const { screenshots = [], mobile = [], diagrams = [] } = getProjectMedia(workSlu
 const [cover, ...restShots] = screenshots;
 const shotCount = screenshots.length + mobile.length;
 const hasMedia = shotCount > 0 || diagrams.length > 0;
+
+// Share card: the cover screenshot, resized to a link-preview width. Projects
+// without screenshots keep the site card.
+let shareImage: ShareImage | undefined;
+if (cover) {
+  const width = Math.min(1200, cover.image.width);
+  const shared = await getImage({ src: cover.image, width, format: 'jpeg', quality: 80 });
+  shareImage = {
+    src: shared.src,
+    width,
+    height: Math.round((cover.image.height * width) / cover.image.width),
+    alt: cover.caption[lang],
+  };
+}
+
+const site = Astro.site!;
+const pageUrl = new URL(Astro.url.pathname, site);
+const structuredData = [
+  await personSchema(lang, site),
+  websiteSchema(lang, site),
+  ...workSchemas(entry, lang, pageUrl, site, shareImage && new URL(shareImage.src, site).href),
+];
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout
+  title={title}
+  description={summary}
+  image={shareImage}
+  type="article"
+  structuredData={structuredData}
+>
   <ScrollReveal />
   <article class="wrap-break-word mx-auto max-w-3xl px-5 sm:px-6 pt-16 pb-24 sm:pt-24">
     <a

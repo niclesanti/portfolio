@@ -1,18 +1,5 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { localizePath, resolveLang, useTranslations } from '@/i18n/ui';
-
-const lang = resolveLang(Astro.currentLocale);
-const t = useTranslations(lang);
+import View from '@/views/NotFoundPage.astro';
 ---
 
-<BaseLayout title="404" localized={false}>
-  <section class="mx-auto flex max-w-3xl flex-col items-start gap-4 px-5 py-32 sm:px-6">
-    <p class="text-ink-soft font-mono text-xs">{t('notFound.code')}</p>
-    <h1 class="text-ink text-3xl font-semibold tracking-[-0.02em]">{t('notFound.title')}</h1>
-    <p class="text-ink-soft">{t('notFound.body')}</p>
-    <a href={localizePath(lang)} class="text-signal font-mono text-sm hover:underline">
-      ← {t('notFound.back')}
-    </a>
-  </section>
-</BaseLayout>
+<View />
