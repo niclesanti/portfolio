@@ -21,6 +21,13 @@ export const SITE = {
   analytics: {
     goatcounter: 'niclesanti' as string,
   },
+  // Browser UI color (mobile address bar) per theme. Must match --paper in
+  // src/styles/global.css (and background_color in public/site.webmanifest);
+  // meta tags can't read CSS variables.
+  themeColor: {
+    light: '#f8f8f6',
+    dark: '#0d0e10',
+  },
 } as const;
 
 export const SITE_COPY: Record<

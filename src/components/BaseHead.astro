@@ -90,6 +90,24 @@ const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((lo
 <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
 <link rel="manifest" href={withBase('/site.webmanifest')} />
 
+{/* Browser UI color. The media queries cover the OS preference before any
+    script runs; the theme script below pins both to the active theme so the
+    toggle wins over the OS. */}
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  content={SITE.themeColor.light}
+  data-light={SITE.themeColor.light}
+  data-dark={SITE.themeColor.dark}
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  content={SITE.themeColor.dark}
+  data-light={SITE.themeColor.light}
+  data-dark={SITE.themeColor.dark}
+/>
+
 {/* Optional */}
 <meta name="robots" content="index, follow" />
 
@@ -101,19 +119,25 @@ const alternates = (localized ? (Object.keys(languages) as Lang[]) : []).map((lo
 <script is:inline>
   // Runs before first paint to avoid a flash of the wrong theme.
   // Kept in sync by ThemeToggle.astro and re-applied after every
-  // view-transition navigation below.
+  // view-transition navigation below. Also syncs the theme-color metas.
   (function () {
-    const stored = localStorage.getItem('theme');
-    const theme =
-      stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    function applyTheme() {
+      let stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch {
+        // Storage blocked (privacy modes): fall back to the OS preference.
+      }
+      const theme =
+        stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+        meta.setAttribute('content', meta.dataset[theme] || meta.content);
+      });
+    }
+    applyTheme();
+    document.addEventListener('astro:after-swap', applyTheme);
   })();
-  document.addEventListener('astro:after-swap', () => {
-    const stored = localStorage.getItem('theme');
-    const theme =
-      stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  });
 </script>
 
 {/* View Transition API */}

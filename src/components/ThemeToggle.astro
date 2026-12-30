@@ -64,8 +64,13 @@ const { label } = Astro.props;
 
     button.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      const theme = isDark ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
       syncPressed(button);
+      // Keep the mobile address bar in step (values live on the metas, see BaseHead).
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+        meta.content = meta.dataset[theme] ?? meta.content;
+      });
     });
   }
 

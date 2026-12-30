@@ -24,3 +24,7 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# CI quality checks (lychee staging, Lighthouse reports)
+_site/
+.lighthouseci/

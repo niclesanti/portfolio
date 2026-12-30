@@ -117,6 +117,14 @@ runs `npm ci` and `npm run build`; `.github/workflows/deploy.yml` builds and
 publishes to GitHub Pages on every push to `main`. Do not add other lockfiles
 (pnpm, yarn, bun).
 
+CI also checks internal links and anchors (lychee, offline) and runs Lighthouse CI
+(`lighthouserc.json`): accessibility and SEO below 95 fail the build. Keep both
+passing; fix the page rather than lowering a threshold.
+
+**Licensing**: code is MIT; personal content (photo, texts, CV, screenshots,
+diagrams, share images, brand icons) is © Santiago Nicle. New personal assets
+fall under that clause; update the list in `CONTENT-LICENSE.md` if they live elsewhere.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

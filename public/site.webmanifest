@@ -1,7 +1,9 @@
 {
   "name": "Santiago Nicle · Backend Developer",
   "short_name": "S. Nicle",
+  "description": "Portfolio of Santiago Nicle, backend developer (Java & Spring Boot).",
   "start_url": "./",
+  "scope": "./",
   "icons": [
     {
       "src": "web-app-manifest-192x192.png",
@@ -22,7 +24,6 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#0d0e10",
-  "background_color": "#0d0e10",
-  "display": "standalone"
+  "background_color": "#f8f8f6",
+  "display": "browser"
 }
