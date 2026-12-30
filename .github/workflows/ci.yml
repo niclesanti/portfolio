@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   ci:
-    name: Typecheck & Build
+    name: Typecheck, build & quality checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -31,3 +31,31 @@ jobs:
 
       - name: Typecheck and build
         run: npm run build
+
+      # The site lives under /portfolio, so root-relative links only resolve
+      # when dist/ is mounted at that sub-path, as on GitHub Pages.
+      - name: Stage site under its base path
+        run: mkdir -p _site && cp -r dist _site/portfolio
+
+      # Offline: checks internal links, assets and #anchors in the built HTML.
+      # External links (LinkedIn, GitHub) are skipped: they rate-limit bots and
+      # would make the build flaky.
+      # Pinned release, verified against its checksum. `--index-files` makes
+      # directory links (/portfolio/about) resolve to their index.html.
+      - name: Check internal links
+        env:
+          LYCHEE_VERSION: '0.25.0'
+          LYCHEE_SHA256: '740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f'
+        run: |
+          asset=lychee-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$asset" \
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v$LYCHEE_VERSION/$asset"
+          echo "$LYCHEE_SHA256  $RUNNER_TEMP/$asset" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lychee-x86_64-unknown-linux-gnu/lychee" \
+            --offline --include-fragments --index-files index.html --no-progress \
+            --root-dir "$GITHUB_WORKSPACE/_site" '_site/**/*.html'
+
+      # Audits the production build; thresholds live in lighthouserc.json.
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun
