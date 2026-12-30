@@ -4,7 +4,7 @@ summary: Plataforma multi-tenant de finanzas personales, en producción y usada 
 role: Desarrollador Full-Stack (proyecto personal)
 date: 2025-12-01
 endDate: 2026-03-01
-context: Proyecto personal · En producción en una VPS de Oracle Cloud y Vercel · Usado por familiares y amigos
+context: Proyecto personal · En producción en un VPS de Oracle Cloud y Vercel · Usado por familiares y amigos
 tags: [Java 21, Spring Boot, PostgreSQL, React, SSE, Prometheus, Docker, GitHub Actions]
 repo: https://github.com/niclesanti/ProyectoGastos
 order: 3
@@ -32,4 +32,4 @@ Llevar las finanzas de una casa con varias cuentas bancarias, tarjetas de crédi
 
 ## Resultado
 
-Está en producción, con la API en una VPS de Oracle Cloud y el frontend en Vercel, y lo usan a diario familiares y amigos. La URL pública se mantiene privada.
+Está en producción, con la API en un VPS de Oracle Cloud y el frontend en Vercel, y lo usan a diario familiares y amigos. Consultar por la URL pública, se mantiene privada.

@@ -53,7 +53,16 @@ const structuredData = [
         data-enter
         style="--d: 3"
       >
-        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+        {/* Paragraphs mark emphasis with **double asterisks**. */}
+        {
+          profile.about.map((paragraph) => (
+            <p>
+              {paragraph
+                .split('**')
+                .map((part, i) => (i % 2 === 1 ? <strong class="text-ink font-semibold">{part}</strong> : part))}
+            </p>
+          ))
+        }
       </div>
       <dl
         class="border-line col-span-2 mt-8 grid gap-4 border-y py-6 sm:col-span-1 sm:col-start-2 sm:row-start-4 sm:mt-6 sm:border-y-0 sm:py-0"
