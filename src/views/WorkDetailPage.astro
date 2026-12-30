@@ -113,14 +113,14 @@ const hasMedia = shotCount > 0 || diagrams.length > 0;
     <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal>
       {
         url && (
-          <Button href={url} variant="solid">
+          <Button href={url} variant="solid" track={`project-demo-${workSlug(entry)}`}>
             {t('work.live')} →
           </Button>
         )
       }
       {
         repo ? (
-          <Button href={repo} variant="ghost">
+          <Button href={repo} variant="ghost" track={`project-repo-${workSlug(entry)}`}>
             {t('work.source')} ↗
           </Button>
         ) : (
