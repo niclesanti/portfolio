@@ -43,24 +43,24 @@ export const SITE_COPY: Record<
   }
 > = {
   en: {
-    role: 'Backend Developer · Java & Spring Boot',
+    role: 'Software Developer · Java & Spring Boot',
     tagline:
       'I design robust, maintainable systems, built to scale, that solve real operational problems.',
     description:
-      'Portfolio of Santiago Nicle, backend developer (Java & Spring Boot): software architecture, data modeling, security and infrastructure.',
+      'Portfolio of Santiago Nicle, software developer (Java & Spring Boot): software architecture, data modeling, security and infrastructure.',
     seeking: 'Backend or Full-Stack roles',
     location: 'Santa Fe and Rosario, Argentina',
-    availability: 'Full-time · Remote, hybrid or on-site',
+    availability: 'Full-time availability · On-site, hybrid or remote',
   },
   es: {
-    role: 'Backend Developer · Java & Spring Boot',
+    role: 'Desarrollador de Software · Java & Spring Boot',
     tagline:
       'Diseño sistemas robustos, mantenibles y escalables a futuro que resuelven problemas operativos reales.',
     description:
-      'Portfolio de Santiago Nicle, desarrollador backend (Java y Spring Boot): arquitectura de software, modelado de datos, seguridad e infraestructura.',
+      'Portfolio de Santiago Nicle, desarrollador de software (Java y Spring Boot): arquitectura de software, modelado de datos, seguridad e infraestructura.',
     seeking: 'Roles Backend o Full-Stack',
     location: 'Santa Fe y Rosario, Argentina',
-    availability: 'Full-time · Remoto, híbrido o presencial',
+    availability: 'Disponibilidad full-time · Presencial, híbrido o remoto',
   },
 };
 

@@ -32,4 +32,4 @@ Keeping track of household finances across several bank accounts, credit cards a
 
 ## Outcome
 
-It runs in production, with the API on an Oracle Cloud VPS and the frontend on Vercel, and family and friends use it every day. The public URL is kept private.
+It runs in production, with the API on an Oracle Cloud VPS and the frontend on Vercel, and family and friends use it every day. Ask me for the public URL; it is kept private.
