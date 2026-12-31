@@ -44,6 +44,8 @@ We chose a **modular monolith with Spring Modulith** instead of microservices. E
 
 If a module becomes a bottleneck, it can be extracted into its own microservice and scaled horizontally. Its API becomes a REST API and its events go to a message broker.
 
+<!-- architecture-diagrams -->
+
 ## Hard problems
 
 - **Closing the gaps in the business flows** before writing code. We iterated on the information flows as a team, using AI as a sparring partner, until every case we found was covered.

@@ -33,6 +33,19 @@ const [cover, ...restShots] = screenshots;
 const shotCount = screenshots.length + mobile.length;
 const hasMedia = shotCount > 0 || diagrams.length > 0;
 
+// A write-up can place the architecture diagrams between its sections with an
+// `<!-- architecture-diagrams -->` line; without it they follow the write-up.
+// The split uses the rendered HTML, so such write-ups must not embed local
+// images in their Markdown (project media lives in projectMedia.ts anyway).
+const DIAGRAMS_MARKER = '<!-- architecture-diagrams -->';
+const html = entry.rendered?.html ?? '';
+const markerAt = diagrams.length > 0 ? html.indexOf(DIAGRAMS_MARKER) : -1;
+const split =
+  markerAt >= 0
+    ? { before: html.slice(0, markerAt), after: html.slice(markerAt + DIAGRAMS_MARKER.length) }
+    : undefined;
+const proseClass = 'prose prose-sm sm:prose-base mt-10 max-w-2xl';
+
 // Share card: the cover screenshot, resized to a link-preview width. Projects
 // without screenshots keep the site card.
 let shareImage: ShareImage | undefined;
@@ -121,12 +134,24 @@ const structuredData = [
     }
 
     {/* Each block of the write-up rises in on its own as it is reached. */}
-    <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl" data-reveal-children>
-      <Content />
-    </div>
+    {
+      split ? (
+        <>
+          <div class={proseClass} data-reveal-children set:html={split.before} />
+          <div data-reveal>
+            <ArchitectureDiagrams diagrams={diagrams} />
+          </div>
+          <div class={proseClass} data-reveal-children set:html={split.after} />
+        </>
+      ) : (
+        <div class={proseClass} data-reveal-children>
+          <Content />
+        </div>
+      )
+    }
 
     {
-      diagrams.length > 0 && (
+      !split && diagrams.length > 0 && (
         <div data-reveal>
           <ArchitectureDiagrams diagrams={diagrams} />
         </div>

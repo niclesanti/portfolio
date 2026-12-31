@@ -71,6 +71,14 @@ const media: Record<string, ProjectMedia> = {
           en: 'Spring Modulith modules: calls through public APIs and domain events into traceability. Dashed lines mark planned work.',
         },
       },
+      {
+        image: asset('tire-asset-management/diagrams/04-deployment.svg'),
+        label: { es: 'Despliegue', en: 'Deployment' },
+        caption: {
+          es: 'Despliegue: el frontend en Cloudflare Workers y el backend en Docker Compose sobre Amazon Lightsail, sin puertos públicos detrás de un Tunnel, con backups en R2 y deploy desde GitHub Actions.',
+          en: 'Deployment: the frontend on Cloudflare Workers and the backend in Docker Compose on Amazon Lightsail, with no public ports behind a Tunnel, backups to R2 and deploys from GitHub Actions.',
+        },
+      },
     ],
     screenshots: [
       shot(

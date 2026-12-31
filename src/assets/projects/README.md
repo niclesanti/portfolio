@@ -25,6 +25,7 @@ The `.puml` sources live in each project's repository:
 | `tire-asset-management/diagrams/01-context.svg` | `gestion-activos-neumaticos/docs/Arquitectura/01-contexto.puml` |
 | `tire-asset-management/diagrams/02-components-connectors.svg` | `.../02-vista-cyc.puml` |
 | `tire-asset-management/diagrams/03-modules.svg` | `.../03-vista-modulos.puml` |
+| `tire-asset-management/diagrams/04-deployment.svg` | `.../04-vista-despliegue.puml` |
 | `hotel-microservices/diagrams/architecture.svg` | `tp-dan-2025/docs/componentes-arquitectura.puml` |
 
 Render with PlantUML (needs Java and Graphviz) and copy the result here:
@@ -34,3 +35,6 @@ java -jar plantuml.jar -tsvg -charset UTF-8 <file>.puml
 ```
 
 The output name follows the `@startuml <name>` id, not the file name.
+Without Graphviz, add `-Playout=smetana` (pure-Java layout; `04-deployment.svg` was rendered that way).
+
+Keep the white background: dark mode inverts the diagrams with a CSS filter.
