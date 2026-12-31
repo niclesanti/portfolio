@@ -44,6 +44,8 @@ Elegimos un **monolito modular con Spring Modulith** en lugar de microservicios.
 
 Si un módulo se vuelve un cuello de botella, se puede extraer como microservicio y escalar horizontalmente: su API pasa a ser una API REST y sus eventos van a un broker de mensajería.
 
+<!-- architecture-diagrams -->
+
 ## Desafíos
 
 - **Cerrar los huecos de los flujos de negocio** antes de programar. Iteramos los flujos de información en equipo, usando IA como interlocutor, hasta cubrir todos los casos encontrados.
