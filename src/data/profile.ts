@@ -60,7 +60,7 @@ export const PROFILE: Record<Lang, Profile> = {
     intro:
       'Backend-focused software developer and advanced Information Systems Engineering student. I work from domain analysis to deployment, with tests, security and documentation as part of the job.',
     about: [
-      'I am a **software developer** and an advanced **Information Systems Engineering** student at UTN (Universidad Tecnológica Nacional, Santa Fe). **I have passed 100% of my courses** and I am working on my final degree project.',
+      'I am a **software developer** and an advanced **Information Systems Engineering** student at UTN (Universidad Tecnológica Nacional, Santa Fe). **I have completed and passed all my coursework** and I am working on my final degree project.',
       'I specifically prefer **backend** development because that is where the logic that solves the user’s problem lives, and it is also where I have the strongest knowledge and judgment: analyzing the domain, modeling data, designing maintainable and scalable architectures, securing every layer, setting up the infrastructure that runs it, and implementing and validating the code. I can also take on Full-Stack projects, as shown in the experience and projects sections.',
       'I work end to end, from interviewing the client and writing user stories to CI pipelines and deployment.',
       'I also bring AI agents into my workflow: specs, persistent memory across sessions, Jira integration and a mix of human and agent reviews based on how critical each change is. The agent executes; analysis and design decisions and validation stay with me.',
@@ -70,7 +70,7 @@ export const PROFILE: Record<Lang, Profile> = {
       { label: 'Availability', value: 'Full-time · remote, hybrid or on-site' },
       { label: 'Degree', value: 'Information Systems Engineering, UTN FRSF (final project in progress)' },
       { label: 'GPA', value: '8.05 / 10' },
-      { label: 'Courses passed', value: '41 (100% completed)' },
+      { label: 'Courses passed', value: '41 (all coursework completed)' },
     ],
     howIWork: [
       {
@@ -120,7 +120,7 @@ export const PROFILE: Record<Lang, Profile> = {
         institution: 'Universidad Tecnológica Nacional, Facultad Regional Santa Fe',
         degree: 'Information Systems Engineering',
         period: '2021 - 2027 (expected)',
-        detail: 'All coursework completed (100% of courses passed); final degree project in progress (defense expected May 2027).',
+        detail: 'All coursework completed and passed; final degree project in progress (defense expected May 2027).',
       },
       {
         institution: 'E.E.T.P. N.º 451, Avellaneda, Santa Fe',
@@ -146,7 +146,7 @@ export const PROFILE: Record<Lang, Profile> = {
     intro:
       'Desarrollador de software con foco en backend y estudiante avanzado de Ingeniería en Sistemas de Información. Trabajo desde el análisis del dominio hasta el deploy, con tests, seguridad y documentación como parte del trabajo.',
     about: [
-      'Soy **desarrollador de software** y estudiante avanzado de **Ingeniería en Sistemas de Información** en la UTN (Universidad Tecnológica Nacional, Santa Fe). **Aprobé el 100% de las materias** y me encuentro desarrollando el Proyecto Final de Carrera.',
+      'Soy **desarrollador de software** y estudiante avanzado de **Ingeniería en Sistemas de Información** en la UTN (Universidad Tecnológica Nacional, Santa Fe). **Tengo el cursado completo aprobado** y me encuentro desarrollando el Proyecto Final de Carrera.',
       'Puntualmente prefiero el desarrollo **backend** porque ahí está la lógica que resuelve el problema del usuario, donde además tengo una mayor base de conocimientos y criterios: analizar el dominio, modelar datos, diseñar arquitecturas mantenibles y escalables, asegurar cada capa, montar la infraestructura que lo sostiene, implementar y validar el código. También puedo llevar adelante proyectos Full-Stack, como menciono en la sección de experiencia y proyectos.',
       'Trabajo de punta a punta, desde entrevistar al cliente y escribir historias de usuario hasta los pipelines de CI y el deploy.',
       'También integro agentes de IA a mi flujo de trabajo: specs, memoria persistente entre sesiones, integración con Jira y combinación de revisiones humanas y agénticas en base a su nivel de criticidad. El agente ejecuta; las decisiones de análisis, diseño y la validación son mías.',
@@ -156,7 +156,7 @@ export const PROFILE: Record<Lang, Profile> = {
       { label: 'Disponibilidad', value: 'Full-time · remoto, híbrido o presencial' },
       { label: 'Carrera', value: 'Ingeniería en Sistemas de Información, UTN FRSF (Proyecto Final en curso)' },
       { label: 'Promedio', value: '8,05 / 10' },
-      { label: 'Materias aprobadas', value: '41 (completado 100%)' },
+      { label: 'Materias aprobadas', value: '41 (cursado completo)' },
     ],
     howIWork: [
       {
@@ -206,7 +206,7 @@ export const PROFILE: Record<Lang, Profile> = {
         institution: 'Universidad Tecnológica Nacional, Facultad Regional Santa Fe',
         degree: 'Ingeniería en Sistemas de Información',
         period: '2021 - 2027 (estimado)',
-        detail: 'Cursado completo (materias 100% aprobadas); Proyecto Final de Carrera en curso (defensa estimada para mayo de 2027).',
+        detail: 'Cursado completo aprobado; Proyecto Final de Carrera en curso (defensa estimada para mayo de 2027).',
       },
       {
         institution: 'E.E.T.P. N.º 451, Avellaneda, Santa Fe',
